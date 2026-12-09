@@ -27,10 +27,10 @@
   };
 
   const SOCIAL_FOLLOWERS = {
-    YouTube: '4,39k',
-    Instagram: '4,800k',
+    YouTube: "4,39k d'abonnés",
+    Instagram: "4,800k d'abonnés",
     TikTok: "7k d'abonnés",
-    LinkedIn: '17k',
+    LinkedIn: "17k d'abonnés",
   };
 
   const BOOKING_URL = '';
@@ -814,4 +814,45 @@
       showToast('Document légal à renseigner avant la mise en ligne.');
     });
   });
+
+  // ---------- Lueur douce sur le curseur ----------
+  const cursorGlow = document.getElementById('cursor-glow');
+  if (
+    cursorGlow &&
+    !reducedMotion &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  ) {
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let curX = targetX;
+    let curY = targetY;
+    let isVisible = false;
+
+    const tickGlow = () => {
+      curX += (targetX - curX) * 0.14;
+      curY += (targetY - curY) * 0.14;
+      cursorGlow.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+      requestAnimationFrame(tickGlow);
+    };
+    requestAnimationFrame(tickGlow);
+
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!isVisible) {
+          isVisible = true;
+          cursorGlow.classList.add('is-visible');
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', () => {
+      isVisible = false;
+      cursorGlow.classList.remove('is-visible');
+    });
+  }
 })();
