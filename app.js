@@ -33,7 +33,7 @@
     LinkedIn: "17k d'abonnés",
   };
 
-  const BOOKING_URL = '';
+  const BOOKING_URL = 'https://calendly.com/rdv-houraye-dieye/partenariat-lejeudelavente?month=2026-06';
 
   const BOOK_ORDER_URL = '';
 
