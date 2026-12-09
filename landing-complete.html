@@ -1,0 +1,3077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Houraye Dieye — L'univers des formations et des accompagnements</title>
+  <meta name="description" content="Découvrez les formations et programmes conçus par Houraye Dieye autour de la vente, du closing, de la persuasion, de la communication, des webinaires et du développement de clientèle.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+/* ==========================================================================
+   HOURAYE DIEYE — Design System v2 (Full Dark · Glassmorphism)
+   Polices : Geist (titres, poids léger) + Outfit (texte)
+   Couleur principale : #502976 — réservée à ~20-30 % des éléments
+   (boutons d'action, états actifs, une carte bento, lecteur vidéo)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap');
+
+:root {
+  --clr: #502976;
+  --accent: #502976;
+  --accent-600: #44226a;
+  --accent-tint: rgba(80, 41, 118, 0.22);
+  --accent-glow: rgba(80, 41, 118, 0.45);
+  --lavender: #c4b0de;
+
+  --bg: #07060a;
+  --bg-2: #0c0a11;
+  --bg-3: #121019;
+
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%);
+  --glass-flat: rgba(255, 255, 255, 0.035);
+  --glass-strong: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+
+  --ink: #f5f3f8;
+  --body: #b3adbf;
+  --faint: #7a748a;
+
+  --f-title: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --f-body: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1200px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  font-family: var(--f-body);
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--body);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grain texture for depth (very subtle) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+::selection { background: var(--accent); color: #fff; }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 { font-family: var(--f-title); font-weight: 300; color: var(--ink); letter-spacing: -0.035em; }
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavender); }
+
+.title {
+  font-size: clamp(2.1rem, 4.4vw, 3.7rem);
+  line-height: 1.06;
+  letter-spacing: -0.042em;
+}
+
+.lead { font-size: clamp(1.02rem, 1.25vw, 1.15rem); color: var(--body); max-width: 620px; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--f-title);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 22px;
+}
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--line-2); }
+.center .eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--line-2); }
+
+.center { text-align: center; }
+.center .lead { margin-left: auto; margin-right: auto; }
+.head { margin-bottom: 64px; }
+.head .title { margin-bottom: 20px; }
+
+/* ---------- Sections ---------- */
+.section { position: relative; padding: 130px 0; overflow: hidden; }
+.section--alt { background: var(--bg-2); }
+.section + .section { border-top: 1px solid rgba(255, 255, 255, 0.04); }
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+  opacity: 0.55;
+  z-index: 0;
+}
+.section > .container { position: relative; z-index: 1; }
+
+/* ---------- Glass ---------- */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================================================
+   BOUTON — From Uiverse.io by Creatlydev (adapté : #502976, Geist, dark)
+   ========================================================================== */
+.button {
+  line-height: 1;
+  text-decoration: none;
+  display: inline-flex;
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--clr);
+  color: #fff;
+  border-radius: 10rem;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  padding-left: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 12px 32px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.button__text { overflow: hidden; text-overflow: ellipsis; }
+
+.button__icon-wrapper {
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  position: relative;
+  color: var(--clr);
+  background-color: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Sur fond noir, un survol #000 serait invisible : on inverse vers le blanc */
+.button:hover { background-color: #fff; color: #0a0810; box-shadow: 0 12px 32px -12px rgba(255, 255, 255, 0.35); }
+.button:hover .button__icon-wrapper { color: #fff; background-color: #0a0810; }
+
+.button__icon-svg--copy { position: absolute; transform: translate(-150%, 150%); }
+.button:hover .button__icon-svg:first-child { transition: transform 0.3s ease-in-out; transform: translate(150%, -150%); }
+.button:hover .button__icon-svg--copy { transition: transform 0.3s ease-in-out 0.1s; transform: translate(0); }
+.button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.button--lg { padding: 1rem 1.75rem; padding-left: 26px; font-size: 0.92rem; }
+.button--lg .button__icon-wrapper { width: 30px; height: 30px; }
+
+/* Variante secondaire en verre (même mécanique d'icône) */
+.button--ghost {
+  --clr: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: none;
+}
+.button--ghost .button__icon-wrapper { color: #0a0810; }
+
+/* ==========================================================================
+   NAVIGATION FLOTTANTE
+   ========================================================================== */
+.nav-wrap { position: fixed; top: 16px; left: 0; right: 0; z-index: 100; padding: 0 16px; pointer-events: none; }
+.nav {
+  pointer-events: auto;
+  max-width: 940px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 200px;
+  background: rgba(12, 10, 17, 0.6);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.nav-wrap.is-scrolled .nav { background: rgba(10, 8, 15, 0.85); border-color: var(--line-2); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8); }
+
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+.brand__mark {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent);
+  font-family: var(--f-title); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.brand__name { font-family: var(--f-title); font-weight: 400; font-size: 0.98rem; letter-spacing: -0.01em; }
+
+.nav__links { display: flex; gap: 2px; }
+.nav__links a {
+  font-size: 0.9rem; font-weight: 400; color: var(--body);
+  padding: 8px 14px; border-radius: 99px;
+  transition: color 0.25s, background 0.25s;
+}
+.nav__links a:hover, .nav__links a.is-active { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.nav__right { display: flex; align-items: center; gap: 8px; }
+.nav__burger {
+  display: none; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04);
+  place-items: center;
+}
+.nav__mobile {
+  pointer-events: auto;
+  max-width: 940px; margin: 10px auto 0;
+  border-radius: var(--r-lg);
+  padding: 10px;
+  background: rgba(12, 10, 17, 0.94);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: none; flex-direction: column; gap: 2px;
+}
+.nav__mobile.is-open { display: flex; animation: drop 0.35s var(--ease); }
+.nav__mobile a:not(.button) { padding: 14px 16px; border-radius: 14px; color: var(--ink); font-weight: 400; }
+.nav__mobile a:not(.button):hover { background: rgba(255, 255, 255, 0.05); }
+.nav__mobile .button { margin: 8px 6px 6px; justify-content: space-between; }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ==========================================================================
+   01 — HERO (centré + mockup vidéo)
+   ========================================================================== */
+.hero { padding: 170px 0 0; text-align: center; overflow: hidden; }
+.hero__rays {
+  position: absolute; inset: -10% 0 auto; height: 900px; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 45% 55% at 50% 0%, rgba(80, 41, 118, 0.42), transparent 70%),
+    conic-gradient(from 180deg at 50% -10%, transparent 160deg, rgba(255, 255, 255, 0.05) 172deg, transparent 178deg, rgba(255, 255, 255, 0.04) 186deg, transparent 194deg, transparent 360deg);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.hero > .container { position: relative; z-index: 1; }
+
+.hero__kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 16px 7px 8px;
+  border-radius: 99px;
+  font-family: var(--f-title); font-size: 0.8rem; font-weight: 400; color: var(--body);
+  margin-bottom: 34px;
+}
+.hero__kicker-icon {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.08); color: var(--ink);
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 6.4vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  max-width: 1040px;
+  margin: 0 auto 28px;
+}
+.hero__sub { max-width: 680px; margin: 0 auto; display: grid; gap: 12px; font-size: clamp(1.02rem, 1.3vw, 1.16rem); }
+.hero__sub p:last-child { color: var(--ink); font-weight: 400; }
+
+/* Mockup navigateur (inspiré SaaS Builders) */
+.mockup-stage { position: relative; margin: 64px auto 0; max-width: 1040px; perspective: 1600px; }
+.mockup {
+  position: relative;
+  border-radius: 22px;
+  padding: 0 8px 8px;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+.mockup__bar { display: flex; align-items: center; gap: 14px; height: 46px; padding: 0 10px; }
+.mockup__dots { display: flex; gap: 7px; }
+.mockup__dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
+.mockup__url {
+  flex: 1; max-width: 360px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 28px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--f-title); font-size: 0.76rem; color: var(--faint);
+}
+.mockup__bar-spacer { width: 47px; }
+
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0a14;
+  isolation: isolate;
+}
+.video__cover {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
+  text-align: left;
+  background:
+    radial-gradient(ellipse 60% 80% at 78% 60%, rgba(80, 41, 118, 0.55), transparent 70%),
+    linear-gradient(135deg, #0f0c16 0%, #15101f 100%);
+  cursor: pointer;
+}
+.video__cover::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 30% 50%, #000, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 30% 50%, #000, transparent 70%);
+}
+.video__copy { position: relative; padding: 0 0 0 clamp(22px, 6%, 64px); z-index: 2; }
+.video__label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f-title); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--lavender); margin-bottom: 14px;
+}
+.video__heading { font-size: clamp(1.3rem, 3vw, 2.6rem); line-height: 1.08; letter-spacing: -0.04em; margin-bottom: 26px; }
+.video__play { display: inline-flex; align-items: center; gap: 14px; font-family: var(--f-title); font-size: 0.9rem; color: var(--ink); }
+.video__play-btn {
+  position: relative;
+  width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: #fff;
+  box-shadow: 0 0 0 10px rgba(80, 41, 118, 0.18), 0 20px 40px -10px var(--accent-glow);
+  transition: transform 0.4s var(--ease);
+}
+.video__play-btn::after {
+  content: ''; position: absolute; inset: -10px; border-radius: 50%;
+  border: 1px solid rgba(196, 176, 222, 0.4);
+  animation: ripple 2.4s var(--ease) infinite;
+}
+.video__cover:hover .video__play-btn { transform: scale(1.08); }
+@keyframes ripple { from { transform: scale(0.9); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.video__portrait { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; z-index: 1; }
+.video__portrait img { height: 92%; width: auto; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6)); }
+.video__meta {
+  position: absolute; left: 16px; bottom: 14px; z-index: 3;
+  display: flex; gap: 8px;
+}
+.video__chip {
+  padding: 6px 12px; border-radius: 99px;
+  font-family: var(--f-title); font-size: 0.72rem; color: var(--body);
+  background: rgba(10, 8, 15, 0.6); border: 1px solid var(--line);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.video wistia-player, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.float-chip {
+  position: absolute; z-index: 3;
+  pointer-events: none;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 16px;
+  text-align: left;
+  background: rgba(12, 10, 17, 0.88);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.85);
+  animation: float 6s ease-in-out infinite;
+}
+.float-chip__icon { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.09); color: var(--ink); }
+.float-chip strong { display: block; font-family: var(--f-title); font-weight: 400; font-size: 0.92rem; color: var(--ink); line-height: 1.2; }
+.float-chip span { font-size: 0.78rem; color: var(--body); }
+.float-chip--l { left: -116px; top: 20%; }
+.float-chip--r { right: -108px; bottom: 14%; animation-delay: -3s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; }
+
+.trust { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 30px; }
+.trust__row { display: flex; align-items: center; gap: 14px; }
+.avatars { display: flex; }
+.avatars img, .avatars span {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 2px solid var(--bg);
+  object-fit: cover;
+  margin-left: -10px;
+}
+.avatars img:first-child { margin-left: 0; }
+.avatars span { display: grid; place-items: center; background: var(--bg-3); color: var(--ink); font-size: 0.75rem; font-family: var(--f-title); }
+.stars { display: flex; gap: 3px; color: #fff; }
+.stars svg { width: 15px; height: 15px; fill: currentColor; }
+.trust__text { font-size: 0.88rem; color: var(--faint); }
+.trust__text b { color: var(--ink); font-weight: 400; }
+
+/* Marquee des thématiques */
+.marquee {
+  margin-top: 90px;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee__track { display: flex; width: max-content; gap: 56px; animation: marquee 38s linear infinite; }
+.marquee__item { display: inline-flex; align-items: center; gap: 56px; font-family: var(--f-title); font-weight: 300; font-size: 1.35rem; color: var(--faint); white-space: nowrap; letter-spacing: -0.02em; }
+.marquee__item::after { content: '✦'; font-size: 0.8rem; color: rgba(255, 255, 255, 0.22); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ==========================================================================
+   02 — INTRODUCTION
+   ========================================================================== */
+.intro__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 80px; align-items: start; }
+.intro__sticky { position: sticky; top: 130px; }
+.intro__statement {
+  font-family: var(--f-title); font-weight: 300;
+  font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.38; letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.intro__statement p + p { margin-top: 0.8em; }
+.intro__statement .w { opacity: 0.16; transition: opacity 0.2s; }
+.quote-card {
+  margin-top: 44px;
+  display: flex; align-items: center; gap: 18px;
+  padding: 22px 26px;
+  border-radius: var(--r-lg);
+}
+.quote-card__icon { flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: #fff; }
+.quote-card p { font-family: var(--f-title); font-size: 1.12rem; color: var(--ink); font-weight: 400; letter-spacing: -0.01em; }
+
+/* Process ondulé (inspiré Yuan Express) */
+.process { position: relative; margin-top: 110px; }
+.process__wave { position: absolute; left: 0; right: 0; top: 30px; height: 60px; width: 100%; overflow: visible; }
+.process__wave path { fill: none; stroke-width: 1.5; }
+.process__wave .base { stroke: rgba(255, 255, 255, 0.1); stroke-dasharray: 4 6; }
+.process__wave .live { stroke: var(--lavender); }
+.process__steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.step { padding: 0 8px; }
+.step__num {
+  width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--f-title); font-size: 1rem; color: var(--ink);
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  margin-bottom: 26px;
+  position: relative;
+}
+.step:last-child .step__num { background: var(--accent); border-color: transparent; color: #fff; box-shadow: 0 0 0 8px rgba(80, 41, 118, 0.18); }
+.step h3 { font-size: 1.45rem; margin-bottom: 8px; }
+.step p { font-size: 0.98rem; max-width: 320px; }
+
+/* ==========================================================================
+   03 — UNIVERS (Bento)
+   ========================================================================== */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(250px, auto);
+  grid-template-areas:
+    'a a b c'
+    'a a d e'
+    'f f f f';
+  gap: 16px;
+}
+.tile {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  padding: 26px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-align: left;
+  min-height: 250px;
+  transition: transform 0.5s var(--ease), border-color 0.4s;
+  cursor: pointer;
+}
+.tile:hover { transform: translateY(-4px); border-color: var(--line-2); }
+.tile__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; position: relative; z-index: 2; }
+.tile__icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.07); color: var(--ink); border: 1px solid var(--line); }
+.tile__go { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); color: var(--ink); transition: transform 0.4s var(--ease), background 0.3s; }
+.tile:hover .tile__go { transform: rotate(45deg); background: #fff; color: #0a0810; }
+.tile__body { position: relative; z-index: 2; }
+.tile h3 { font-size: 1.5rem; margin-bottom: 6px; }
+.tile p { font-size: 0.95rem; color: var(--body); max-width: 380px; }
+.tile--a { grid-area: a; min-height: 520px; }
+.tile--b { grid-area: b; }
+.tile--c { grid-area: c; }
+.tile--d { grid-area: d; }
+.tile--e { grid-area: e; }
+.tile--f { grid-area: f; flex-direction: row; align-items: center; gap: 40px; min-height: 0; }
+
+.tile__bg { position: absolute; inset: 0; z-index: 0; }
+.tile__bg img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.tile:hover .tile__bg img { transform: scale(1.05); }
+.tile__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 6, 10, 0.15) 0%, rgba(7, 6, 10, 0.55) 45%, rgba(7, 6, 10, 0.96) 100%); }
+
+/* Carte accent (seule carte pleine couleur) */
+.tile--accent { background: var(--accent); border: 1px solid rgba(255, 255, 255, 0.14); }
+.tile--accent p { color: rgba(255, 255, 255, 0.82); }
+.tile--accent .tile__icon { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.2); }
+.tile--accent .tile__go { background: rgba(255, 255, 255, 0.16); }
+.tile__big { position: absolute; right: -10px; bottom: -42px; font-family: var(--f-title); font-weight: 200; font-size: 11rem; line-height: 1; color: rgba(255, 255, 255, 0.09); z-index: 1; pointer-events: none; }
+
+/* Mini UI dans les tuiles */
+.mini-deal {
+  position: relative; z-index: 2;
+  align-self: flex-end;
+  width: min(270px, 100%);
+  padding: 14px; border-radius: 16px;
+  display: grid; gap: 10px;
+  margin: 8px 0 18px;
+  animation: float 7s ease-in-out infinite;
+}
+.mini-deal__row { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: var(--ink); }
+.mini-deal__row small { margin-left: auto; color: var(--faint); font-size: 0.74rem; }
+.mini-deal__dot { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.08); }
+.mini-deal__bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.mini-deal__bar i { display: block; height: 100%; width: 78%; border-radius: inherit; background: var(--lavender); }
+
+.bubbles { display: grid; gap: 8px; position: relative; z-index: 2; margin: 16px 0; }
+.bubble { max-width: 85%; padding: 9px 13px; border-radius: 14px; font-size: 0.8rem; line-height: 1.35; }
+.bubble--in { background: rgba(255, 255, 255, 0.07); color: var(--body); border-bottom-left-radius: 4px; }
+.bubble--out { margin-left: auto; background: rgba(255, 255, 255, 0.92); color: #0a0810; border-bottom-right-radius: 4px; }
+
+.wave-bars { display: flex; align-items: center; gap: 4px; height: 46px; margin: 18px 0; position: relative; z-index: 2; }
+.wave-bars i { flex: 1; max-width: 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.28); animation: eq 1.2s ease-in-out infinite; }
+.wave-bars i:nth-child(3n) { animation-delay: -0.4s; }
+.wave-bars i:nth-child(3n + 1) { animation-delay: -0.8s; }
+.wave-bars i:nth-child(5n) { background: var(--lavender); }
+@keyframes eq { 0%, 100% { height: 20%; } 50% { height: 100%; } }
+
+.days { display: flex; gap: 10px; flex: 1; justify-content: flex-end; position: relative; z-index: 2; flex-wrap: wrap; }
+.day { width: 64px; padding: 12px 0; border-radius: 14px; text-align: center; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+.day small { display: block; font-family: var(--f-title); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--faint); margin-bottom: 6px; }
+.day i { display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
+.day.is-on i { background: #fff; }
+.day.is-goal { background: var(--accent); border-color: transparent; }
+.day.is-goal small { color: rgba(255, 255, 255, 0.8); }
+.day.is-goal i { background: #fff; box-shadow: 0 0 12px #fff; }
+.tile--f .tile__body { max-width: 420px; }
+
+.univers__note { margin: 48px auto 0; max-width: 720px; text-align: center; color: var(--body); }
+
+/* ==========================================================================
+   04 — CATALOGUE (Showcase interactif)
+   ========================================================================== */
+.tabs {
+  position: relative;
+  display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px;
+  padding: 5px; border-radius: 99px;
+  margin: 0 auto 40px;
+}
+.tabs__wrap { display: flex; justify-content: center; }
+.tabs__pill { position: absolute; top: 5px; left: 0; height: calc(100% - 10px); border-radius: 99px; background: #fff; transition: transform 0.5s var(--ease), width 0.5s var(--ease); z-index: 0; }
+.tab { position: relative; z-index: 1; padding: 9px 18px; border-radius: 99px; font-family: var(--f-title); font-size: 0.86rem; color: var(--body); transition: color 0.3s; white-space: nowrap; }
+.tab.is-active { color: #0a0810; }
+.tab:not(.is-active):hover { color: var(--ink); }
+
+.showcase { display: grid; grid-template-columns: 390px 1fr; gap: 18px; align-items: start; }
+.plist { border-radius: var(--r-lg); padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+.pitem {
+  position: relative;
+  display: grid; grid-template-columns: 34px 1fr 18px; align-items: center; gap: 12px;
+  width: 100%;
+  padding: 15px 14px;
+  border-radius: 16px;
+  text-align: left;
+  transition: background 0.3s;
+}
+.pitem:hover { background: rgba(255, 255, 255, 0.035); }
+.pitem.is-active { background: rgba(255, 255, 255, 0.07); }
+.pitem.is-hidden { display: none; }
+.pitem__num { font-family: var(--f-title); font-size: 0.78rem; color: var(--faint); letter-spacing: 0.04em; }
+.pitem.is-active .pitem__num { color: var(--ink); }
+.pitem__title { font-family: var(--f-title); font-weight: 400; font-size: 0.92rem; line-height: 1.3; color: var(--body); letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pitem.is-active .pitem__title { color: var(--ink); }
+.pitem__arrow { color: var(--faint); opacity: 0; transform: translateX(-6px); transition: 0.3s var(--ease); }
+.pitem.is-active .pitem__arrow, .pitem:hover .pitem__arrow { opacity: 1; transform: none; color: var(--ink); }
+.pitem__bar { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; border-radius: 2px; overflow: hidden; background: transparent; }
+.pitem.is-active .pitem__bar { background: rgba(255, 255, 255, 0.07); }
+.pitem.is-active .pitem__bar::after { content: ''; position: absolute; inset: 0; background: var(--lavender); transform-origin: left; transform: scaleX(0); animation: progress 8s linear forwards; }
+.showcase.is-paused .pitem.is-active .pitem__bar::after { animation-play-state: paused; }
+@keyframes progress { to { transform: scaleX(1); } }
+.pdata { display: none; }
+
+.preview { border-radius: var(--r-xl); overflow: hidden; position: sticky; top: 110px; }
+.preview__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-3); }
+.preview__media img { width: 100%; height: 100%; object-fit: cover; }
+.preview__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 6, 10, 0) 45%, rgba(12, 10, 17, 0.95) 100%); }
+.preview__badges { position: absolute; top: 18px; left: 18px; display: flex; gap: 8px; z-index: 2; flex-wrap: wrap; }
+.badge {
+  padding: 6px 12px; border-radius: 99px;
+  font-family: var(--f-title); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink);
+  background: rgba(10, 8, 15, 0.55); border: 1px solid var(--line-2);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.badge--accent { background: var(--accent); border-color: rgba(255, 255, 255, 0.18); }
+.preview__body { padding: 8px 36px 36px; margin-top: -40px; position: relative; z-index: 2; }
+.preview__title { font-size: clamp(1.6rem, 2.6vw, 2.35rem); line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 18px; }
+.preview__desc { display: grid; gap: 10px; margin-bottom: 28px; font-size: 1rem; }
+.preview__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); }
+.preview__nav { display: flex; gap: 8px; }
+.round-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: var(--ink);
+  transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+}
+.round-btn:hover { background: #fff; color: #0a0810; transform: scale(1.05); }
+
+/* Programmes 11-13 verrouillés (inspiré SaaS Builders) */
+.locked-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 90px 0 24px; }
+.locked-head h3 { font-size: 1.6rem; }
+.locked-head p { max-width: 520px; font-size: 0.98rem; }
+.locked { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.lcard { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
+.lcard img { width: 100%; height: 100%; object-fit: cover; filter: blur(16px) saturate(0.6) brightness(0.55); transform: scale(1.2); }
+.lcard__inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; }
+.lcard__num { font-family: var(--f-title); font-size: 0.78rem; letter-spacing: 0.14em; color: var(--body); }
+.lcard__lock {
+  align-self: center;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 99px;
+  font-family: var(--f-title); font-size: 0.82rem; color: var(--ink);
+  background: rgba(7, 6, 10, 0.7); border: 1px solid var(--line-2);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.lcard__line { height: 10px; width: 60%; border-radius: 6px; background: rgba(255, 255, 255, 0.12); }
+.lcard__line + .lcard__line { width: 40%; margin-top: 8px; }
+
+/* ==========================================================================
+   05 — ORIENTATION (simulateur)
+   ========================================================================== */
+.orient { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.needs { display: grid; gap: 12px; margin-top: 36px; }
+.need {
+  display: grid; grid-template-columns: 44px 1fr 24px; gap: 16px; align-items: center;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  text-align: left;
+  background: var(--glass-flat);
+  border: 1px solid var(--line);
+  transition: background 0.35s, border-color 0.35s, transform 0.4s var(--ease);
+}
+.need:hover { border-color: var(--line-2); transform: translateX(4px); }
+.need.is-on { background: var(--accent-tint); border-color: rgba(196, 176, 222, 0.28); }
+.need__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); color: var(--ink); transition: background 0.3s; }
+.need.is-on .need__icon { background: var(--accent); }
+.need h3 { font-family: var(--f-title); font-weight: 400; font-size: 1.02rem; letter-spacing: -0.015em; margin-bottom: 2px; }
+.need p { font-size: 0.88rem; color: var(--faint); line-height: 1.45; }
+.need__check { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; color: transparent; transition: 0.3s; }
+.need.is-on .need__check { background: #fff; border-color: #fff; color: #0a0810; }
+
+.sim { border-radius: var(--r-xl); padding: 28px; }
+.sim__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.sim__label { font-family: var(--f-title); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+.sim__count { font-family: var(--f-title); font-size: 0.8rem; color: var(--body); }
+.sim__title { font-size: 1.7rem; margin-bottom: 20px; letter-spacing: -0.035em; }
+.sim__list { display: grid; gap: 8px; min-height: 290px; align-content: start; }
+.rec {
+  display: grid; grid-template-columns: 64px 1fr 32px; gap: 14px; align-items: center;
+  padding: 8px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  text-align: left; width: 100%;
+  transition: background 0.3s, border-color 0.3s;
+}
+.rec:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--line-2); }
+.rec img { width: 64px; height: 48px; border-radius: 10px; object-fit: cover; }
+.rec small { display: block; font-family: var(--f-title); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--faint); }
+.rec strong { font-family: var(--f-title); font-weight: 400; font-size: 0.9rem; color: var(--ink); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.rec__go { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.sim__foot {
+  margin-top: 20px; padding: 18px 20px; border-radius: var(--r-md);
+  background: #0a0810; border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.sim__foot p { font-size: 0.9rem; color: var(--body); }
+
+/* ==========================================================================
+   06 — POURQUOI (value stack + dot chart)
+   ========================================================================== */
+.stack { max-width: 900px; margin: 0 auto; border-radius: var(--r-xl); overflow: hidden; }
+.stack__chart { position: relative; padding: 36px 36px 0; border-bottom: 1px solid var(--line); }
+.stack__chart-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 16px; }
+.stack__chart-head span { font-family: var(--f-title); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+.stack__chart-head strong { font-family: var(--f-title); font-weight: 300; font-size: 1.05rem; color: var(--ink); }
+.dots { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; height: 150px; }
+.dots__col { display: flex; flex-direction: column-reverse; gap: 6px; }
+.dots__col i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.13); }
+.dots__col i:last-child { background: var(--lavender); box-shadow: 0 0 10px rgba(196, 176, 222, 0.6); }
+.dots__col:last-child i:last-child { background: #fff; box-shadow: 0 0 14px #fff; }
+.stack__rows { padding: 10px 36px; }
+.srow { display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: center; padding: 18px 0; }
+.srow + .srow { border-top: 1px solid var(--line); }
+.srow__icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--ink); }
+.srow p { font-family: var(--f-title); font-weight: 300; font-size: 1.12rem; color: var(--ink); letter-spacing: -0.015em; }
+.srow__tag { font-family: var(--f-title); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); }
+.stack__foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 24px 36px; background: rgba(255, 255, 255, 0.03); border-top: 1px solid var(--line); }
+.stack__foot p { font-family: var(--f-title); font-weight: 300; font-size: 1.15rem; color: var(--ink); max-width: 420px; letter-spacing: -0.02em; }
+
+/* ==========================================================================
+   07 — À PROPOS
+   ========================================================================== */
+.about { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 80px; align-items: center; }
+.about__visual { position: relative; }
+.about__halo { position: absolute; inset: 10% 6% 0; border-radius: 50%; background: radial-gradient(circle, rgba(80, 41, 118, 0.55), transparent 65%); filter: blur(60px); }
+.about__img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.6)); }
+.about__chip {
+  position: absolute; padding: 10px 16px; border-radius: 99px;
+  font-family: var(--f-title); font-size: 0.85rem; color: var(--ink);
+  background: rgba(12, 10, 17, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.85);
+  animation: float 6s ease-in-out infinite;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.about__chip--1 { top: 12%; left: -24px; }
+.about__chip--2 { top: 46%; right: -18px; animation-delay: -2s; }
+.about__chip--3 { bottom: 12%; left: 4%; animation-delay: -4s; }
+.about__copy p { margin-bottom: 16px; }
+.about__copy .title { margin-bottom: 28px; }
+.about__sign { font-family: var(--f-title); font-style: italic; font-weight: 200; font-size: 2.2rem; color: var(--ink); letter-spacing: -0.03em; margin: 24px 0 32px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0; }
+.fact { padding: 18px; border-radius: var(--r-md); }
+.fact strong { display: block; font-family: var(--f-title); font-weight: 200; font-size: 2.3rem; line-height: 1; color: var(--ink); letter-spacing: -0.04em; margin-bottom: 8px; }
+.fact span { font-size: 0.84rem; color: var(--faint); line-height: 1.35; display: block; }
+
+/* ==========================================================================
+   08 — TÉMOIGNAGES VIDÉO
+   ========================================================================== */
+.reel-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 48px; }
+.reel-head .lead { max-width: 560px; }
+.reel-ctrl { display: flex; align-items: center; gap: 10px; }
+.reel-progress { width: 140px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-right: 8px; }
+.reel-progress i { display: block; height: 100%; width: 20%; background: #fff; border-radius: inherit; transition: width 0.2s; }
+.reel {
+  display: flex; gap: 18px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px 24px 24px;
+  margin: 0 -24px;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.reel::-webkit-scrollbar { display: none; }
+.reel.is-drag { cursor: grabbing; scroll-snap-type: none; }
+.rcard { flex: 0 0 clamp(230px, 24vw, 280px); scroll-snap-align: start; }
+.rcard__frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 6px;
+}
+.rcard__screen { position: relative; width: 100%; height: 100%; border-radius: 19px; overflow: hidden; background: #000; }
+.rcard__screen > img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.rcard__screen::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.8)); pointer-events: none; transition: opacity 0.3s; }
+.rcard:hover .rcard__screen > img { transform: scale(1.04); }
+.rcard__play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+  width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.16); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: background 0.3s, transform 0.4s var(--ease);
+}
+.rcard:hover .rcard__play { background: var(--accent); transform: translate(-50%, -50%) scale(1.08); }
+.rcard__meta { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; display: flex; justify-content: space-between; align-items: center; font-family: var(--f-title); font-size: 0.78rem; color: #fff; }
+.rcard__meta span:last-child { color: rgba(255, 255, 255, 0.7); display: inline-flex; align-items: center; gap: 5px; }
+.rcard.is-playing .rcard__screen::after, .rcard.is-playing .rcard__play, .rcard.is-playing .rcard__meta, .rcard.is-playing .rcard__screen > img { display: none; }
+.rcard__screen wistia-player { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reel-note { margin-top: 18px; font-size: 0.86rem; color: var(--faint); display: flex; align-items: center; gap: 8px; }
+
+/* ==========================================================================
+   09 — FAQ
+   ========================================================================== */
+.faq { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start; }
+.faq__aside { position: sticky; top: 130px; }
+.help { margin-top: 36px; padding: 24px; border-radius: var(--r-lg); }
+.help__avatars { display: flex; margin-bottom: 16px; }
+.help h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.help p { font-size: 0.94rem; margin-bottom: 20px; }
+.qa { display: grid; gap: 10px; }
+.qa__item { border-radius: 22px; overflow: hidden; transition: background 0.3s, border-color 0.3s; }
+.qa__item.is-open { background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03)); border-color: var(--line-2); }
+.qa__btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 22px 22px 26px; text-align: left; }
+.qa__btn span:first-child { font-family: var(--f-title); font-weight: 400; font-size: 1.04rem; color: var(--ink); letter-spacing: -0.015em; }
+.qa__plus { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.07); color: var(--ink); transition: transform 0.45s var(--ease), background 0.3s, color 0.3s; }
+.qa__item.is-open .qa__plus { transform: rotate(45deg); background: #fff; color: #0a0810; }
+.qa__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
+.qa__item.is-open .qa__panel { grid-template-rows: 1fr; }
+.qa__panel > div { overflow: hidden; }
+.qa__panel p { padding: 0 26px 24px; font-size: 0.98rem; }
+
+/* ==========================================================================
+   10 — CTA FINAL
+   ========================================================================== */
+.final { position: relative; border-radius: 36px; overflow: hidden; padding: 120px 32px; text-align: center; border: 1px solid var(--line-2); isolation: isolate; }
+.final__bg { position: absolute; inset: 0; z-index: -2; }
+.final__bg img { width: 100%; height: 100%; object-fit: cover; }
+.final::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 70% at 50% 100%, rgba(80, 41, 118, 0.55), transparent 70%), linear-gradient(180deg, rgba(7, 6, 10, 0.9), rgba(7, 6, 10, 0.78) 50%, rgba(7, 6, 10, 0.92)); }
+.final .title { max-width: 820px; margin: 0 auto 28px; font-size: clamp(2.2rem, 5vw, 4.2rem); }
+.final__copy { max-width: 620px; margin: 0 auto 40px; display: grid; gap: 12px; }
+.final__copy p:last-child { color: var(--ink); font-weight: 400; }
+.final .trust { margin-top: 28px; }
+
+/* ==========================================================================
+   11 — FOOTER
+   ========================================================================== */
+.footer { padding: 100px 0 0; background: var(--bg); border-top: 1px solid rgba(255, 255, 255, 0.05); overflow: hidden; }
+.footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 60px; }
+.footer__about p { max-width: 320px; margin-top: 18px; font-size: 0.95rem; }
+.footer h4 { font-family: var(--f-title); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 20px; }
+.footer ul { display: grid; gap: 12px; }
+.footer ul a { font-size: 0.95rem; color: var(--body); display: inline-flex; align-items: center; gap: 10px; transition: color 0.25s; }
+.footer ul a:hover { color: var(--ink); }
+.footer__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px 0; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--faint); }
+.footer__word { font-family: var(--f-title); font-weight: 200; font-size: clamp(3.4rem, 15.5vw, 15rem); line-height: 0.78; letter-spacing: -0.06em; text-align: center; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09); margin-top: 20px; user-select: none; }
+
+/* Toast */
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 300; transform: translate(-50%, 140%); padding: 14px 20px; border-radius: 99px; font-size: 0.9rem; color: var(--ink); background: rgba(18, 16, 25, 0.92); border: 1px solid var(--line-2); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: transform 0.5s var(--ease); max-width: calc(100% - 32px); text-align: center; }
+.toast.is-on { transform: translate(-50%, 0); }
+
+/* Split words for title reveal */
+.split .word { display: inline-block; white-space: nowrap; }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1260px) {
+  .float-chip { display: none; }
+}
+
+@media (max-width: 1100px) {
+  .about__chip--1 { left: 0; }
+  .about__chip--2 { right: 0; }
+}
+
+@media (max-width: 960px) {
+  .nav__links { display: none; }
+  .nav__burger { display: grid; }
+  .nav__right .button { display: none; }
+  .section { padding: 96px 0; }
+  .intro__grid, .orient, .about, .faq { grid-template-columns: 1fr; gap: 48px; }
+  .intro__sticky, .faq__aside { position: static; }
+  .bento { grid-template-columns: 1fr 1fr; grid-template-areas: 'a a' 'b c' 'd e' 'f f'; }
+  .tile--a { min-height: 440px; }
+  .tile--f { flex-direction: column; align-items: stretch; }
+  .days { justify-content: flex-start; }
+  .showcase { grid-template-columns: 1fr; }
+  .plist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px; }
+  .plist::-webkit-scrollbar { display: none; }
+  .pitem { flex: 0 0 230px; scroll-snap-align: start; grid-template-columns: 30px 1fr; }
+  .pitem__arrow { display: none; }
+  .preview { position: relative; top: 0; }
+  .locked { grid-template-columns: 1fr 1fr 1fr; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+  .about__visual { max-width: 520px; margin: 0 auto; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  .container { padding: 0 18px; }
+  .section { padding: 80px 0; }
+  .head { margin-bottom: 44px; }
+  .hero { padding-top: 130px; }
+  .hero__kicker { font-size: 0.72rem; }
+  .button {
+    font-size: 0.7rem;
+    letter-spacing: 0.015em;
+    padding: 0.72rem 0.85rem 0.72rem 1rem;
+    gap: 0.5rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .button--lg {
+    font-size: 0.7rem;
+    padding: 0.78rem 0.9rem 0.78rem 1.05rem;
+  }
+  .button--lg .button__icon-wrapper { width: 24px; height: 24px; }
+  .mockup { padding: 0 5px 5px; border-radius: 16px; }
+  .mockup__bar { height: 34px; }
+  .mockup__dots i { width: 8px; height: 8px; }
+  .mockup__url { font-size: 0.66rem; height: 22px; }
+  .video { border-radius: 11px; }
+  .video__cover { grid-template-columns: 1.25fr 0.75fr; }
+  .video__label, .video__meta { display: none; }
+  .video__heading { font-size: 1.05rem; margin-bottom: 12px; }
+  .video__play { font-size: 0.78rem; gap: 10px; }
+  .video__play-btn { width: 42px; height: 42px; box-shadow: 0 0 0 6px rgba(80, 41, 118, 0.18); }
+  .video__play-btn svg { width: 16px; height: 16px; }
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .button { justify-content: space-between; }
+  .trust__row { flex-direction: column; gap: 8px; }
+  .marquee { margin-top: 64px; }
+  .marquee__item { font-size: 1.05rem; gap: 36px; }
+  .marquee__track { gap: 36px; }
+  .process { margin-top: 70px; }
+  .process__wave { display: none; }
+  .process__steps { grid-template-columns: 1fr; gap: 34px; }
+  .step__num { margin-bottom: 16px; }
+  .bento { grid-template-columns: 1fr; grid-template-areas: 'a' 'b' 'c' 'd' 'e' 'f'; }
+  .tile { min-height: 230px; }
+  .tile--a { min-height: 420px; }
+  .day { width: calc((100% - 60px) / 7); min-width: 36px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; justify-content: flex-start; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs__wrap { margin: 0 -18px; padding: 0 18px; }
+  .preview__body { padding: 4px 20px 24px; }
+  .preview__foot .button { flex: 1; justify-content: space-between; }
+  .locked { grid-template-columns: 1fr; }
+  .sim { padding: 20px; }
+  .sim__foot .button, .stack__foot .button { width: 100%; justify-content: space-between; }
+  .stack__chart, .stack__rows, .stack__foot { padding-left: 20px; padding-right: 20px; }
+  .srow { grid-template-columns: 40px 1fr; }
+  .srow__tag { display: none; }
+  .dots { gap: 3px; height: 110px; }
+  .dots__col { gap: 4px; }
+  .dots__col i { width: 6px; height: 6px; }
+  .facts { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .fact { padding: 14px 12px; }
+  .fact strong { font-size: 1.8rem; }
+  .about__chip { font-size: 0.76rem; padding: 8px 12px; }
+  .reel-ctrl { width: 100%; }
+  .reel-progress { flex: 1; }
+  .rcard { flex-basis: 72vw; }
+  .reel { padding-left: 18px; padding-right: 18px; margin: 0 -18px; scroll-padding-left: 18px; }
+  .final { padding: 80px 20px; border-radius: 26px; }
+  .final .button { width: 100%; justify-content: space-between; }
+  .footer__grid { grid-template-columns: 1fr; gap: 36px; }
+  .need { grid-template-columns: 40px 1fr 22px; padding: 16px; gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+</style>
+
+  <script>
+    window.wistiaOptions = {
+      _all: { playerColor: '502976' }
+    };
+  </script>
+  <script src="https://fast.wistia.com/player.js" async></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script defer>
+/* ==========================================================================
+   HOURAYE DIEYE — Interactions, animations et lecteur vidéo (v2)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  // Liens configurables (renseigner les URLs définitives avant mise en production)
+  const PROGRAM_LINKS = {
+    '01': '',
+    '02': '',
+    '03': '',
+    '04': '',
+    '05': '',
+    '06': '',
+    '07': '',
+    '08': '',
+    '09': '',
+    '10': '',
+  };
+
+  const SOCIAL_LINKS = {
+    Instagram: '',
+    Facebook: '',
+    LinkedIn: '',
+    YouTube: '',
+  };
+
+  const HERO_VIDEO_WISTIA_ID = '';
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Toast ----------
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-on');
+    }, 3400);
+  }
+
+  // ---------- Icônes Lucide ----------
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+
+  // ---------- Lenis + GSAP ----------
+  const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  let lenis = null;
+
+  if (hasGSAP) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  if (!reducedMotion && typeof window.Lenis !== 'undefined') {
+    lenis = new window.Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    if (hasGSAP) {
+      lenis.on('scroll', window.ScrollTrigger.update);
+      window.gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+  }
+
+  function scrollToTarget(selector) {
+    const target = document.querySelector(selector);
+    if (!target) return;
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -90 });
+    } else {
+      const top = target.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  }
+
+  // ---------- Navigation flottante & menu mobile ----------
+  const navWrap = document.getElementById('nav-wrap');
+  const navBurger = document.getElementById('nav-burger');
+  const navMobile = document.getElementById('nav-mobile');
+  const navLinks = Array.from(document.querySelectorAll('#nav-links a'));
+
+  function toggleMobileMenu(forceState) {
+    if (!navBurger || !navMobile) return;
+    const next = typeof forceState === 'boolean' ? forceState : !navMobile.classList.contains('is-open');
+    navMobile.classList.toggle('is-open', next);
+    navBurger.setAttribute('aria-expanded', String(next));
+    navMobile.setAttribute('aria-hidden', String(!next));
+  }
+
+  if (navBurger) {
+    navBurger.addEventListener('click', () => toggleMobileMenu());
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggleMobileMenu(false);
+  });
+
+  function updateScrolledNav() {
+    if (!navWrap) return;
+    navWrap.classList.toggle('is-scrolled', window.scrollY > 36);
+  }
+  window.addEventListener('scroll', updateScrolledNav, { passive: true });
+  updateScrolledNav();
+
+  // Scrollspy léger sur les liens du menu
+  const observedSections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && observedSections.length) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = `#${entry.target.id}`;
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === id);
+          });
+        });
+      },
+      { rootMargin: '-40% 0px -50% 0px' }
+    );
+    observedSections.forEach((sec) => navObserver.observe(sec));
+  }
+
+  // Ancres internes fluides
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    toggleMobileMenu(false);
+    scrollToTarget(href);
+  });
+
+  // ---------- Découpe de texte & animations au scroll ----------
+  function splitTextIntoWords(el, className = 'word') {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue.trim().length > 0) textNodes.push(node);
+    }
+
+    textNodes.forEach((textNode) => {
+      const frag = document.createDocumentFragment();
+      const parts = textNode.nodeValue.split(/(\s+)/);
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(' '));
+        } else {
+          const span = document.createElement('span');
+          span.className = className;
+          span.textContent = part;
+          frag.appendChild(span);
+        }
+      });
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
+  // Génère le graphique en points (Section 06 - Pourquoi)
+  const dotsContainer = document.getElementById('dots-chart');
+  if (dotsContainer) {
+    const heights = [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 10, 11];
+    heights.forEach((count) => {
+      const col = document.createElement('div');
+      col.className = 'dots__col';
+      for (let i = 0; i < count; i++) {
+        col.appendChild(document.createElement('i'));
+      }
+      dotsContainer.appendChild(col);
+    });
+  }
+
+  if (hasGSAP && !reducedMotion) {
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+
+    // Titres découpés mot par mot
+    document.querySelectorAll('[data-split]').forEach((heading) => {
+      heading.classList.add('split');
+      splitTextIntoWords(heading, 'word');
+      const words = heading.querySelectorAll('.word');
+      const isHero = Boolean(heading.closest('.hero'));
+
+      if (isHero) {
+        gsap.fromTo(
+          words,
+          { opacity: 0, y: 20, filter: 'blur(8px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75, stagger: 0.035, ease: 'power3.out', clearProps: 'filter' }
+        );
+      } else {
+        gsap.fromTo(
+          words,
+          { opacity: 0, y: 18, filter: 'blur(6px)' },
+          {
+            opacity: 1,
+            y: 0,
+            filter: 'blur(0px)',
+            duration: 0.7,
+            stagger: 0.03,
+            ease: 'power3.out',
+            clearProps: 'filter',
+            scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
+          }
+        );
+      }
+    });
+
+    // Apparitions génériques [data-reveal]
+    const heroReveals = Array.from(document.querySelectorAll('.hero [data-reveal]'));
+    if (heroReveals.length) {
+      gsap.fromTo(
+        heroReveals,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.75, stagger: 0.08, delay: 0.15, ease: 'power3.out' }
+      );
+    }
+
+    const otherReveals = Array.from(document.querySelectorAll('[data-reveal]')).filter(
+      (el) => !el.closest('.hero')
+    );
+    if (otherReveals.length) {
+      gsap.set(otherReveals, { opacity: 0, y: 24 });
+      ScrollTrigger.batch(otherReveals, {
+        start: 'top 90%',
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.75, stagger: 0.08, ease: 'power3.out' });
+        },
+      });
+    }
+
+    // Mockup Hero en perspective scrub
+    const mockup = document.getElementById('hero-mockup');
+    if (mockup) {
+      gsap.fromTo(
+        mockup,
+        { rotateX: 16, scale: 0.93, y: 24 },
+        {
+          rotateX: 0,
+          scale: 1,
+          y: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.mockup-stage',
+            start: 'top 94%',
+            end: 'top 28%',
+            scrub: 0.6,
+          },
+        }
+      );
+    }
+
+    // Introduction : mise en avant progressive mot par mot
+    const statement = document.getElementById('intro-statement');
+    if (statement) {
+      statement.querySelectorAll('p').forEach((p) => splitTextIntoWords(p, 'w'));
+      const statementWords = statement.querySelectorAll('.w');
+      gsap.to(statementWords, {
+        opacity: 1,
+        stagger: 0.05,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: statement,
+          start: 'top 82%',
+          end: 'bottom 48%',
+          scrub: 0.5,
+        },
+      });
+    }
+
+    // Processus : tracé de la ligne ondulée
+    const processPath = document.getElementById('process-path');
+    if (processPath && typeof processPath.getTotalLength === 'function') {
+      const length = processPath.getTotalLength();
+      gsap.set(processPath, { strokeDasharray: length, strokeDashoffset: length });
+      gsap.to(processPath, {
+        strokeDashoffset: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.process',
+          start: 'top 85%',
+          end: 'top 35%',
+          scrub: 0.6,
+        },
+      });
+    }
+
+    // Bento : cascade sur les tuiles
+    const bentoTiles = document.querySelectorAll('#bento-grid .tile');
+    if (bentoTiles.length) {
+      gsap.set(bentoTiles, { opacity: 0, y: 26 });
+      ScrollTrigger.batch(bentoTiles, {
+        start: 'top 90%',
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out' });
+        },
+      });
+    }
+
+    // Dot chart : apparition progressive des colonnes
+    if (dotsContainer) {
+      const cols = dotsContainer.querySelectorAll('.dots__col');
+      gsap.fromTo(
+        cols,
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          stagger: 0.035,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: dotsContainer, start: 'top 88%', once: true },
+        }
+      );
+    }
+  } else {
+    // Repli sans GSAP : afficher le texte d'intro pleinement lisible
+    const statement = document.getElementById('intro-statement');
+    if (statement) {
+      statement.querySelectorAll('.w').forEach((w) => {
+        w.style.opacity = '1';
+      });
+    }
+  }
+
+  // ---------- Emplacement vidéo du Hero ----------
+  const heroVideo = document.getElementById('hero-video');
+  const heroVideoBtn = document.getElementById('hero-video-btn');
+
+  if (heroVideo && heroVideoBtn) {
+    heroVideoBtn.addEventListener('click', () => {
+      const wistiaId = HERO_VIDEO_WISTIA_ID || heroVideo.dataset.videoId || '';
+      const videoUrl = heroVideo.dataset.videoUrl || '';
+
+      if (wistiaId) {
+        const player = document.createElement('wistia-player');
+        player.setAttribute('media-id', wistiaId);
+        player.setAttribute('aspect', '1.7777777778');
+        player.setAttribute('autoplay', '');
+        heroVideo.innerHTML = '';
+        heroVideo.appendChild(player);
+        return;
+      }
+
+      if (videoUrl) {
+        const iframe = document.createElement('iframe');
+        iframe.src = videoUrl;
+        iframe.title = 'Vidéo de présentation — Houraye Dieye';
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        heroVideo.innerHTML = '';
+        heroVideo.appendChild(iframe);
+        return;
+      }
+
+      showToast('Emplacement prêt pour votre vidéo de présentation.');
+    });
+  }
+
+  // ---------- Catalogue Showcase (Section 04) ----------
+  const showcaseEl = document.getElementById('showcase');
+  const plistEl = document.getElementById('plist');
+  const programItems = Array.from(document.querySelectorAll('#plist .pitem'));
+  const tabButtons = Array.from(document.querySelectorAll('#cat-tabs .tab'));
+  const tabsPill = document.getElementById('tabs-pill');
+
+  const previewEl = document.getElementById('preview');
+  const previewImg = document.getElementById('preview-img');
+  const previewNum = document.getElementById('preview-num');
+  const previewBadge = document.getElementById('preview-badge');
+  const previewTitle = document.getElementById('preview-title');
+  const previewDesc = document.getElementById('preview-desc');
+  const previewCta = document.getElementById('preview-cta');
+  const previewCtaText = document.getElementById('preview-cta-text');
+  const progPrevBtn = document.getElementById('prog-prev');
+  const progNextBtn = document.getElementById('prog-next');
+
+  let activeProgramId = '01';
+  let activeTab = 'all';
+
+  function getVisibleItems() {
+    return programItems.filter((item) => !item.classList.contains('is-hidden'));
+  }
+
+  function updateTabsPill(tab) {
+    if (!tabsPill || !tab) return;
+    tabsPill.style.width = `${tab.offsetWidth}px`;
+    tabsPill.style.transform = `translateX(${tab.offsetLeft}px)`;
+  }
+
+  function selectProgram(id, animate = true) {
+    const item = programItems.find((el) => el.dataset.id === id);
+    if (!item) return;
+
+    activeProgramId = id;
+
+    programItems.forEach((el) => {
+      const isActive = el === item;
+      el.classList.remove('is-active');
+      el.setAttribute('aria-selected', String(isActive));
+      if (isActive) {
+        // Force le redémarrage de la barre de progression CSS
+        void el.offsetWidth;
+        el.classList.add('is-active');
+      }
+    });
+
+    const data = item.querySelector('.pdata');
+    if (!data) return;
+
+    const applyContent = () => {
+      if (previewImg) {
+        previewImg.src = data.dataset.img || '';
+        previewImg.alt = data.dataset.title || '';
+      }
+      if (previewNum) previewNum.textContent = `PROGRAMME ${id}`;
+      if (previewBadge) previewBadge.textContent = data.dataset.badge || '';
+      if (previewTitle) previewTitle.textContent = data.dataset.title || '';
+      if (previewDesc) previewDesc.innerHTML = data.innerHTML;
+      if (previewCtaText) previewCtaText.textContent = data.dataset.cta || 'DÉCOUVRIR';
+      if (previewCta) {
+        const url = PROGRAM_LINKS[id] || '';
+        previewCta.setAttribute('href', url || '#');
+        previewCta.dataset.programId = id;
+        if (url) {
+          previewCta.setAttribute('target', '_blank');
+          previewCta.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          previewCta.removeAttribute('target');
+          previewCta.removeAttribute('rel');
+        }
+      }
+    };
+
+    if (animate && hasGSAP && !reducedMotion && previewEl) {
+      window.gsap.to([previewTitle, previewDesc, previewImg], {
+        opacity: 0,
+        duration: 0.16,
+        ease: 'power2.in',
+        onComplete: () => {
+          applyContent();
+          window.gsap.to([previewTitle, previewDesc, previewImg], {
+            opacity: 1,
+            duration: 0.28,
+            ease: 'power2.out',
+          });
+        },
+      });
+    } else {
+      applyContent();
+    }
+  }
+
+  function stepProgram(delta) {
+    const visible = getVisibleItems();
+    if (!visible.length) return;
+    const currentIndex = visible.findIndex((el) => el.dataset.id === activeProgramId);
+    const nextIndex = (currentIndex + delta + visible.length) % visible.length;
+    selectProgram(visible[nextIndex].dataset.id, true);
+  }
+
+  function applyTabFilter(tabKey, shouldSelectFirst = true) {
+    activeTab = tabKey;
+    const targetTab = tabButtons.find((btn) => btn.dataset.tab === tabKey) || tabButtons[0];
+
+    tabButtons.forEach((btn) => {
+      const isCurrent = btn === targetTab;
+      btn.classList.toggle('is-active', isCurrent);
+      btn.setAttribute('aria-selected', String(isCurrent));
+    });
+
+    updateTabsPill(targetTab);
+
+    programItems.forEach((item) => {
+      const cats = (item.dataset.cat || '').split(/\s+/);
+      const visible = tabKey === 'all' || cats.includes(tabKey);
+      item.classList.toggle('is-hidden', !visible);
+    });
+
+    const visible = getVisibleItems();
+    if (visible.length) {
+      const stillVisible = visible.some((el) => el.dataset.id === activeProgramId);
+      if (shouldSelectFirst && !stillVisible) {
+        selectProgram(visible[0].dataset.id, true);
+      }
+    }
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyTabFilter(btn.dataset.tab || 'all', true);
+    });
+  });
+
+  programItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      selectProgram(item.dataset.id, true);
+    });
+  });
+
+  if (progPrevBtn) progPrevBtn.addEventListener('click', () => stepProgram(-1));
+  if (progNextBtn) progNextBtn.addEventListener('click', () => stepProgram(1));
+
+  // Auto-avance à la fin de la barre de progression de 8s
+  if (plistEl) {
+    plistEl.addEventListener('animationend', (e) => {
+      if (!e.target.classList.contains('pitem__bar')) return;
+      const parentItem = e.target.closest('.pitem');
+      if (!parentItem || !parentItem.classList.contains('is-active')) return;
+      stepProgram(1);
+    });
+  }
+
+  // Pause au survol et hors écran
+  if (showcaseEl) {
+    let hovered = false;
+    let inView = true;
+
+    const syncPausedState = () => {
+      showcaseEl.classList.toggle('is-paused', hovered || !inView);
+    };
+
+    showcaseEl.addEventListener('mouseenter', () => {
+      hovered = true;
+      syncPausedState();
+    });
+
+    showcaseEl.addEventListener('mouseleave', () => {
+      hovered = false;
+      syncPausedState();
+    });
+
+    if ('IntersectionObserver' in window) {
+      const showcaseObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            inView = entry.isIntersecting;
+            syncPausedState();
+          });
+        },
+        { threshold: 0.15 }
+      );
+      showcaseObs.observe(showcaseEl);
+    }
+  }
+
+  // Clic sur CTA d'aperçu si lien non renseigné
+  if (previewCta) {
+    previewCta.addEventListener('click', (e) => {
+      const id = previewCta.dataset.programId;
+      if (!PROGRAM_LINKS[id]) {
+        e.preventDefault();
+        showToast('Le lien vers la page dédiée de ce programme sera bientôt disponible.');
+      }
+    });
+  }
+
+  // Init pilule des onglets
+  const initialActiveTab = tabButtons.find((b) => b.classList.contains('is-active'));
+  updateTabsPill(initialActiveTab);
+  window.addEventListener('resize', () => {
+    const cur = tabButtons.find((b) => b.classList.contains('is-active'));
+    updateTabsPill(cur);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const cur = tabButtons.find((b) => b.classList.contains('is-active'));
+      updateTabsPill(cur);
+    });
+  }
+
+  // ---------- Lien Bento -> Catalogue ----------
+  document.querySelectorAll('#bento-grid .tile[data-filter]').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      const filter = tile.dataset.filter || 'all';
+      applyTabFilter(filter, true);
+      const visible = getVisibleItems();
+      if (visible.length) selectProgram(visible[0].dataset.id, false);
+      scrollToTarget('#programmes');
+    });
+  });
+
+  // ---------- Simulateur d'orientation (Section 05) ----------
+  const ORIENT_MAP = {
+    commercial: {
+      title: 'Vente, persuasion et closing',
+      ids: ['01', '03', '08', '09', '10'],
+    },
+    communication: {
+      title: 'Présentation et communication',
+      ids: ['02', '04', '05', '09'],
+    },
+    clientele: {
+      title: 'Développement de clientèle',
+      ids: ['07', '01', '03'],
+    },
+    approfondir: {
+      title: 'Masterclass et approfondissement',
+      ids: ['06', '08', '01'],
+    },
+  };
+
+  const needButtons = Array.from(document.querySelectorAll('#needs-list .need'));
+  const simCount = document.getElementById('sim-count');
+  const simTitle = document.getElementById('sim-title');
+  const simList = document.getElementById('sim-list');
+
+  function renderRecommendations(needKey) {
+    const config = ORIENT_MAP[needKey];
+    if (!config || !simList) return;
+
+    if (simTitle) simTitle.textContent = config.title;
+    if (simCount) {
+      const count = config.ids.length;
+      simCount.textContent = `${count} programme${count > 1 ? 's' : ''}`;
+    }
+
+    simList.innerHTML = '';
+    config.ids.forEach((id) => {
+      const item = programItems.find((el) => el.dataset.id === id);
+      const data = item ? item.querySelector('.pdata') : null;
+      if (!data) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rec';
+      btn.innerHTML = `
+        <img src="${data.dataset.img}" alt="${data.dataset.title}">
+        <span>
+          <small>PROGRAMME ${id}</small>
+          <strong>${data.dataset.title}</strong>
+        </span>
+        <span class="rec__go" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      `;
+      btn.addEventListener('click', () => {
+        applyTabFilter('all', false);
+        selectProgram(id, false);
+        scrollToTarget('#programmes');
+      });
+      simList.appendChild(btn);
+    });
+  }
+
+  needButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      needButtons.forEach((b) => {
+        const isOn = b === btn;
+        b.classList.toggle('is-on', isOn);
+        b.setAttribute('aria-checked', String(isOn));
+      });
+      renderRecommendations(btn.dataset.need);
+    });
+  });
+
+  renderRecommendations('commercial');
+
+  // ---------- Témoignages vidéo Wistia (Section 08) ----------
+  const reel = document.getElementById('reel');
+  const reelPrev = document.getElementById('reel-prev');
+  const reelNext = document.getElementById('reel-next');
+  const reelBar = document.getElementById('reel-bar');
+  const rcards = Array.from(document.querySelectorAll('#reel .rcard'));
+
+  function updateReelProgress() {
+    if (!reel || !reelBar) return;
+    const maxScroll = reel.scrollWidth - reel.clientWidth;
+    if (maxScroll <= 0) {
+      reelBar.style.width = '100%';
+      return;
+    }
+    const pct = 20 + (reel.scrollLeft / maxScroll) * 80;
+    reelBar.style.width = `${Math.min(100, Math.max(20, pct))}%`;
+  }
+
+  if (reel) {
+    reel.addEventListener('scroll', updateReelProgress, { passive: true });
+    updateReelProgress();
+
+    // Navigation par flèches
+    const scrollByCard = (dir) => {
+      const card = rcards[0];
+      const step = card ? card.getBoundingClientRect().width + 18 : 280;
+      reel.scrollBy({ left: dir * step, behavior: reducedMotion ? 'auto' : 'smooth' });
+    };
+
+    if (reelPrev) reelPrev.addEventListener('click', () => scrollByCard(-1));
+    if (reelNext) reelNext.addEventListener('click', () => scrollByCard(1));
+
+    // Drag to scroll à la souris
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+
+    reel.addEventListener('mousedown', (e) => {
+      isDown = true;
+      moved = false;
+      startX = e.pageX;
+      startScroll = reel.scrollLeft;
+      reel.classList.add('is-drag');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 6) moved = true;
+      reel.scrollLeft = startScroll - dx;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDown) return;
+      isDown = false;
+      reel.classList.remove('is-drag');
+    });
+
+    // Chargement lazy Wistia au clic
+    rcards.forEach((card) => {
+      const playTrigger = card.querySelector('.rcard__play') || card;
+      playTrigger.addEventListener('click', (e) => {
+        if (moved) {
+          e.preventDefault();
+          return;
+        }
+        const mediaId = card.dataset.media;
+        const aspect = card.dataset.aspect || '0.5625';
+        const screen = card.querySelector('.rcard__screen');
+        if (!mediaId || !screen) return;
+
+        // Mettre en pause les autres lecteurs Wistia déjà montés
+        document.querySelectorAll('wistia-player').forEach((other) => {
+          if (other.closest('.rcard') !== card && typeof other.pause === 'function') {
+            try {
+              other.pause();
+            } catch (_) {}
+          }
+        });
+
+        if (!screen.querySelector('wistia-player')) {
+          const player = document.createElement('wistia-player');
+          player.setAttribute('media-id', mediaId);
+          player.setAttribute('aspect', aspect);
+          player.setAttribute('autoplay', '');
+          screen.appendChild(player);
+        }
+
+        card.classList.add('is-playing');
+      });
+    });
+  }
+
+  // ---------- Accordéon FAQ (Section 09) ----------
+  const faqItems = Array.from(document.querySelectorAll('#faq-list .qa__item'));
+  faqItems.forEach((item) => {
+    const btn = item.querySelector('.qa__btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+      faqItems.forEach((other) => {
+        other.classList.remove('is-open');
+        const otherBtn = other.querySelector('.qa__btn');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // ---------- Réseaux sociaux & mentions légales ----------
+  document.querySelectorAll('.social-link').forEach((link) => {
+    const name = link.dataset.social || '';
+    const url = SOCIAL_LINKS[name] || '';
+    if (url) {
+      link.setAttribute('href', url);
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast(`Le lien officiel ${name} de Houraye Dieye sera ajouté prochainement.`);
+      });
+    }
+  });
+
+  document.querySelectorAll('.legal-link').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('Document légal à renseigner avant la mise en ligne.');
+    });
+  });
+})();
+
+</script>
+</head>
+<body>
+
+  <!-- ======================================================================
+       NAVIGATION FLOTTANTE
+       ====================================================================== -->
+  <div class="nav-wrap" id="nav-wrap">
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#accueil" class="brand">
+        <span class="brand__mark" aria-hidden="true">HD</span>
+        <span class="brand__name">Houraye Dieye</span>
+      </a>
+
+      <div class="nav__links" id="nav-links">
+        <a href="#univers">Univers</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#a-propos">À propos</a>
+        <a href="#temoignages">Témoignages</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav__right">
+        <!-- From Uiverse.io by Creatlydev -->
+        <a href="#programmes" class="button">
+          <span class="button__text">Les programmes</span>
+          <span class="button__icon-wrapper" aria-hidden="true">
+            <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+              <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+            </svg>
+            <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+              <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+            </svg>
+          </span>
+        </a>
+
+        <button type="button" class="nav__burger" id="nav-burger" aria-expanded="false" aria-controls="nav-mobile" aria-label="Ouvrir le menu">
+          <i data-lucide="menu" width="18" height="18"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="nav__mobile" id="nav-mobile" aria-hidden="true">
+      <a href="#univers">Univers</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#orientation">Orientation</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#temoignages">Témoignages</a>
+      <a href="#faq">FAQ</a>
+      <a href="#programmes" class="button">
+        <span class="button__text">Découvrir les programmes</span>
+        <span class="button__icon-wrapper" aria-hidden="true">
+          <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+            <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+          </svg>
+          <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+            <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         SECTION 01 — HERO (centré + mockup vidéo de présentation)
+         ==================================================================== -->
+    <section class="section hero" id="accueil">
+      <div class="hero__rays" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero__kicker glass" data-reveal>
+          <span class="hero__kicker-icon" aria-hidden="true">
+            <i data-lucide="sparkles" width="13" height="13"></i>
+          </span>
+          <span>Houraye Dieye · L'univers des formations et des accompagnements</span>
+        </div>
+
+        <h1 class="hero__title" data-split>
+          Développez votre potentiel. Maîtrisez votre art. <em>Passez à un autre niveau.</em>
+        </h1>
+
+        <div class="hero__sub" data-reveal>
+          <p>Que vous souhaitiez mieux vendre, développer votre clientèle, maîtriser votre communication ou renforcer vos compétences, découvrez les formations et programmes conçus par Houraye Dieye pour vous aider à évoluer et à atteindre vos ambitions.</p>
+          <p>Apprenez, expérimentez et développez les compétences qui feront la différence dans votre parcours professionnel.</p>
+        </div>
+
+        <!-- Mockup navigateur + emplacement vidéo de présentation -->
+        <div class="mockup-stage">
+          <div class="float-chip glass float-chip--l" aria-hidden="true">
+            <div class="float-chip__icon">
+              <i data-lucide="layers" width="18" height="18"></i>
+            </div>
+            <div>
+              <strong>10 programmes disponibles</strong>
+              <span>Vente · Closing · Webinaires</span>
+            </div>
+          </div>
+
+          <div class="float-chip glass float-chip--r" aria-hidden="true">
+            <div class="float-chip__icon">
+              <i data-lucide="compass" width="18" height="18"></i>
+            </div>
+            <div>
+              <strong>Parcours progressif</strong>
+              <span>De l'apprentissage à l'action</span>
+            </div>
+          </div>
+
+          <div class="mockup glass" id="hero-mockup">
+            <div class="mockup__bar" aria-hidden="true">
+              <div class="mockup__dots">
+                <i></i><i></i><i></i>
+              </div>
+              <div class="mockup__url">
+                <i data-lucide="lock" width="11" height="11"></i>
+                <span>houraye-dieye.com · présentation</span>
+              </div>
+              <div class="mockup__bar-spacer"></div>
+            </div>
+
+            <!-- Pour intégrer la vidéo plus tard : renseigner data-video-id="ID_WISTIA" ou data-video-url="URL" -->
+            <div class="video" id="hero-video" data-video-id="" data-video-url="">
+              <button type="button" class="video__cover" id="hero-video-btn" aria-label="Lire la vidéo de présentation de Houraye Dieye">
+                <div class="video__copy">
+                  <span class="video__label">
+                    <i data-lucide="play-circle" width="14" height="14"></i>
+                    Vidéo de présentation
+                  </span>
+                  <h2 class="video__heading">Découvrez l'univers Houraye Dieye</h2>
+                  <span class="video__play">
+                    <span class="video__play-btn" aria-hidden="true">
+                      <i data-lucide="play" width="22" height="22"></i>
+                    </span>
+                    <span>Regarder la présentation</span>
+                  </span>
+                </div>
+
+                <div class="video__portrait">
+                  <img src="./assets/houraye-coach.webp" alt="Houraye Dieye, formatrice et coach" width="900" height="975">
+                </div>
+              </button>
+
+              <div class="video__meta" aria-hidden="true">
+                <span class="video__chip">Formations &amp; accompagnements</span>
+                <span class="video__chip">Vente · Closing · Communication</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__actions" data-reveal>
+          <a href="#programmes" class="button button--lg">
+            <span class="button__text">Découvrir les programmes</span>
+            <span class="button__icon-wrapper" aria-hidden="true">
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+            </span>
+          </a>
+
+          <a href="#a-propos" class="button button--lg button--ghost">
+            <span class="button__text">Qui est Houraye Dieye ?</span>
+            <span class="button__icon-wrapper" aria-hidden="true">
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <!-- Élément de confiance : avatars + étoiles -->
+        <div class="trust" data-reveal>
+          <div class="trust__row">
+            <div class="avatars" aria-hidden="true">
+              <img src="./assets/avatars/a1.jpg" alt="" width="38" height="38">
+              <img src="./assets/avatars/a2.jpg" alt="" width="38" height="38">
+              <img src="./assets/avatars/a3.jpg" alt="" width="38" height="38">
+              <img src="./assets/avatars/a4.jpg" alt="" width="38" height="38">
+              <img src="./assets/avatars/a5.jpg" alt="" width="38" height="38">
+              <span>+</span>
+            </div>
+
+            <div class="stars" aria-label="Retours vidéo des participants">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+          </div>
+
+          <p class="trust__text"><b>Ils ont rejoint les programmes</b> — <a href="#temoignages">voir les 7 témoignages vidéo</a></p>
+        </div>
+      </div>
+
+      <!-- Bandeau défilant des thématiques -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__item">Vente</span>
+          <span class="marquee__item">Persuasion</span>
+          <span class="marquee__item">Communication</span>
+          <span class="marquee__item">Closing</span>
+          <span class="marquee__item">Webinaires</span>
+          <span class="marquee__item">Développement de clientèle</span>
+          <span class="marquee__item">Vente</span>
+          <span class="marquee__item">Persuasion</span>
+          <span class="marquee__item">Communication</span>
+          <span class="marquee__item">Closing</span>
+          <span class="marquee__item">Webinaires</span>
+          <span class="marquee__item">Développement de clientèle</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02 — INTRODUCTION
+         ==================================================================== -->
+    <section class="section section--alt" id="introduction">
+      <div class="glow" style="width: 480px; height: 480px; left: -180px; top: 80px;" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="intro__grid">
+          <div class="intro__sticky">
+            <span class="eyebrow">Bienvenue dans mon univers</span>
+            <h2 class="title" data-split>Votre évolution commence par les bonnes connaissances et les bonnes décisions.</h2>
+          </div>
+
+          <div>
+            <div class="intro__statement" id="intro-statement">
+              <p>Réussir ne repose pas uniquement sur la motivation. Il faut aussi acquérir les bonnes compétences, comprendre les mécanismes qui font la différence et savoir les appliquer au bon moment.</p>
+              <p>C'est dans cette dynamique que s'inscrivent les formations et accompagnements de Houraye Dieye.</p>
+              <p>À travers différents programmes, vous accédez à des enseignements, des méthodes et des ressources pour développer votre potentiel, renforcer votre expertise et avancer avec davantage de confiance dans vos projets.</p>
+            </div>
+
+            <div class="quote-card glass" data-reveal>
+              <span class="quote-card__icon" aria-hidden="true">
+                <i data-lucide="shield-check" width="20" height="20"></i>
+              </span>
+              <p>Parce que votre prochaine étape mérite une véritable préparation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Processus en 3 étapes + courbe ondulée -->
+        <div class="process" data-reveal>
+          <svg class="process__wave" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+            <path class="base" d="M 80 30 Q 250 4, 500 30 T 920 30" />
+            <path class="live" id="process-path" d="M 80 30 Q 250 4, 500 30 T 920 30" />
+          </svg>
+
+          <div class="process__steps">
+            <article class="step">
+              <div class="step__num">01</div>
+              <h3>Acquérir</h3>
+              <p>Acquérir les bonnes compétences autour de la vente, de la persuasion, du closing et de la communication.</p>
+            </article>
+
+            <article class="step">
+              <div class="step__num">02</div>
+              <h3>Comprendre</h3>
+              <p>Comprendre les mécanismes qui font la différence dans vos échanges commerciaux et vos prises de parole.</p>
+            </article>
+
+            <article class="step">
+              <div class="step__num">03</div>
+              <h3>Appliquer</h3>
+              <p>Savoir les appliquer au bon moment pour renforcer votre expertise et avancer avec davantage de confiance.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 03 — PRÉSENTATION DE L'UNIVERS (Bento interactif)
+         ==================================================================== -->
+    <section class="section" id="univers">
+      <div class="container">
+        <div class="head center">
+          <span class="eyebrow">Un univers, plusieurs possibilités</span>
+          <h2 class="title" data-split>Quel que soit votre objectif, trouvez le programme qui vous correspond.</h2>
+          <p class="lead" data-reveal>Chaque personne possède ses propres ambitions, ses défis et son rythme d'évolution.</p>
+        </div>
+
+        <div class="bento" id="bento-grid">
+          <!-- Tuile A : Vente -->
+          <button type="button" class="tile glass tile--a" data-filter="vente">
+            <div class="tile__bg">
+              <img src="./assets/programmes/prog-10.jpg" alt="La vente dans l'univers Houraye Dieye">
+            </div>
+
+            <div class="tile__top">
+              <span class="tile__icon" aria-hidden="true"><i data-lucide="trending-up" width="18" height="18"></i></span>
+              <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </div>
+
+            <div class="mini-deal glass" aria-hidden="true">
+              <div class="mini-deal__row">
+                <span class="mini-deal__dot"><i data-lucide="briefcase" width="14" height="14"></i></span>
+                <span>Approche commerciale</span>
+                <small>05 programmes</small>
+              </div>
+              <div class="mini-deal__bar"><i></i></div>
+            </div>
+
+            <div class="tile__body">
+              <h3>Vente</h3>
+              <p>Développez votre approche commerciale, apprenez à mieux conduire vos échanges et transformez votre regard sur la vente.</p>
+            </div>
+          </button>
+
+          <!-- Tuile B : Persuasion -->
+          <button type="button" class="tile glass tile--b" data-filter="vente">
+            <div class="tile__top">
+              <span class="tile__icon" aria-hidden="true"><i data-lucide="message-square-quote" width="18" height="18"></i></span>
+              <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </div>
+
+            <div class="bubbles" aria-hidden="true">
+              <span class="bubble bubble--in">Comprendre son interlocuteur</span>
+              <span class="bubble bubble--out">Valoriser son offre avec clarté</span>
+            </div>
+
+            <div class="tile__body">
+              <h3>Persuasion</h3>
+              <p>Défendez vos idées et présentez votre proposition de valeur de manière pertinente.</p>
+            </div>
+          </button>
+
+          <!-- Tuile C : Closing (seule carte pleine couleur accent #502976) -->
+          <button type="button" class="tile tile--accent tile--c" data-filter="closing">
+            <div class="tile__top">
+              <span class="tile__icon" aria-hidden="true"><i data-lucide="handshake" width="18" height="18"></i></span>
+              <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </div>
+
+            <span class="tile__big" aria-hidden="true">+</span>
+
+            <div class="tile__body">
+              <h3>Closing</h3>
+              <p>De la compréhension des besoins à l'accompagnement de la décision d'achat.</p>
+            </div>
+          </button>
+
+          <!-- Tuile D : Communication -->
+          <button type="button" class="tile glass tile--d" data-filter="communication">
+            <div class="tile__top">
+              <span class="tile__icon" aria-hidden="true"><i data-lucide="mic" width="18" height="18"></i></span>
+              <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </div>
+
+            <div class="wave-bars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="tile__body">
+              <h3>Communication</h3>
+              <p>Créez une première impression positive et donnez davantage d'impact à vos prises de parole.</p>
+            </div>
+          </button>
+
+          <!-- Tuile E : Webinaires -->
+          <button type="button" class="tile glass tile--e" data-filter="webinaires">
+            <div class="tile__bg">
+              <img src="./assets/programmes/prog-04.jpg" alt="Les webinaires dans l'univers Houraye Dieye">
+            </div>
+
+            <div class="tile__top">
+              <span class="tile__icon" aria-hidden="true"><i data-lucide="video" width="18" height="18"></i></span>
+              <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </div>
+
+            <div class="tile__body">
+              <h3>Webinaires</h3>
+              <p>Des programmes dédiés pour franchir une nouvelle étape dans votre parcours d'apprentissage.</p>
+            </div>
+          </button>
+
+          <!-- Tuile F : Développement de clientèle -->
+          <button type="button" class="tile glass tile--f" data-filter="clientele">
+            <div class="tile__body">
+              <h3>Développement de clientèle</h3>
+              <p>Passez d'une recherche ponctuelle à une démarche structurée pour identifier et attirer vos prochains clients.</p>
+            </div>
+
+            <div class="days" aria-hidden="true">
+              <span class="day is-on"><small>J1</small><i></i></span>
+              <span class="day is-on"><small>J2</small><i></i></span>
+              <span class="day is-on"><small>J3</small><i></i></span>
+              <span class="day"><small>J4</small><i></i></span>
+              <span class="day"><small>J5</small><i></i></span>
+              <span class="day"><small>J6</small><i></i></span>
+              <span class="day is-goal"><small>J7</small><i></i></span>
+            </div>
+          </button>
+        </div>
+
+        <div class="univers__note" data-reveal>
+          <p>C'est pourquoi l'univers Houraye Dieye rassemble plusieurs formations et programmes autour de différentes compétences : la vente, la persuasion, la communication, le closing, les webinaires et le développement de clientèle.</p>
+          <p style="margin-top: 12px;">Que vous soyez au début de votre parcours ou déjà engagé dans une activité professionnelle, vous pouvez explorer les programmes correspondant à vos besoins.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 04 — LES FORMATIONS ET PROGRAMMES (Showcase interactif)
+         ==================================================================== -->
+    <section class="section section--alt" id="programmes">
+      <div class="glow" style="width: 560px; height: 560px; right: -200px; top: 120px;" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="head center">
+          <span class="eyebrow">Explorez le catalogue</span>
+          <h2 class="title" data-split>Des programmes pour apprendre, progresser et passer à l'action.</h2>
+          <p class="lead" data-reveal>Découvrez l'ensemble des formations disponibles et choisissez celle qui correspond à vos objectifs actuels.</p>
+        </div>
+
+        <!-- Filtres par thématique avec pilule coulissante -->
+        <div class="tabs__wrap" data-reveal>
+          <div class="tabs glass" id="cat-tabs" role="tablist" aria-label="Filtrer les programmes par thématique">
+            <span class="tabs__pill" id="tabs-pill" aria-hidden="true"></span>
+            <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="all">Tous</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="vente">Vente &amp; persuasion</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="closing">Closing</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="webinaires">Webinaires</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="communication">Communication</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="clientele">Clientèle</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="masterclass">Masterclass</button>
+          </div>
+        </div>
+
+        <!-- Showcase split : liste des 10 programmes + aperçu visuel sticky -->
+        <div class="showcase" id="showcase">
+          <div class="plist glass" id="plist" role="listbox" aria-label="Liste des programmes">
+
+            <button type="button" class="pitem is-active" role="option" aria-selected="true" data-id="01" data-cat="vente masterclass">
+              <span class="pitem__num">01</span>
+              <span class="pitem__title">Masterclass Privée Le Jeu de la Vente Africa</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Vente · Masterclass" data-title="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA" data-cta="DÉCOUVRIR LA MASTERCLASS" data-img="./assets/programmes/prog-01.jpg">
+                <p>La vente est une compétence qui s'apprend, se développe et se perfectionne.</p>
+                <p>Cette masterclass vous invite à approfondir votre compréhension de la vente et à découvrir les approches nécessaires pour mieux conduire vos échanges commerciaux.</p>
+                <p>Un rendez-vous pour celles et ceux qui souhaitent développer leur approche commerciale et renforcer leur capacité à vendre.</p>
+              </span>
+            </button>
+
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="02" data-cat="communication">
+              <span class="pitem__num">02</span>
+              <span class="pitem__title">L'Art de se présenter avec impact</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Communication" data-title="L'ART DE SE PRÉSENTER AVEC IMPACT" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-02.jpg">
+                <p>Savoir se présenter est une compétence essentielle pour créer une première impression positive et marquer les esprits.</p>
+                <p>Découvrez comment travailler votre présentation, mieux communiquer votre valeur et donner davantage d'impact à vos prises de parole.</p>
+                <p>Un programme pour celles et ceux qui veulent apprendre à mieux se présenter et à valoriser leur personnalité et leur expertise.</p>
+              </span>
+            </button>
+
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="03" data-cat="closing vente">
+              <span class="pitem__num">03</span>
+              <span class="pitem__title">CLOSING+™</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Closing · Vente" data-title="CLOSING+™" data-cta="DÉCOUVRIR CLOSING+™" data-img="./assets/programmes/prog-03.jpg">
+                <p>Transformer une opportunité commerciale en décision d'achat demande bien plus qu'un simple argumentaire.</p>
+                <p>Avec CLOSING+™, explorez l'univers du closing et développez votre approche des échanges commerciaux, de la compréhension des besoins à l'accompagnement de la décision.</p>
+                <p>Un programme destiné à celles et ceux qui souhaitent renforcer leurs compétences dans la conclusion des ventes.</p>
+              </span>
+            </button>
+
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="04" data-cat="webinaires">
+              <span class="pitem__num">04</span>
+              <span class="pitem__title">WÉBI+™</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Webinaires" data-title="WÉBI+™" data-cta="DÉCOUVRIR WÉBI+™" data-img="./assets/programmes/prog-04.jpg">
+                <p>Découvrez WÉBI+™, un programme de l'univers Houraye Dieye.</p>
+                <p>Explorez une nouvelle opportunité de développer vos compétences et d'enrichir votre parcours grâce à une formation pensée pour vous faire progresser.</p>
+              </span>
+            </button>
+
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="05" data-cat="webinaires">
+              <span class="pitem__num">05</span>
+              <span class="pitem__title">Fix Webi™</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Webinaires" data-title="Fix Webi™" data-cta="DÉCOUVRIR FIX WEBI™" data-img="./assets/programmes/prog-05.jpg">
+                <p>Découvrez Fix Webi™, un programme dédié à celles et ceux qui souhaitent aller plus loin dans leur parcours d'apprentissage.</p>
+                <p>Explorez son contenu et découvrez comment ce programme peut s'inscrire dans vos objectifs de développement.</p>
+              </span>
+            </button>
+
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="06" data-cat="masterclass">
+              <span class="pitem__num">06</span>
+              <span class="pitem__title">Masterclass Exclusive 2026</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Masterclass" data-title="MASTERCLASS EXCLUSIVE 2026" data-cta="DÉCOUVRIR LA MASTERCLASS 2026" data-img="./assets/programmes/prog-06.jpg">
+                <p>Une occasion de découvrir de nouveaux enseignements, d'approfondir vos connaissances et de développer votre approche professionnelle.</p>
+                <p>La Masterclass Exclusive 2026 vous invite à explorer une expérience d'apprentissage autour des thématiques proposées par Houraye Dieye.</p>
+              </span>
+            </button>
+
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="07" data-cat="clientele vente">
+              <span class="pitem__num">07</span>
+              <span class="pitem__title">(Afrique) 7 Jours pour trouver tes 5 prochains clients</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Clientèle · Prospection" data-title="(AFRIQUE) 7 JOURS POUR TROUVER TES 5 PROCHAINS CLIENTS" data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-07.jpg">
+                <p>Trouver de nouveaux clients est un enjeu majeur pour toute personne qui souhaite développer son activité.</p>
+                <p>Ce programme de 7 jours vous propose de vous concentrer sur un objectif concret : mettre en place une démarche pour identifier et attirer vos cinq prochains clients.</p>
+                <p>Une opportunité pour passer de la recherche de clients à une démarche plus structurée de prospection.</p>
+              </span>
+            </button>
+
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="08" data-cat="vente masterclass">
+              <span class="pitem__num">08</span>
+              <span class="pitem__title">Formation Le Jeu de la Vente™ : Elite Pro</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Vente · Approfondissement" data-title="FORMATION LE JEU DE LA VENTE™ : ELITE PRO" data-cta="DÉCOUVRIR ELITE PRO" data-img="./assets/programmes/prog-08.jpg">
+                <p>Vous souhaitez aller plus loin dans votre maîtrise de la vente ?</p>
+                <p>Le Jeu de la Vente™ : Elite Pro est un programme à découvrir pour approfondir votre approche commerciale et développer votre expertise dans l'univers de la vente.</p>
+                <p>Explorez cette formation et découvrez les enseignements proposés pour franchir une nouvelle étape dans votre progression.</p>
+              </span>
+            </button>
+
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="09" data-cat="vente communication">
+              <span class="pitem__num">09</span>
+              <span class="pitem__title">L'Art de la persuasion dans la vente</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Persuasion · Vente" data-title="L'ART DE LA PERSUASION DANS LA VENTE" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-09.jpg">
+                <p>Convaincre ne consiste pas à parler davantage. Il s'agit de savoir communiquer, comprendre son interlocuteur et présenter une proposition de valeur de manière pertinente.</p>
+                <p>Cette formation vous invite à explorer les mécanismes de la persuasion appliqués à la vente et à développer une communication commerciale plus convaincante.</p>
+                <p>Apprenez à mieux défendre vos idées, valoriser vos offres et conduire vos échanges avec davantage d'impact.</p>
+              </span>
+            </button>
+
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="10" data-cat="vente">
+              <span class="pitem__num">10</span>
+              <span class="pitem__title">3 Jours pour transformer ta façon de vendre — avec plaisir, clarté et impact.</span>
+              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
+              <span class="pitem__bar" aria-hidden="true"></span>
+              <span class="pdata" data-badge="Vente · 3 Jours" data-title="3 JOURS POUR TRANSFORMER TA FAÇON DE VENDRE — AVEC PLAISIR, CLARTÉ ET IMPACT." data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-10.jpg">
+                <p>Et si vous pouviez changer votre regard sur la vente ?</p>
+                <p>Pendant trois jours, découvrez une autre manière d'aborder vos échanges commerciaux et de développer votre approche de la vente.</p>
+                <p>Un programme qui met l'accent sur trois dimensions essentielles : le plaisir de vendre, la clarté dans votre communication et l'impact de votre démarche commerciale.</p>
+              </span>
+            </button>
+          </div>
+
+          <!-- Carte d'aperçu active -->
+          <article class="preview glass" id="preview" aria-live="polite">
+            <div class="preview__media">
+              <img id="preview-img" src="./assets/programmes/prog-01.jpg" alt="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA">
+              <div class="preview__badges">
+                <span class="badge badge--accent" id="preview-num">PROGRAMME 01</span>
+                <span class="badge" id="preview-badge">Vente · Masterclass</span>
+              </div>
+            </div>
+
+            <div class="preview__body">
+              <h3 class="preview__title" id="preview-title">MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA</h3>
+
+              <div class="preview__desc" id="preview-desc">
+                <p>La vente est une compétence qui s'apprend, se développe et se perfectionne.</p>
+                <p>Cette masterclass vous invite à approfondir votre compréhension de la vente et à découvrir les approches nécessaires pour mieux conduire vos échanges commerciaux.</p>
+                <p>Un rendez-vous pour celles et ceux qui souhaitent développer leur approche commerciale et renforcer leur capacité à vendre.</p>
+              </div>
+
+              <div class="preview__foot">
+                <!-- From Uiverse.io by Creatlydev -->
+                <a href="#" class="button" id="preview-cta" data-program-id="01">
+                  <span class="button__text" id="preview-cta-text">DÉCOUVRIR LA MASTERCLASS</span>
+                  <span class="button__icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                      <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                    </svg>
+                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                      <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                    </svg>
+                  </span>
+                </a>
+
+                <div class="preview__nav">
+                  <button type="button" class="round-btn" id="prog-prev" aria-label="Programme précédent">
+                    <i data-lucide="arrow-left" width="18" height="18"></i>
+                  </button>
+                  <button type="button" class="round-btn" id="prog-next" aria-label="Programme suivant">
+                    <i data-lucide="arrow-right" width="18" height="18"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Programmes 11, 12 et 13 — À venir -->
+        <div class="locked-head" data-reveal>
+          <h3>Programmes 11, 12 et 13</h3>
+          <p>Les trois autres formations du catalogue seront intégrées ici dès que leurs intitulés et leurs informations seront disponibles.</p>
+        </div>
+
+        <div class="locked" data-reveal>
+          <div class="lcard glass">
+            <img src="./assets/programmes/prog-03.jpg" alt="">
+            <div class="lcard__inner">
+              <span class="lcard__num">PROGRAMME 11</span>
+              <span class="lcard__lock">
+                <i data-lucide="lock" width="14" height="14"></i>
+                Bientôt disponible
+              </span>
+              <div>
+                <div class="lcard__line"></div>
+                <div class="lcard__line"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lcard glass">
+            <img src="./assets/programmes/prog-08.jpg" alt="">
+            <div class="lcard__inner">
+              <span class="lcard__num">PROGRAMME 12</span>
+              <span class="lcard__lock">
+                <i data-lucide="lock" width="14" height="14"></i>
+                Bientôt disponible
+              </span>
+              <div>
+                <div class="lcard__line"></div>
+                <div class="lcard__line"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lcard glass">
+            <img src="./assets/programmes/prog-05.jpg" alt="">
+            <div class="lcard__inner">
+              <span class="lcard__num">PROGRAMME 13</span>
+              <span class="lcard__lock">
+                <i data-lucide="lock" width="14" height="14"></i>
+                Bientôt disponible
+              </span>
+              <div>
+                <div class="lcard__line"></div>
+                <div class="lcard__line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 05 — ORIENTATION DES VISITEURS (Simulateur)
+         ==================================================================== -->
+    <section class="section" id="orientation">
+      <div class="container">
+        <div class="orient">
+          <div>
+            <span class="eyebrow">Trouvez votre prochaine étape</span>
+            <h2 class="title" data-split>Quel que soit votre point de départ, il existe un programme pour accompagner votre progression.</h2>
+            <p class="lead" style="margin-top: 20px;" data-reveal>Vous avez un objectif précis, mais vous ne savez pas encore quelle formation choisir ? Commencez par identifier votre besoin :</p>
+
+            <div class="needs" id="needs-list" role="radiogroup" aria-label="Sélectionner votre besoin principal">
+              <button type="button" class="need is-on" role="radio" aria-checked="true" data-need="commercial">
+                <span class="need__icon" aria-hidden="true"><i data-lucide="trending-up" width="18" height="18"></i></span>
+                <span>
+                  <h3>Vous souhaitez développer vos compétences commerciales ?</h3>
+                  <p>Explorez les programmes consacrés à la vente, à la persuasion et au closing.</p>
+                </span>
+                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
+              </button>
+
+              <button type="button" class="need" role="radio" aria-checked="false" data-need="communication">
+                <span class="need__icon" aria-hidden="true"><i data-lucide="mic" width="18" height="18"></i></span>
+                <span>
+                  <h3>Vous souhaitez mieux vous présenter et communiquer ?</h3>
+                  <p>Découvrez les formations dédiées à la présentation et à l'impact.</p>
+                </span>
+                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
+              </button>
+
+              <button type="button" class="need" role="radio" aria-checked="false" data-need="clientele">
+                <span class="need__icon" aria-hidden="true"><i data-lucide="users" width="18" height="18"></i></span>
+                <span>
+                  <h3>Vous souhaitez développer votre clientèle ?</h3>
+                  <p>Explorez les programmes axés sur la recherche de clients et la prospection.</p>
+                </span>
+                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
+              </button>
+
+              <button type="button" class="need" role="radio" aria-checked="false" data-need="approfondir">
+                <span class="need__icon" aria-hidden="true"><i data-lucide="layers" width="18" height="18"></i></span>
+                <span>
+                  <h3>Vous souhaitez approfondir vos connaissances ?</h3>
+                  <p>Découvrez les différentes masterclass et formations disponibles.</p>
+                </span>
+                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sim glass" data-reveal>
+            <div class="sim__head">
+              <span class="sim__label">Programmes correspondants</span>
+              <span class="sim__count" id="sim-count">5 programmes</span>
+            </div>
+
+            <h3 class="sim__title" id="sim-title">Vente, persuasion et closing</h3>
+
+            <div class="sim__list" id="sim-list" aria-live="polite"></div>
+
+            <div class="sim__foot">
+              <p>Cliquez sur un programme pour consulter sa présentation complète.</p>
+              <!-- From Uiverse.io by Creatlydev -->
+              <a href="#programmes" class="button">
+                <span class="button__text">Explorer tous les programmes</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                    <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                  </svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                    <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 06 — POURQUOI CHOISIR CET UNIVERS ? (Value Stack + Dot Chart)
+         ==================================================================== -->
+    <section class="section section--alt" id="pourquoi">
+      <div class="glow" style="width: 520px; height: 520px; left: 50%; top: -120px; transform: translateX(-50%);" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="head center">
+          <span class="eyebrow">Apprendre avec une intention</span>
+          <h2 class="title" data-split>Ne vous contentez pas d'accumuler des connaissances. Donnez-leur une direction.</h2>
+          <p class="lead" data-reveal>Chaque formation représente une possibilité d'apprentissage et une occasion de travailler sur une compétence particulière.</p>
+        </div>
+
+        <div class="stack glass" data-reveal>
+          <div class="stack__chart">
+            <div class="stack__chart-head">
+              <span>En explorant les programmes Houraye Dieye, vous pouvez :</span>
+              <strong>6 axes de progression</strong>
+            </div>
+            <div class="dots" id="dots-chart" aria-hidden="true"></div>
+          </div>
+
+          <ul class="stack__rows">
+            <li class="srow">
+              <span class="srow__icon" aria-hidden="true"><i data-lucide="award" width="18" height="18"></i></span>
+              <p>Développer de nouvelles compétences professionnelles.</p>
+              <span class="srow__tag">Compétences</span>
+            </li>
+            <li class="srow">
+              <span class="srow__icon" aria-hidden="true"><i data-lucide="trending-up" width="18" height="18"></i></span>
+              <p>Approfondir votre maîtrise de la vente.</p>
+              <span class="srow__tag">Maîtrise</span>
+            </li>
+            <li class="srow">
+              <span class="srow__icon" aria-hidden="true"><i data-lucide="mic" width="18" height="18"></i></span>
+              <p>Améliorer votre communication et votre présentation.</p>
+              <span class="srow__tag">Impact</span>
+            </li>
+            <li class="srow">
+              <span class="srow__icon" aria-hidden="true"><i data-lucide="compass" width="18" height="18"></i></span>
+              <p>Découvrir de nouvelles approches commerciales.</p>
+              <span class="srow__tag">Approches</span>
+            </li>
+            <li class="srow">
+              <span class="srow__icon" aria-hidden="true"><i data-lucide="target" width="18" height="18"></i></span>
+              <p>Structurer votre démarche de prospection.</p>
+              <span class="srow__tag">Structure</span>
+            </li>
+            <li class="srow">
+              <span class="srow__icon" aria-hidden="true"><i data-lucide="arrow-up-right" width="18" height="18"></i></span>
+              <p>Continuer à faire évoluer votre expertise.</p>
+              <span class="srow__tag">Évolution</span>
+            </li>
+          </ul>
+
+          <div class="stack__foot">
+            <p>Votre progression commence lorsque vous décidez de passer à l'action.</p>
+            <!-- From Uiverse.io by Creatlydev -->
+            <a href="#programmes" class="button">
+              <span class="button__text">Découvrir les programmes</span>
+              <span class="button__icon-wrapper" aria-hidden="true">
+                <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                  <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                </svg>
+                <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                  <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 07 — À PROPOS DE HOURAYE DIEYE
+         ==================================================================== -->
+    <section class="section" id="a-propos">
+      <div class="container">
+        <div class="about">
+          <div class="about__visual" data-reveal>
+            <div class="about__halo" aria-hidden="true"></div>
+            <img class="about__img" src="./assets/houraye-coach.webp" alt="Portrait de Houraye Dieye, formatrice et coach" width="900" height="975">
+
+            <span class="about__chip glass about__chip--1">
+              <i data-lucide="award" width="15" height="15"></i>
+              Vente &amp; Closing
+            </span>
+            <span class="about__chip glass about__chip--2">
+              <i data-lucide="mic" width="15" height="15"></i>
+              Communication
+            </span>
+            <span class="about__chip glass about__chip--3">
+              <i data-lucide="briefcase" width="15" height="15"></i>
+              Développement commercial
+            </span>
+          </div>
+
+          <div class="about__copy">
+            <span class="eyebrow">Rencontrez votre formatrice</span>
+            <h2 class="title" data-split>Derrière chaque programme, une volonté de transmettre et de faire évoluer les pratiques.</h2>
+
+            <p data-reveal>Houraye Dieye vous ouvre les portes de son univers de formations et d'accompagnements.</p>
+            <p data-reveal>À travers les différents programmes qu'elle propose, elle partage des ressources et des enseignements autour de compétences essentielles pour évoluer dans le monde professionnel, notamment la vente, la communication et le développement commercial.</p>
+            <p data-reveal>Son univers s'adresse aux personnes qui souhaitent apprendre, se perfectionner et donner une nouvelle dimension à leurs ambitions.</p>
+
+            <div class="about__sign" data-reveal>Houraye Dieye</div>
+
+            <div class="facts" data-reveal>
+              <div class="fact glass">
+                <strong>10</strong>
+                <span>programmes disponibles dès maintenant</span>
+              </div>
+              <div class="fact glass">
+                <strong>6</strong>
+                <span>thématiques clés explorées</span>
+              </div>
+              <div class="fact glass">
+                <strong>3</strong>
+                <span>nouveaux programmes à venir</span>
+              </div>
+            </div>
+
+            <!-- From Uiverse.io by Creatlydev -->
+            <a href="#programmes" class="button button--lg" data-reveal>
+              <span class="button__text">En savoir plus</span>
+              <span class="button__icon-wrapper" aria-hidden="true">
+                <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                  <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                </svg>
+                <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                  <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 08 — TÉMOIGNAGES VIDÉO WISTIA
+         ==================================================================== -->
+    <section class="section section--alt" id="temoignages">
+      <div class="container">
+        <div class="reel-head">
+          <div>
+            <span class="eyebrow">Ils ont fait le pas</span>
+            <h2 class="title" data-split>Découvrez les expériences de celles et ceux qui ont rejoint les programmes.</h2>
+            <p class="lead" style="margin-top: 18px;" data-reveal>Derrière chaque parcours d'apprentissage, il y a une expérience, une prise de conscience et parfois une nouvelle manière d'aborder son activité.</p>
+            <p class="lead" style="margin-top: 10px;" data-reveal>Découvrez les témoignages des participants aux formations et accompagnements de Houraye Dieye.</p>
+          </div>
+
+          <div class="reel-ctrl" data-reveal>
+            <div class="reel-progress" aria-hidden="true"><i id="reel-bar"></i></div>
+            <button type="button" class="round-btn" id="reel-prev" aria-label="Témoignage précédent">
+              <i data-lucide="arrow-left" width="18" height="18"></i>
+            </button>
+            <button type="button" class="round-btn" id="reel-next" aria-label="Témoignage suivant">
+              <i data-lucide="arrow-right" width="18" height="18"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="reel" id="reel" tabindex="0" aria-label="Vidéos témoignages des participants">
+          <article class="rcard" data-media="ckd4lrv73x" data-aspect="0.5625">
+            <div class="rcard__frame glass">
+              <div class="rcard__screen">
+                <img src="./assets/thumbs/t1.jpg" alt="Témoignage vidéo 01 d'un participant">
+                <button type="button" class="rcard__play" aria-label="Lire le témoignage vidéo 01">
+                  <i data-lucide="play" width="22" height="22"></i>
+                </button>
+                <div class="rcard__meta">
+                  <span>Témoignage 01</span>
+                  <span><i data-lucide="volume-2" width="13" height="13"></i> Vidéo</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rcard" data-media="pu8tuohxjq" data-aspect="0.5625">
+            <div class="rcard__frame glass">
+              <div class="rcard__screen">
+                <img src="./assets/thumbs/t2.jpg" alt="Témoignage vidéo 02 d'un participant">
+                <button type="button" class="rcard__play" aria-label="Lire le témoignage vidéo 02">
+                  <i data-lucide="play" width="22" height="22"></i>
+                </button>
+                <div class="rcard__meta">
+                  <span>Témoignage 02</span>
+                  <span><i data-lucide="volume-2" width="13" height="13"></i> Vidéo</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rcard" data-media="bpc6occy9v" data-aspect="0.5625">
+            <div class="rcard__frame glass">
+              <div class="rcard__screen">
+                <img src="./assets/thumbs/t3.jpg" alt="Témoignage vidéo 03 d'un participant">
+                <button type="button" class="rcard__play" aria-label="Lire le témoignage vidéo 03">
+                  <i data-lucide="play" width="22" height="22"></i>
+                </button>
+                <div class="rcard__meta">
+                  <span>Témoignage 03</span>
+                  <span><i data-lucide="volume-2" width="13" height="13"></i> Vidéo</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rcard" data-media="x8nuzht4gj" data-aspect="0.5660377358490566">
+            <div class="rcard__frame glass">
+              <div class="rcard__screen">
+                <img src="./assets/thumbs/t4.jpg" alt="Témoignage vidéo 04 d'un participant">
+                <button type="button" class="rcard__play" aria-label="Lire le témoignage vidéo 04">
+                  <i data-lucide="play" width="22" height="22"></i>
+                </button>
+                <div class="rcard__meta">
+                  <span>Témoignage 04</span>
+                  <span><i data-lucide="volume-2" width="13" height="13"></i> Vidéo</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rcard" data-media="nrxontfyny" data-aspect="0.5625">
+            <div class="rcard__frame glass">
+              <div class="rcard__screen">
+                <img src="./assets/thumbs/t5.jpg" alt="Témoignage vidéo 05 d'un participant">
+                <button type="button" class="rcard__play" aria-label="Lire le témoignage vidéo 05">
+                  <i data-lucide="play" width="22" height="22"></i>
+                </button>
+                <div class="rcard__meta">
+                  <span>Témoignage 05</span>
+                  <span><i data-lucide="volume-2" width="13" height="13"></i> Vidéo</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rcard" data-media="y5pvckmt1g" data-aspect="0.5625">
+            <div class="rcard__frame glass">
+              <div class="rcard__screen">
+                <img src="./assets/thumbs/t6.jpg" alt="Témoignage vidéo 06 d'un participant">
+                <button type="button" class="rcard__play" aria-label="Lire le témoignage vidéo 06">
+                  <i data-lucide="play" width="22" height="22"></i>
+                </button>
+                <div class="rcard__meta">
+                  <span>Témoignage 06</span>
+                  <span><i data-lucide="volume-2" width="13" height="13"></i> Vidéo</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rcard" data-media="zb3hlu8sn2" data-aspect="0.5660377358490566">
+            <div class="rcard__frame glass">
+              <div class="rcard__screen">
+                <img src="./assets/thumbs/t7.jpg" alt="Témoignage vidéo 07 d'un participant">
+                <button type="button" class="rcard__play" aria-label="Lire le témoignage vidéo 07">
+                  <i data-lucide="play" width="22" height="22"></i>
+                </button>
+                <div class="rcard__meta">
+                  <span>Témoignage 07</span>
+                  <span><i data-lucide="volume-2" width="13" height="13"></i> Vidéo</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="reel-note" data-reveal>
+          <i data-lucide="info" width="15" height="15"></i>
+          <span>Les témoignages seront intégrés à partir des retours authentiques des participants. Cliquez sur une vidéo pour lancer la lecture.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 09 — FAQ
+         ==================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="faq">
+          <div class="faq__aside">
+            <span class="eyebrow">Questions fréquentes</span>
+            <h2 class="title" data-split>Tout ce que vous devez savoir avant de choisir votre programme.</h2>
+
+            <div class="help glass" data-reveal>
+              <div class="help__avatars">
+                <div class="avatars" aria-hidden="true">
+                  <img src="./assets/avatars/a1.jpg" alt="" width="38" height="38">
+                  <img src="./assets/avatars/a2.jpg" alt="" width="38" height="38">
+                  <img src="./assets/avatars/a3.jpg" alt="" width="38" height="38">
+                  <img src="./assets/avatars/a4.jpg" alt="" width="38" height="38">
+                </div>
+              </div>
+              <h3>Besoin d'être orienté ?</h3>
+              <p>Identifiez votre objectif actuel et découvrez en quelques secondes les programmes correspondants.</p>
+              <!-- From Uiverse.io by Creatlydev -->
+              <a href="#orientation" class="button">
+                <span class="button__text">Trouver mon programme</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                    <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                  </svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                    <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="qa" id="faq-list">
+            <article class="qa__item glass is-open">
+              <button type="button" class="qa__btn" aria-expanded="true">
+                <span>1. Quels types de formations sont proposés par Houraye Dieye ?</span>
+                <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+              </button>
+              <div class="qa__panel">
+                <div>
+                  <p>Plusieurs programmes sont disponibles autour de thématiques telles que la vente, le closing, la persuasion, la communication, les webinaires et le développement de clientèle.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="qa__item glass">
+              <button type="button" class="qa__btn" aria-expanded="false">
+                <span>2. Comment choisir la formation qui me correspond ?</span>
+                <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+              </button>
+              <div class="qa__panel">
+                <div>
+                  <p>Chaque programme possède une thématique et un objectif propres. Prenez le temps de consulter sa présentation afin d'identifier celui qui répond le mieux à vos besoins.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="qa__item glass">
+              <button type="button" class="qa__btn" aria-expanded="false">
+                <span>3. Puis-je suivre plusieurs formations ?</span>
+                <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+              </button>
+              <div class="qa__panel">
+                <div>
+                  <p>Vous pouvez explorer plusieurs programmes en fonction de vos objectifs et des modalités propres à chaque formation.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="qa__item glass">
+              <button type="button" class="qa__btn" aria-expanded="false">
+                <span>4. Comment accéder à une formation ?</span>
+                <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+              </button>
+              <div class="qa__panel">
+                <div>
+                  <p>Cliquez sur le bouton de présentation du programme qui vous intéresse. Vous serez redirigé vers sa page dédiée pour consulter les informations et les modalités d'inscription.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="qa__item glass">
+              <button type="button" class="qa__btn" aria-expanded="false">
+                <span>5. Les programmes sont-ils accessibles à tous ?</span>
+                <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+              </button>
+              <div class="qa__panel">
+                <div>
+                  <p>Les conditions d'accès peuvent varier d'un programme à l'autre. Consultez la page individuelle de chaque formation pour connaître les conditions applicables.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="qa__item glass">
+              <button type="button" class="qa__btn" aria-expanded="false">
+                <span>6. Comment obtenir davantage d'informations ?</span>
+                <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
+              </button>
+              <div class="qa__panel">
+                <div>
+                  <p>Vous pouvez utiliser les moyens de contact officiels de Houraye Dieye pour obtenir des renseignements complémentaires.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 10 — APPEL À L'ACTION FINAL
+         ==================================================================== -->
+    <section class="section section--alt" id="decision">
+      <div class="container">
+        <div class="final" data-reveal>
+          <div class="final__bg" aria-hidden="true">
+            <img src="./assets/programmes/prog-06.jpg" alt="">
+          </div>
+
+          <span class="eyebrow">Passez à l'action</span>
+          <h2 class="title" data-split>Votre prochaine évolution commence par une décision.</h2>
+
+          <div class="final__copy">
+            <p>Vous avez découvert l'univers Houraye Dieye. Vous connaissez maintenant les différentes possibilités qui s'offrent à vous.</p>
+            <p>Il ne vous reste plus qu'à choisir le programme qui correspond à vos ambitions et à faire le premier pas vers votre prochaine étape.</p>
+            <p>Ne remettez pas à demain les compétences que vous pouvez commencer à développer aujourd'hui.</p>
+          </div>
+
+          <!-- From Uiverse.io by Creatlydev -->
+          <a href="#programmes" class="button button--lg">
+            <span class="button__text">Découvrir tous les programmes</span>
+            <span class="button__icon-wrapper" aria-hidden="true">
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+            </span>
+          </a>
+
+          <div class="trust">
+            <div class="trust__row">
+              <div class="avatars" aria-hidden="true">
+                <img src="./assets/avatars/a1.jpg" alt="" width="38" height="38">
+                <img src="./assets/avatars/a2.jpg" alt="" width="38" height="38">
+                <img src="./assets/avatars/a3.jpg" alt="" width="38" height="38">
+                <img src="./assets/avatars/a4.jpg" alt="" width="38" height="38">
+                <img src="./assets/avatars/a5.jpg" alt="" width="38" height="38">
+              </div>
+              <div class="stars" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+            </div>
+            <p class="trust__text">Rejoignez celles et ceux qui développent leurs compétences dès aujourd'hui.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       SECTION 11 — FOOTER
+       ==================================================================== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a href="#accueil" class="brand">
+            <span class="brand__mark" aria-hidden="true">HD</span>
+            <span class="brand__name">Houraye Dieye</span>
+          </a>
+          <p>Un univers de formations et d'accompagnements pour apprendre, progresser et développer son potentiel.</p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#a-propos">À propos</a></li>
+            <li><a href="#programmes">Toutes les formations</a></li>
+            <li><a href="#orientation">Programmes d'accompagnement</a></li>
+            <li><a href="#temoignages">Témoignages</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Suivez Houraye Dieye</h4>
+          <ul>
+            <li>
+              <a href="#" class="social-link" data-social="Instagram">
+                <i data-lucide="instagram" width="16" height="16"></i>
+                <span>Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social-link" data-social="Facebook">
+                <i data-lucide="facebook" width="16" height="16"></i>
+                <span>Facebook</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social-link" data-social="LinkedIn">
+                <i data-lucide="linkedin" width="16" height="16"></i>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social-link" data-social="YouTube">
+                <i data-lucide="youtube" width="16" height="16"></i>
+                <span>YouTube</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Informations légales</h4>
+          <ul>
+            <li><a href="#" class="legal-link">Mentions légales</a></li>
+            <li><a href="#" class="legal-link">Politique de confidentialité</a></li>
+            <li><a href="#" class="legal-link">Conditions générales de vente</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Houraye Dieye. Tous droits réservés.</span>
+        <span>L'univers des formations et des accompagnements</span>
+      </div>
+    </div>
+
+    <div class="footer__word" aria-hidden="true">HOURAYE DIEYE</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
