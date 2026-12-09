@@ -20,20 +20,20 @@
   };
 
   const SOCIAL_LINKS = {
-    YouTube: '',
-    Instagram: '',
-    TikTok: '',
-    LinkedIn: '',
-    Facebook: '',
+    YouTube: 'https://www.youtube.com/@lejeudelavente',
+    Instagram: 'https://www.instagram.com/houraye.dieye/',
+    TikTok: 'https://www.tiktok.com/@hourayed',
+    LinkedIn: 'https://www.linkedin.com/in/houraye',
   };
 
-  // Nombre d'abonnés à renseigner selon les chiffres officiels (ex. '12 k abonnés')
   const SOCIAL_FOLLOWERS = {
-    YouTube: '',
-    Instagram: '',
-    TikTok: '',
-    LinkedIn: '',
+    YouTube: '4,39k',
+    Instagram: '4,800k',
+    TikTok: "7k d'abonnés",
+    LinkedIn: '17k',
   };
+
+  const BOOKING_URL = '';
 
   const HERO_VIDEO_WISTIA_ID = '';
 
@@ -791,6 +791,19 @@
       link.addEventListener('click', (e) => {
         e.preventDefault();
         showToast(`Le lien officiel ${name} de Houraye Dieye sera ajouté prochainement.`);
+      });
+    }
+  });
+
+  document.querySelectorAll('.booking-link').forEach((link) => {
+    if (BOOKING_URL) {
+      link.setAttribute('href', BOOKING_URL);
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Le lien de réservation d’appel sera ajouté prochainement.');
       });
     }
   });
