@@ -944,8 +944,10 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
    ========================================================================== */
 .gift-fab {
   position: fixed;
-  right: 26px;
-  bottom: 26px;
+  right: 24px;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
   z-index: 160;
   width: 68px;
   height: 68px;
@@ -955,7 +957,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   cursor: pointer;
   transition: transform 0.35s var(--ease);
 }
-.gift-fab:hover { transform: translateY(-3px) scale(1.05); }
+.gift-fab:hover { transform: translateY(calc(-50% - 3px)) scale(1.05); }
 .gift-fab__ring {
   position: absolute;
   inset: 0;
@@ -1126,6 +1128,13 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   color: var(--body);
   margin-bottom: 18px;
 }
+.book-modal__pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
 .book-modal__price {
   display: inline-block;
   font-family: var(--f-title);
@@ -1134,7 +1143,16 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--gold);
-  margin-bottom: 22px;
+}
+.book-modal__price-old {
+  font-family: var(--f-title);
+  font-weight: 300;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(245, 243, 248, 0.45);
 }
 .book-modal__lead {
   font-family: var(--f-title);
@@ -1273,8 +1291,8 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .final .button { width: 100%; justify-content: space-between; }
   .footer__grid { grid-template-columns: 1fr; gap: 36px; }
   .need { grid-template-columns: 40px 1fr 22px; padding: 16px; gap: 12px; }
-  .gift-fab { right: 16px; bottom: 16px; width: 60px; height: 60px; }
-  .gift-fab__core { width: 48px; height: 48px; }
+  .gift-fab { right: 12px; top: 50%; bottom: auto; width: 56px; height: 56px; transform: translateY(-50%); }
+  .gift-fab__core { width: 44px; height: 44px; }
   .gift-fab__tip { display: none; }
   .book-modal { padding: 14px; }
   .book-modal__card { padding: 22px; border-radius: 22px; }
