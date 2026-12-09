@@ -904,4 +904,24 @@
       });
     }
   }
+
+  // ---------- Footer accordéon mobile ----------
+  const footerCols = Array.from(document.querySelectorAll('.footer__col'));
+  footerCols.forEach((col) => {
+    const toggle = col.querySelector('.footer__toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', () => {
+      if (window.innerWidth > 640) return;
+      const willOpen = !col.classList.contains('is-open');
+      footerCols.forEach((other) => {
+        other.classList.remove('is-open');
+        const otherBtn = other.querySelector('.footer__toggle');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        col.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
 })();
