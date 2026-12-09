@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Houraye Dieye — L'univers des formations et des accompagnements</title>
-  <meta name="description" content="Découvrez les formations et programmes conçus par Houraye Dieye autour de la vente, du closing, de la persuasion, de la communication, des webinaires et du développement de clientèle.">
+  <title>Houraye Dieye — Auteur, Conférencière &amp; Experte de la vente</title>
+  <meta name="description" content="Découvrez les formations et accompagnements de Houraye Dieye pour développer vos compétences commerciales, mieux vendre vos offres, animer des masterclass et prendre votre place sur scène.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +25,9 @@
   --accent-tint: rgba(80, 41, 118, 0.22);
   --accent-glow: rgba(80, 41, 118, 0.45);
   --lavender: #c4b0de;
+  --gold: #b59031;
+  --gold-soft: rgba(181, 144, 49, 0.14);
+  --gold-line: rgba(181, 144, 49, 0.36);
 
   --bg: #07060a;
   --bg-2: #0c0a11;
@@ -114,8 +117,8 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   color: var(--faint);
   margin-bottom: 22px;
 }
-.eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--line-2); }
-.center .eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--line-2); }
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold-line); }
+.center .eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--gold-line); }
 
 .center { text-align: center; }
 .center .lead { margin-left: auto; margin-right: auto; }
@@ -299,21 +302,20 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 .hero__kicker-icon {
   width: 24px; height: 24px; border-radius: 50%;
   display: grid; place-items: center;
-  background: rgba(255, 255, 255, 0.08); color: var(--ink);
+  background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-line);
 }
 
 .hero__title {
-  font-size: clamp(2.5rem, 6.4vw, 5.6rem);
-  line-height: 1.02;
+  font-size: clamp(2.5rem, 6.4vw, 5.4rem);
+  line-height: 1.03;
   letter-spacing: -0.05em;
-  max-width: 1040px;
-  margin: 0 auto 28px;
+  max-width: 1020px;
+  margin: 0 auto 26px;
 }
-.hero__sub { max-width: 680px; margin: 0 auto; display: grid; gap: 12px; font-size: clamp(1.02rem, 1.3vw, 1.16rem); }
-.hero__sub p:last-child { color: var(--ink); font-weight: 400; }
+.hero__sub { max-width: 690px; margin: 0 auto; display: grid; gap: 12px; font-size: clamp(1.02rem, 1.3vw, 1.16rem); color: var(--body); }
 
 /* Mockup navigateur (inspiré SaaS Builders) */
-.mockup-stage { position: relative; margin: 64px auto 0; max-width: 1040px; perspective: 1600px; }
+.mockup-stage { position: relative; margin: 58px auto 0; max-width: 1000px; perspective: 1600px; }
 .mockup {
   position: relative;
   border-radius: 22px;
@@ -343,75 +345,53 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 }
 .video__cover {
   position: absolute; inset: 0;
-  display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
-  text-align: left;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
   background:
-    radial-gradient(ellipse 60% 80% at 78% 60%, rgba(80, 41, 118, 0.55), transparent 70%),
-    linear-gradient(135deg, #0f0c16 0%, #15101f 100%);
+    radial-gradient(ellipse 52% 60% at 50% 50%, rgba(80, 41, 118, 0.44), transparent 72%),
+    linear-gradient(145deg, #0d0a14 0%, #140f1d 100%);
   cursor: pointer;
 }
 .video__cover::before {
   content: ''; position: absolute; inset: 0;
   background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse at 30% 50%, #000, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 30% 50%, #000, transparent 70%);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, #000, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, #000, transparent 78%);
 }
-.video__copy { position: relative; padding: 0 0 0 clamp(22px, 6%, 64px); z-index: 2; }
+.video__copy {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  max-width: 560px;
+}
 .video__label {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--f-title); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--lavender); margin-bottom: 14px;
+  color: var(--gold); margin-bottom: 16px;
 }
-.video__heading { font-size: clamp(1.3rem, 3vw, 2.6rem); line-height: 1.08; letter-spacing: -0.04em; margin-bottom: 26px; }
-.video__play { display: inline-flex; align-items: center; gap: 14px; font-family: var(--f-title); font-size: 0.9rem; color: var(--ink); }
+.video__heading { font-size: clamp(1.35rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 30px; }
+.video__play {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 14px;
+  font-family: var(--f-title); font-size: 0.9rem; color: var(--ink);
+}
 .video__play-btn {
   position: relative;
-  width: 64px; height: 64px; border-radius: 50%;
+  width: 74px; height: 74px; border-radius: 50%;
   display: grid; place-items: center;
   background: var(--accent); color: #fff;
-  box-shadow: 0 0 0 10px rgba(80, 41, 118, 0.18), 0 20px 40px -10px var(--accent-glow);
-  transition: transform 0.4s var(--ease);
+  box-shadow: 0 0 0 12px rgba(80, 41, 118, 0.2), 0 22px 44px -10px var(--accent-glow);
+  transition: transform 0.4s var(--ease), background 0.3s;
 }
 .video__play-btn::after {
-  content: ''; position: absolute; inset: -10px; border-radius: 50%;
-  border: 1px solid rgba(196, 176, 222, 0.4);
+  content: ''; position: absolute; inset: -12px; border-radius: 50%;
+  border: 1px solid var(--gold-line);
   animation: ripple 2.4s var(--ease) infinite;
 }
 .video__cover:hover .video__play-btn { transform: scale(1.08); }
 @keyframes ripple { from { transform: scale(0.9); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
-.video__portrait { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; z-index: 1; }
-.video__portrait img { height: 92%; width: auto; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6)); }
-.video__meta {
-  position: absolute; left: 16px; bottom: 14px; z-index: 3;
-  display: flex; gap: 8px;
-}
-.video__chip {
-  padding: 6px 12px; border-radius: 99px;
-  font-family: var(--f-title); font-size: 0.72rem; color: var(--body);
-  background: rgba(10, 8, 15, 0.6); border: 1px solid var(--line);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-}
 .video wistia-player, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-.float-chip {
-  position: absolute; z-index: 3;
-  pointer-events: none;
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 16px 12px 12px;
-  border-radius: 16px;
-  text-align: left;
-  background: rgba(12, 10, 17, 0.88);
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.85);
-  animation: float 6s ease-in-out infinite;
-}
-.float-chip__icon { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.09); color: var(--ink); }
-.float-chip strong { display: block; font-family: var(--f-title); font-weight: 400; font-size: 0.92rem; color: var(--ink); line-height: 1.2; }
-.float-chip span { font-size: 0.78rem; color: var(--body); }
-.float-chip--l { left: -116px; top: 20%; }
-.float-chip--r { right: -108px; bottom: 14%; animation-delay: -3s; }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; }
 
@@ -426,7 +406,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 }
 .avatars img:first-child { margin-left: 0; }
 .avatars span { display: grid; place-items: center; background: var(--bg-3); color: var(--ink); font-size: 0.75rem; font-family: var(--f-title); }
-.stars { display: flex; gap: 3px; color: #fff; }
+.stars { display: flex; gap: 4px; color: var(--gold); }
 .stars svg { width: 15px; height: 15px; fill: currentColor; }
 .trust__text { font-size: 0.88rem; color: var(--faint); }
 .trust__text b { color: var(--ink); font-weight: 400; }
@@ -443,101 +423,162 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 }
 .marquee__track { display: flex; width: max-content; gap: 56px; animation: marquee 38s linear infinite; }
 .marquee__item { display: inline-flex; align-items: center; gap: 56px; font-family: var(--f-title); font-weight: 300; font-size: 1.35rem; color: var(--faint); white-space: nowrap; letter-spacing: -0.02em; }
-.marquee__item::after { content: '✦'; font-size: 0.8rem; color: rgba(255, 255, 255, 0.22); }
+.marquee__item::after { content: '✦'; font-size: 0.8rem; color: var(--gold-line); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ==========================================================================
-   02 — INTRODUCTION
+   02 — BIENVENUE DANS MON UNIVERS (3 piliers glassmorphism)
    ========================================================================== */
-.intro__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 80px; align-items: start; }
-.intro__sticky { position: sticky; top: 130px; }
-.intro__statement {
-  font-family: var(--f-title); font-weight: 300;
-  font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.38; letter-spacing: -0.025em;
+.univ-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.univ-card {
+  position: relative;
+  padding: 32px 28px;
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  transition: transform 0.45s var(--ease), border-color 0.35s;
+}
+.univ-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 28px; right: 28px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+  opacity: 0.55;
+}
+.univ-card:hover { transform: translateY(-4px); border-color: var(--line-2); }
+.univ-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.univ-card__num {
+  font-family: var(--f-title);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+.univ-card__icon {
+  width: 44px; height: 44px; border-radius: 13px;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
   color: var(--ink);
 }
-.intro__statement p + p { margin-top: 0.8em; }
-.intro__statement .w { opacity: 0.16; transition: opacity 0.2s; }
-.quote-card {
-  margin-top: 44px;
-  display: flex; align-items: center; gap: 18px;
-  padding: 22px 26px;
-  border-radius: var(--r-lg);
+.univ-card--featured .univ-card__icon {
+  background: var(--accent);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
 }
-.quote-card__icon { flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: #fff; }
-.quote-card p { font-family: var(--f-title); font-size: 1.12rem; color: var(--ink); font-weight: 400; letter-spacing: -0.01em; }
+.univ-card h3 {
+  font-size: 1.42rem;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.univ-card p { font-size: 0.96rem; color: var(--body); }
+.univ-card__tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.univ-tag {
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-family: var(--f-title);
+  font-size: 0.74rem;
+  color: var(--body);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
 
-/* Process ondulé (inspiré Yuan Express) */
-.process { position: relative; margin-top: 110px; }
-.process__wave { position: absolute; left: 0; right: 0; top: 30px; height: 60px; width: 100%; overflow: visible; }
-.process__wave path { fill: none; stroke-width: 1.5; }
-.process__wave .base { stroke: rgba(255, 255, 255, 0.1); stroke-dasharray: 4 6; }
-.process__wave .live { stroke: var(--lavender); }
-.process__steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.step { padding: 0 8px; }
-.step__num {
-  width: 60px; height: 60px; border-radius: 50%;
-  display: grid; place-items: center;
-  font-family: var(--f-title); font-size: 1rem; color: var(--ink);
-  background: var(--bg-2);
-  border: 1px solid var(--line-2);
-  margin-bottom: 26px;
-  position: relative;
+.univ-band {
+  margin-top: 24px;
+  padding: 22px 28px;
+  border-radius: var(--r-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
 }
-.step:last-child .step__num { background: var(--accent); border-color: transparent; color: #fff; box-shadow: 0 0 0 8px rgba(80, 41, 118, 0.18); }
-.step h3 { font-size: 1.45rem; margin-bottom: 8px; }
-.step p { font-size: 0.98rem; max-width: 320px; }
+.univ-band__left { display: flex; align-items: center; gap: 16px; }
+.univ-band__icon {
+  flex-shrink: 0;
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+}
+.univ-band p { font-family: var(--f-title); font-weight: 300; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.015em; }
+.univ-band__link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f-title); font-size: 0.86rem; color: var(--gold);
+  transition: gap 0.3s var(--ease);
+}
+.univ-band__link:hover { gap: 12px; }
 
 /* ==========================================================================
-   03 — UNIVERS (Bento)
+   03 — DOMAINES D'EXPERTISE (Bento 4 axes)
    ========================================================================== */
 .bento {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: minmax(250px, auto);
-  grid-template-areas:
-    'a a b c'
-    'a a d e'
-    'f f f f';
+  grid-template-columns: repeat(12, 1fr);
   gap: 16px;
 }
 .tile {
   position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
-  padding: 26px;
+  padding: 28px;
   display: flex; flex-direction: column; justify-content: space-between;
+  gap: 24px;
   text-align: left;
-  min-height: 250px;
+  min-height: 300px;
   transition: transform 0.5s var(--ease), border-color 0.4s;
   cursor: pointer;
 }
 .tile:hover { transform: translateY(-4px); border-color: var(--line-2); }
 .tile__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; position: relative; z-index: 2; }
-.tile__icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.07); color: var(--ink); border: 1px solid var(--line); }
+.tile__icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.07); color: var(--gold); border: 1px solid var(--line); }
 .tile__go { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); color: var(--ink); transition: transform 0.4s var(--ease), background 0.3s; }
 .tile:hover .tile__go { transform: rotate(45deg); background: #fff; color: #0a0810; }
 .tile__body { position: relative; z-index: 2; }
-.tile h3 { font-size: 1.5rem; margin-bottom: 6px; }
-.tile p { font-size: 0.95rem; color: var(--body); max-width: 380px; }
-.tile--a { grid-area: a; min-height: 520px; }
-.tile--b { grid-area: b; }
-.tile--c { grid-area: c; }
-.tile--d { grid-area: d; }
-.tile--e { grid-area: e; }
-.tile--f { grid-area: f; flex-direction: row; align-items: center; gap: 40px; min-height: 0; }
+.tile h3 { font-size: 1.5rem; margin-bottom: 8px; line-height: 1.18; }
+.tile p { font-size: 0.96rem; color: var(--body); max-width: 440px; }
+.tile__benefit {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-family: var(--f-title); font-size: 0.78rem; color: var(--ink);
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line);
+}
+.tile__benefit i { color: var(--gold); display: inline-flex; }
+
+.tile--1 { grid-column: span 7; }
+.tile--2 { grid-column: span 5; }
+.tile--3 { grid-column: span 5; }
+.tile--4 { grid-column: span 7; }
 
 .tile__bg { position: absolute; inset: 0; z-index: 0; }
 .tile__bg img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .tile:hover .tile__bg img { transform: scale(1.05); }
-.tile__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 6, 10, 0.15) 0%, rgba(7, 6, 10, 0.55) 45%, rgba(7, 6, 10, 0.96) 100%); }
+.tile__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 6, 10, 0.25) 0%, rgba(7, 6, 10, 0.65) 45%, rgba(7, 6, 10, 0.96) 100%); }
 
 /* Carte accent (seule carte pleine couleur) */
 .tile--accent { background: var(--accent); border: 1px solid rgba(255, 255, 255, 0.14); }
-.tile--accent p { color: rgba(255, 255, 255, 0.82); }
-.tile--accent .tile__icon { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.2); }
+.tile--accent p { color: rgba(255, 255, 255, 0.86); }
+.tile--accent .tile__icon { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.2); color: #fff; }
 .tile--accent .tile__go { background: rgba(255, 255, 255, 0.16); }
-.tile__big { position: absolute; right: -10px; bottom: -42px; font-family: var(--f-title); font-weight: 200; font-size: 11rem; line-height: 1; color: rgba(255, 255, 255, 0.09); z-index: 1; pointer-events: none; }
+.tile--accent .tile__benefit { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.22); }
+.tile__big { position: absolute; right: -8px; bottom: -38px; font-family: var(--f-title); font-weight: 200; font-size: 11rem; line-height: 1; color: rgba(255, 255, 255, 0.08); z-index: 1; pointer-events: none; }
 
 /* Mini UI dans les tuiles */
 .mini-deal {
@@ -546,38 +587,20 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   width: min(270px, 100%);
   padding: 14px; border-radius: 16px;
   display: grid; gap: 10px;
-  margin: 8px 0 18px;
   animation: float 7s ease-in-out infinite;
 }
 .mini-deal__row { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: var(--ink); }
-.mini-deal__row small { margin-left: auto; color: var(--faint); font-size: 0.74rem; }
+.mini-deal__row small { margin-left: auto; color: var(--gold); font-size: 0.74rem; }
 .mini-deal__dot { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.08); }
 .mini-deal__bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .mini-deal__bar i { display: block; height: 100%; width: 78%; border-radius: inherit; background: var(--lavender); }
 
-.bubbles { display: grid; gap: 8px; position: relative; z-index: 2; margin: 16px 0; }
-.bubble { max-width: 85%; padding: 9px 13px; border-radius: 14px; font-size: 0.8rem; line-height: 1.35; }
-.bubble--in { background: rgba(255, 255, 255, 0.07); color: var(--body); border-bottom-left-radius: 4px; }
-.bubble--out { margin-left: auto; background: rgba(255, 255, 255, 0.92); color: #0a0810; border-bottom-right-radius: 4px; }
-
-.wave-bars { display: flex; align-items: center; gap: 4px; height: 46px; margin: 18px 0; position: relative; z-index: 2; }
-.wave-bars i { flex: 1; max-width: 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.28); animation: eq 1.2s ease-in-out infinite; }
+.wave-bars { display: flex; align-items: center; gap: 5px; height: 48px; margin: 8px 0; position: relative; z-index: 2; max-width: 320px; }
+.wave-bars i { flex: 1; max-width: 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.25); animation: eq 1.2s ease-in-out infinite; }
 .wave-bars i:nth-child(3n) { animation-delay: -0.4s; }
 .wave-bars i:nth-child(3n + 1) { animation-delay: -0.8s; }
-.wave-bars i:nth-child(5n) { background: var(--lavender); }
-@keyframes eq { 0%, 100% { height: 20%; } 50% { height: 100%; } }
-
-.days { display: flex; gap: 10px; flex: 1; justify-content: flex-end; position: relative; z-index: 2; flex-wrap: wrap; }
-.day { width: 64px; padding: 12px 0; border-radius: 14px; text-align: center; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
-.day small { display: block; font-family: var(--f-title); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--faint); margin-bottom: 6px; }
-.day i { display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
-.day.is-on i { background: #fff; }
-.day.is-goal { background: var(--accent); border-color: transparent; }
-.day.is-goal small { color: rgba(255, 255, 255, 0.8); }
-.day.is-goal i { background: #fff; box-shadow: 0 0 12px #fff; }
-.tile--f .tile__body { max-width: 420px; }
-
-.univers__note { margin: 48px auto 0; max-width: 720px; text-align: center; color: var(--body); }
+.wave-bars i:nth-child(5n) { background: var(--gold); }
+@keyframes eq { 0%, 100% { height: 22%; } 50% { height: 100%; } }
 
 /* ==========================================================================
    04 — CATALOGUE (Showcase interactif)
@@ -728,7 +751,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 .dots__col { display: flex; flex-direction: column-reverse; gap: 6px; }
 .dots__col i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.13); }
 .dots__col i:last-child { background: var(--lavender); box-shadow: 0 0 10px rgba(196, 176, 222, 0.6); }
-.dots__col:last-child i:last-child { background: #fff; box-shadow: 0 0 14px #fff; }
+.dots__col:last-child i:last-child { background: var(--gold); box-shadow: 0 0 14px rgba(181, 144, 49, 0.75); }
 .stack__rows { padding: 10px 36px; }
 .srow { display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: center; padding: 18px 0; }
 .srow + .srow { border-top: 1px solid var(--line); }
@@ -739,31 +762,141 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 .stack__foot p { font-family: var(--f-title); font-weight: 300; font-size: 1.15rem; color: var(--ink); max-width: 420px; letter-spacing: -0.02em; }
 
 /* ==========================================================================
-   07 — À PROPOS
+   07 — QUI SUIS-JE ? (Inspiré SaaS Builders · Carte verre + Réseaux sociaux)
    ========================================================================== */
-.about { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 80px; align-items: center; }
-.about__visual { position: relative; }
-.about__halo { position: absolute; inset: 10% 6% 0; border-radius: 50%; background: radial-gradient(circle, rgba(80, 41, 118, 0.55), transparent 65%); filter: blur(60px); }
-.about__img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.6)); }
-.about__chip {
-  position: absolute; padding: 10px 16px; border-radius: 99px;
-  font-family: var(--f-title); font-size: 0.85rem; color: var(--ink);
-  background: rgba(12, 10, 17, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.85);
-  animation: float 6s ease-in-out infinite;
-  display: inline-flex; align-items: center; gap: 8px;
+.about-card {
+  position: relative;
+  border-radius: 32px;
+  padding: 48px;
+  background: linear-gradient(155deg, #13111a 0%, #0d0b12 100%);
+  border: 1px solid var(--line-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 36px 80px -36px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  isolation: isolate;
 }
-.about__chip--1 { top: 12%; left: -24px; }
-.about__chip--2 { top: 46%; right: -18px; animation-delay: -2s; }
-.about__chip--3 { bottom: 12%; left: 4%; animation-delay: -4s; }
-.about__copy p { margin-bottom: 16px; }
-.about__copy .title { margin-bottom: 28px; }
-.about__sign { font-family: var(--f-title); font-style: italic; font-weight: 200; font-size: 2.2rem; color: var(--ink); letter-spacing: -0.03em; margin: 24px 0 32px; }
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0; }
-.fact { padding: 18px; border-radius: var(--r-md); }
-.fact strong { display: block; font-family: var(--f-title); font-weight: 200; font-size: 2.3rem; line-height: 1; color: var(--ink); letter-spacing: -0.04em; margin-bottom: 8px; }
-.fact span { font-size: 0.84rem; color: var(--faint); line-height: 1.35; display: block; }
+.about-card::after {
+  content: '';
+  position: absolute;
+  right: -8%; bottom: -20%;
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(181, 144, 49, 0.14), rgba(80, 41, 118, 0.2) 45%, transparent 72%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: -1;
+}
+.about {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 56px;
+  align-items: stretch;
+}
+.about__frame {
+  padding: 9px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85);
+  display: flex;
+}
+.about__img {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 20px;
+}
+.about__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.about__pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: 99px;
+  font-family: var(--f-title);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-2);
+  margin-bottom: 20px;
+}
+.about__copy .title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin-bottom: 10px;
+}
+.about__copy .title em {
+  font-style: normal;
+  color: var(--gold);
+}
+.about__role {
+  font-family: var(--f-title);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 26px;
+}
+
+/* Grille 2x2 réseaux sociaux + abonnés (en bas du nom) */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.social-pill {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 0.35s var(--ease), border-color 0.3s, background 0.3s;
+  text-align: left;
+}
+.social-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--gold-line);
+}
+.social-pill__icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: #0a0810;
+}
+.social-pill__meta { min-width: 0; }
+.social-pill__name {
+  display: block;
+  font-family: var(--f-title);
+  font-weight: 400;
+  font-size: 0.94rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.social-pill__count {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.about__bio { display: grid; gap: 14px; margin-bottom: 30px; }
+.about__bio p { font-size: 1.04rem; line-height: 1.65; color: var(--body); }
 
 /* ==========================================================================
    08 — TÉMOIGNAGES VIDÉO
@@ -867,26 +1000,15 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width: 1260px) {
-  .float-chip { display: none; }
-}
-
-@media (max-width: 1100px) {
-  .about__chip--1 { left: 0; }
-  .about__chip--2 { right: 0; }
-}
-
 @media (max-width: 960px) {
   .nav__links { display: none; }
   .nav__burger { display: grid; }
   .nav__right .button { display: none; }
   .section { padding: 96px 0; }
-  .intro__grid, .orient, .about, .faq { grid-template-columns: 1fr; gap: 48px; }
-  .intro__sticky, .faq__aside { position: static; }
-  .bento { grid-template-columns: 1fr 1fr; grid-template-areas: 'a a' 'b c' 'd e' 'f f'; }
-  .tile--a { min-height: 440px; }
-  .tile--f { flex-direction: column; align-items: stretch; }
-  .days { justify-content: flex-start; }
+  .univ-grid { grid-template-columns: 1fr; }
+  .orient, .about, .faq { grid-template-columns: 1fr; gap: 40px; }
+  .faq__aside { position: static; }
+  .tile--1, .tile--2, .tile--3, .tile--4 { grid-column: span 6; }
   .showcase { grid-template-columns: 1fr; }
   .plist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px; }
   .plist::-webkit-scrollbar { display: none; }
@@ -895,7 +1017,9 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .preview { position: relative; top: 0; }
   .locked { grid-template-columns: 1fr 1fr 1fr; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
-  .about__visual { max-width: 520px; margin: 0 auto; }
+  .about-card { padding: 32px; }
+  .about__frame { max-width: 440px; margin: 0 auto; width: 100%; }
+  .about__img { min-height: 0; aspect-ratio: 4 / 5; }
 }
 
 @media (max-width: 640px) {
@@ -923,26 +1047,22 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .mockup__dots i { width: 8px; height: 8px; }
   .mockup__url { font-size: 0.66rem; height: 22px; }
   .video { border-radius: 11px; }
-  .video__cover { grid-template-columns: 1.25fr 0.75fr; }
-  .video__label, .video__meta { display: none; }
-  .video__heading { font-size: 1.05rem; margin-bottom: 12px; }
+  .video__cover { padding: 18px; }
+  .video__label { font-size: 0.65rem; margin-bottom: 8px; }
+  .video__heading { font-size: 1.1rem; margin-bottom: 16px; }
   .video__play { font-size: 0.78rem; gap: 10px; }
-  .video__play-btn { width: 42px; height: 42px; box-shadow: 0 0 0 6px rgba(80, 41, 118, 0.18); }
-  .video__play-btn svg { width: 16px; height: 16px; }
+  .video__play-btn { width: 48px; height: 48px; box-shadow: 0 0 0 7px rgba(80, 41, 118, 0.2); }
+  .video__play-btn svg { width: 17px; height: 17px; }
   .hero__actions { flex-direction: column; align-items: stretch; }
   .hero__actions .button { justify-content: space-between; }
   .trust__row { flex-direction: column; gap: 8px; }
   .marquee { margin-top: 64px; }
   .marquee__item { font-size: 1.05rem; gap: 36px; }
   .marquee__track { gap: 36px; }
-  .process { margin-top: 70px; }
-  .process__wave { display: none; }
-  .process__steps { grid-template-columns: 1fr; gap: 34px; }
-  .step__num { margin-bottom: 16px; }
-  .bento { grid-template-columns: 1fr; grid-template-areas: 'a' 'b' 'c' 'd' 'e' 'f'; }
-  .tile { min-height: 230px; }
-  .tile--a { min-height: 420px; }
-  .day { width: calc((100% - 60px) / 7); min-width: 36px; }
+  .univ-card { padding: 24px 20px; }
+  .univ-band { padding: 20px; }
+  .tile--1, .tile--2, .tile--3, .tile--4 { grid-column: span 12; }
+  .tile { min-height: 240px; padding: 22px; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; justify-content: flex-start; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs__wrap { margin: 0 -18px; padding: 0 18px; }
@@ -957,10 +1077,11 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .dots { gap: 3px; height: 110px; }
   .dots__col { gap: 4px; }
   .dots__col i { width: 6px; height: 6px; }
-  .facts { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .fact { padding: 14px 12px; }
-  .fact strong { font-size: 1.8rem; }
-  .about__chip { font-size: 0.76rem; padding: 8px 12px; }
+  .about-card { padding: 20px; border-radius: 24px; }
+  .about__frame { padding: 7px; border-radius: 22px; }
+  .about__img { border-radius: 16px; }
+  .social-grid { grid-template-columns: 1fr; }
+  .about__copy .button { width: 100%; justify-content: space-between; }
   .reel-ctrl { width: 100%; }
   .reel-progress { flex: 1; }
   .rcard { flex-basis: 72vw; }
@@ -1010,10 +1131,19 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   };
 
   const SOCIAL_LINKS = {
-    Instagram: '',
-    Facebook: '',
-    LinkedIn: '',
     YouTube: '',
+    Instagram: '',
+    TikTok: '',
+    LinkedIn: '',
+    Facebook: '',
+  };
+
+  // Nombre d'abonnés à renseigner selon les chiffres officiels (ex. '12 k abonnés')
+  const SOCIAL_FOLLOWERS = {
+    YouTube: '',
+    Instagram: '',
+    TikTok: '',
+    LinkedIn: '',
   };
 
   const HERO_VIDEO_WISTIA_ID = '';
@@ -1264,37 +1394,15 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
       );
     }
 
-    // Introduction : mise en avant progressive mot par mot
-    const statement = document.getElementById('intro-statement');
-    if (statement) {
-      statement.querySelectorAll('p').forEach((p) => splitTextIntoWords(p, 'w'));
-      const statementWords = statement.querySelectorAll('.w');
-      gsap.to(statementWords, {
-        opacity: 1,
-        stagger: 0.05,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: statement,
-          start: 'top 82%',
-          end: 'bottom 48%',
-          scrub: 0.5,
-        },
-      });
-    }
-
-    // Processus : tracé de la ligne ondulée
-    const processPath = document.getElementById('process-path');
-    if (processPath && typeof processPath.getTotalLength === 'function') {
-      const length = processPath.getTotalLength();
-      gsap.set(processPath, { strokeDasharray: length, strokeDashoffset: length });
-      gsap.to(processPath, {
-        strokeDashoffset: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.process',
-          start: 'top 85%',
-          end: 'top 35%',
-          scrub: 0.6,
+    // Univers (Section 02) : cascade sur les 3 cartes
+    const univCards = document.querySelectorAll('#univ-grid .univ-card');
+    if (univCards.length) {
+      gsap.set(univCards, { opacity: 0, y: 26 });
+      ScrollTrigger.batch(univCards, {
+        start: 'top 90%',
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' });
         },
       });
     }
@@ -1327,14 +1435,6 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
           scrollTrigger: { trigger: dotsContainer, start: 'top 88%', once: true },
         }
       );
-    }
-  } else {
-    // Repli sans GSAP : afficher le texte d'intro pleinement lisible
-    const statement = document.getElementById('intro-statement');
-    if (statement) {
-      statement.querySelectorAll('.w').forEach((w) => {
-        w.style.opacity = '1';
-      });
     }
   }
 
@@ -1570,9 +1670,8 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
     });
   }
 
-  // Init pilule des onglets
-  const initialActiveTab = tabButtons.find((b) => b.classList.contains('is-active'));
-  updateTabsPill(initialActiveTab);
+  // Init : le sélecteur par défaut reste strictement sur « Tous »
+  applyTabFilter('all', false);
   window.addEventListener('resize', () => {
     const cur = tabButtons.find((b) => b.classList.contains('is-active'));
     updateTabsPill(cur);
@@ -1598,20 +1697,20 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   // ---------- Simulateur d'orientation (Section 05) ----------
   const ORIENT_MAP = {
     commercial: {
-      title: 'Vente, persuasion et closing',
+      title: 'Vente, closing et persuasion',
       ids: ['01', '03', '08', '09', '10'],
     },
-    communication: {
-      title: 'Présentation et communication',
-      ids: ['02', '04', '05', '09'],
-    },
     clientele: {
-      title: 'Développement de clientèle',
+      title: 'Prospection et développement commercial',
       ids: ['07', '01', '03'],
     },
-    approfondir: {
-      title: 'Masterclass et approfondissement',
-      ids: ['06', '08', '01'],
+    masterclass: {
+      title: 'Webinaires et masterclass',
+      ids: ['04', '05', '06', '01'],
+    },
+    scene: {
+      title: 'Présentation, communication et scène',
+      ids: ['02', '09', '06'],
     },
   };
 
@@ -1784,7 +1883,14 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
     });
   });
 
-  // ---------- Réseaux sociaux & mentions légales ----------
+  // ---------- Réseaux sociaux, abonnés & mentions légales ----------
+  Object.entries(SOCIAL_FOLLOWERS).forEach(([network, value]) => {
+    if (!value) return;
+    document.querySelectorAll(`[data-followers-for="${network}"]`).forEach((el) => {
+      el.textContent = value;
+    });
+  });
+
   document.querySelectorAll('.social-link').forEach((link) => {
     const name = link.dataset.social || '';
     const url = SOCIAL_LINKS[name] || '';
@@ -1824,8 +1930,9 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 
       <div class="nav__links" id="nav-links">
         <a href="#univers">Univers</a>
-        <a href="#programmes">Programmes</a>
-        <a href="#a-propos">À propos</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#programmes">Formations</a>
+        <a href="#a-propos">Qui suis-je ?</a>
         <a href="#temoignages">Témoignages</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -1833,7 +1940,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
       <div class="nav__right">
         <!-- From Uiverse.io by Creatlydev -->
         <a href="#programmes" class="button">
-          <span class="button__text">Les programmes</span>
+          <span class="button__text">Les formations</span>
           <span class="button__icon-wrapper" aria-hidden="true">
             <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
               <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
@@ -1852,13 +1959,14 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 
     <div class="nav__mobile" id="nav-mobile" aria-hidden="true">
       <a href="#univers">Univers</a>
-      <a href="#programmes">Programmes</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#programmes">Formations</a>
       <a href="#orientation">Orientation</a>
-      <a href="#a-propos">À propos</a>
+      <a href="#a-propos">Qui suis-je ?</a>
       <a href="#temoignages">Témoignages</a>
       <a href="#faq">FAQ</a>
       <a href="#programmes" class="button">
-        <span class="button__text">Découvrir les programmes</span>
+        <span class="button__text">Découvrir les formations</span>
         <span class="button__icon-wrapper" aria-hidden="true">
           <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
             <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
@@ -1873,7 +1981,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 
   <main>
     <!-- ====================================================================
-         SECTION 01 — HERO (centré + mockup vidéo de présentation)
+         SECTION 01 — HERO (centré + lecteur vidéo centré sans photo ni chips)
          ==================================================================== -->
     <section class="section hero" id="accueil">
       <div class="hero__rays" aria-hidden="true"></div>
@@ -1883,40 +1991,19 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
           <span class="hero__kicker-icon" aria-hidden="true">
             <i data-lucide="sparkles" width="13" height="13"></i>
           </span>
-          <span>Houraye Dieye · L'univers des formations et des accompagnements</span>
+          <span>Houraye Dieye · Auteur · Conférencière · Experte de la vente</span>
         </div>
 
         <h1 class="hero__title" data-split>
-          Développez votre potentiel. Maîtrisez votre art. <em>Passez à un autre niveau.</em>
+          Maîtrisez l'art de vendre. <em>Faites entendre votre expertise.</em>
         </h1>
 
         <div class="hero__sub" data-reveal>
-          <p>Que vous souhaitiez mieux vendre, développer votre clientèle, maîtriser votre communication ou renforcer vos compétences, découvrez les formations et programmes conçus par Houraye Dieye pour vous aider à évoluer et à atteindre vos ambitions.</p>
-          <p>Apprenez, expérimentez et développez les compétences qui feront la différence dans votre parcours professionnel.</p>
+          <p>Découvrez les formations et accompagnements de Houraye Dieye pour développer vos compétences commerciales, mieux vendre vos offres et prendre votre place sur scène.</p>
         </div>
 
-        <!-- Mockup navigateur + emplacement vidéo de présentation -->
+        <!-- Mockup navigateur + espace vidéo centré -->
         <div class="mockup-stage">
-          <div class="float-chip glass float-chip--l" aria-hidden="true">
-            <div class="float-chip__icon">
-              <i data-lucide="layers" width="18" height="18"></i>
-            </div>
-            <div>
-              <strong>10 programmes disponibles</strong>
-              <span>Vente · Closing · Webinaires</span>
-            </div>
-          </div>
-
-          <div class="float-chip glass float-chip--r" aria-hidden="true">
-            <div class="float-chip__icon">
-              <i data-lucide="compass" width="18" height="18"></i>
-            </div>
-            <div>
-              <strong>Parcours progressif</strong>
-              <span>De l'apprentissage à l'action</span>
-            </div>
-          </div>
-
           <div class="mockup glass" id="hero-mockup">
             <div class="mockup__bar" aria-hidden="true">
               <div class="mockup__dots">
@@ -1929,7 +2016,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               <div class="mockup__bar-spacer"></div>
             </div>
 
-            <!-- Pour intégrer la vidéo plus tard : renseigner data-video-id="ID_WISTIA" ou data-video-url="URL" -->
+            <!-- Pour intégrer la vidéo : renseigner data-video-id="ID_WISTIA" ou data-video-url="URL" -->
             <div class="video" id="hero-video" data-video-id="" data-video-url="">
               <button type="button" class="video__cover" id="hero-video-btn" aria-label="Lire la vidéo de présentation de Houraye Dieye">
                 <div class="video__copy">
@@ -1940,28 +2027,19 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
                   <h2 class="video__heading">Découvrez l'univers Houraye Dieye</h2>
                   <span class="video__play">
                     <span class="video__play-btn" aria-hidden="true">
-                      <i data-lucide="play" width="22" height="22"></i>
+                      <i data-lucide="play" width="24" height="24"></i>
                     </span>
                     <span>Regarder la présentation</span>
                   </span>
                 </div>
-
-                <div class="video__portrait">
-                  <img src="./assets/houraye-coach.webp" alt="Houraye Dieye, formatrice et coach" width="900" height="975">
-                </div>
               </button>
-
-              <div class="video__meta" aria-hidden="true">
-                <span class="video__chip">Formations &amp; accompagnements</span>
-                <span class="video__chip">Vente · Closing · Communication</span>
-              </div>
             </div>
           </div>
         </div>
 
         <div class="hero__actions" data-reveal>
           <a href="#programmes" class="button button--lg">
-            <span class="button__text">Découvrir les programmes</span>
+            <span class="button__text">Découvrir les formations</span>
             <span class="button__icon-wrapper" aria-hidden="true">
               <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
                 <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
@@ -1973,7 +2051,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
           </a>
 
           <a href="#a-propos" class="button button--lg button--ghost">
-            <span class="button__text">Qui est Houraye Dieye ?</span>
+            <span class="button__text">Qui suis-je ?</span>
             <span class="button__icon-wrapper" aria-hidden="true">
               <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
                 <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
@@ -1985,7 +2063,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
           </a>
         </div>
 
-        <!-- Élément de confiance : avatars + étoiles -->
+        <!-- Élément de confiance : avatars + étoiles dorées (#b59031) -->
         <div class="trust" data-reveal>
           <div class="trust__row">
             <div class="avatars" aria-hidden="true">
@@ -2014,96 +2092,113 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
           <span class="marquee__item">Vente</span>
-          <span class="marquee__item">Persuasion</span>
-          <span class="marquee__item">Communication</span>
           <span class="marquee__item">Closing</span>
-          <span class="marquee__item">Webinaires</span>
-          <span class="marquee__item">Développement de clientèle</span>
+          <span class="marquee__item">Persuasion</span>
+          <span class="marquee__item">Masterclass</span>
+          <span class="marquee__item">Prise de parole</span>
+          <span class="marquee__item">Prospection</span>
           <span class="marquee__item">Vente</span>
-          <span class="marquee__item">Persuasion</span>
-          <span class="marquee__item">Communication</span>
           <span class="marquee__item">Closing</span>
-          <span class="marquee__item">Webinaires</span>
-          <span class="marquee__item">Développement de clientèle</span>
+          <span class="marquee__item">Persuasion</span>
+          <span class="marquee__item">Masterclass</span>
+          <span class="marquee__item">Prise de parole</span>
+          <span class="marquee__item">Prospection</span>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SECTION 02 — INTRODUCTION
+         SECTION 02 — BIENVENUE DANS MON UNIVERS (3 piliers glassmorphism)
          ==================================================================== -->
-    <section class="section section--alt" id="introduction">
+    <section class="section section--alt" id="univers">
       <div class="glow" style="width: 480px; height: 480px; left: -180px; top: 80px;" aria-hidden="true"></div>
 
       <div class="container">
-        <div class="intro__grid">
-          <div class="intro__sticky">
-            <span class="eyebrow">Bienvenue dans mon univers</span>
-            <h2 class="title" data-split>Votre évolution commence par les bonnes connaissances et les bonnes décisions.</h2>
-          </div>
-
-          <div>
-            <div class="intro__statement" id="intro-statement">
-              <p>Réussir ne repose pas uniquement sur la motivation. Il faut aussi acquérir les bonnes compétences, comprendre les mécanismes qui font la différence et savoir les appliquer au bon moment.</p>
-              <p>C'est dans cette dynamique que s'inscrivent les formations et accompagnements de Houraye Dieye.</p>
-              <p>À travers différents programmes, vous accédez à des enseignements, des méthodes et des ressources pour développer votre potentiel, renforcer votre expertise et avancer avec davantage de confiance dans vos projets.</p>
-            </div>
-
-            <div class="quote-card glass" data-reveal>
-              <span class="quote-card__icon" aria-hidden="true">
-                <i data-lucide="shield-check" width="20" height="20"></i>
-              </span>
-              <p>Parce que votre prochaine étape mérite une véritable préparation.</p>
-            </div>
-          </div>
+        <div class="head center">
+          <span class="eyebrow">Bienvenue dans mon univers</span>
+          <h2 class="title" data-split>Apprendre pour mieux vendre</h2>
+          <p class="lead" data-reveal>Des programmes pensés pour les entrepreneurs et les professionnels qui souhaitent structurer leur démarche commerciale, captiver leur auditoire et transmettre leur savoir.</p>
         </div>
 
-        <!-- Processus en 3 étapes + courbe ondulée -->
-        <div class="process" data-reveal>
-          <svg class="process__wave" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-            <path class="base" d="M 80 30 Q 250 4, 500 30 T 920 30" />
-            <path class="live" id="process-path" d="M 80 30 Q 250 4, 500 30 T 920 30" />
-          </svg>
+        <div class="univ-grid" id="univ-grid">
+          <article class="univ-card glass" data-reveal>
+            <div>
+              <div class="univ-card__top">
+                <span class="univ-card__num">01</span>
+                <span class="univ-card__icon" aria-hidden="true"><i data-lucide="trending-up" width="20" height="20"></i></span>
+              </div>
+              <h3 style="margin-top: 22px;">La vente et le développement commercial</h3>
+              <p>Apprenez à structurer vos échanges commerciaux, défendre la valeur de vos offres et trouver de nouveaux clients avec méthode.</p>
+            </div>
+            <div class="univ-card__tags">
+              <span class="univ-tag">Techniques de vente</span>
+              <span class="univ-tag">Closing</span>
+              <span class="univ-tag">Prospection</span>
+            </div>
+          </article>
 
-          <div class="process__steps">
-            <article class="step">
-              <div class="step__num">01</div>
-              <h3>Acquérir</h3>
-              <p>Acquérir les bonnes compétences autour de la vente, de la persuasion, du closing et de la communication.</p>
-            </article>
+          <article class="univ-card univ-card--featured glass" data-reveal>
+            <div>
+              <div class="univ-card__top">
+                <span class="univ-card__num">02</span>
+                <span class="univ-card__icon" aria-hidden="true"><i data-lucide="mic" width="20" height="20"></i></span>
+              </div>
+              <h3 style="margin-top: 22px;">La prise de parole et les masterclass</h3>
+              <p>Travaillez votre présentation, renforcez votre capacité à convaincre et organisez des masterclass ou interventions sur scène marquantes.</p>
+            </div>
+            <div class="univ-card__tags">
+              <span class="univ-tag">Prise de parole</span>
+              <span class="univ-tag">Masterclass</span>
+              <span class="univ-tag">Persuasion</span>
+            </div>
+          </article>
 
-            <article class="step">
-              <div class="step__num">02</div>
-              <h3>Comprendre</h3>
-              <p>Comprendre les mécanismes qui font la différence dans vos échanges commerciaux et vos prises de parole.</p>
-            </article>
+          <article class="univ-card glass" data-reveal>
+            <div>
+              <div class="univ-card__top">
+                <span class="univ-card__num">03</span>
+                <span class="univ-card__icon" aria-hidden="true"><i data-lucide="compass" width="20" height="20"></i></span>
+              </div>
+              <h3 style="margin-top: 22px;">La transmission et l'accompagnement</h3>
+              <p>Accédez à des formations ciblées et pratiques pour passer de la théorie à l'action sur le terrain et développer votre activité.</p>
+            </div>
+            <div class="univ-card__tags">
+              <span class="univ-tag">Formations</span>
+              <span class="univ-tag">Mise en pratique</span>
+              <span class="univ-tag">Accompagnement</span>
+            </div>
+          </article>
+        </div>
 
-            <article class="step">
-              <div class="step__num">03</div>
-              <h3>Appliquer</h3>
-              <p>Savoir les appliquer au bon moment pour renforcer votre expertise et avancer avec davantage de confiance.</p>
-            </article>
+        <div class="univ-band glass" data-reveal>
+          <div class="univ-band__left">
+            <span class="univ-band__icon" aria-hidden="true"><i data-lucide="award" width="18" height="18"></i></span>
+            <p>Un écosystème de formations conçu pour les entrepreneurs, professionnels et experts qui veulent vendre et transmettre.</p>
           </div>
+          <a href="#expertise" class="univ-band__link">
+            <span>Voir les 4 axes d'expertise</span>
+            <i data-lucide="arrow-right" width="16" height="16"></i>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SECTION 03 — PRÉSENTATION DE L'UNIVERS (Bento interactif)
+         SECTION 03 — PRÉSENTATION DES DOMAINES D'EXPERTISE (Bento 4 axes)
          ==================================================================== -->
-    <section class="section" id="univers">
+    <section class="section" id="expertise">
       <div class="container">
         <div class="head center">
-          <span class="eyebrow">Un univers, plusieurs possibilités</span>
-          <h2 class="title" data-split>Quel que soit votre objectif, trouvez le programme qui vous correspond.</h2>
-          <p class="lead" data-reveal>Chaque personne possède ses propres ambitions, ses défis et son rythme d'évolution.</p>
+          <span class="eyebrow">Domaines d'intervention</span>
+          <h2 class="title" data-split>Nos domaines d'expertise</h2>
+          <p class="lead" data-reveal>Quatre axes complémentaires pour renforcer votre posture commerciale et votre présence face à votre public.</p>
         </div>
 
         <div class="bento" id="bento-grid">
-          <!-- Tuile A : Vente -->
-          <button type="button" class="tile glass tile--a" data-filter="vente">
+          <!-- Axe 1 : Compétences en vente -->
+          <button type="button" class="tile glass tile--1" data-filter="vente">
             <div class="tile__bg">
-              <img src="./assets/programmes/prog-10.jpg" alt="La vente dans l'univers Houraye Dieye">
+              <img src="./assets/programmes/prog-10.jpg" alt="Développer ses compétences en vente">
             </div>
 
             <div class="tile__top">
@@ -2114,38 +2209,24 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
             <div class="mini-deal glass" aria-hidden="true">
               <div class="mini-deal__row">
                 <span class="mini-deal__dot"><i data-lucide="briefcase" width="14" height="14"></i></span>
-                <span>Approche commerciale</span>
-                <small>05 programmes</small>
+                <span>Démarche commerciale</span>
+                <small>Axe 01</small>
               </div>
               <div class="mini-deal__bar"><i></i></div>
             </div>
 
             <div class="tile__body">
-              <h3>Vente</h3>
-              <p>Développez votre approche commerciale, apprenez à mieux conduire vos échanges et transformez votre regard sur la vente.</p>
+              <h3>Développer ses compétences en vente</h3>
+              <p>Acquérez une méthode commerciale structurée pour conduire vos entretiens avec clarté et régularité.</p>
+              <span class="tile__benefit">
+                <i data-lucide="check" width="13" height="13"></i>
+                Vendre vos offres avec plus d'aisance
+              </span>
             </div>
           </button>
 
-          <!-- Tuile B : Persuasion -->
-          <button type="button" class="tile glass tile--b" data-filter="vente">
-            <div class="tile__top">
-              <span class="tile__icon" aria-hidden="true"><i data-lucide="message-square-quote" width="18" height="18"></i></span>
-              <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
-            </div>
-
-            <div class="bubbles" aria-hidden="true">
-              <span class="bubble bubble--in">Comprendre son interlocuteur</span>
-              <span class="bubble bubble--out">Valoriser son offre avec clarté</span>
-            </div>
-
-            <div class="tile__body">
-              <h3>Persuasion</h3>
-              <p>Défendez vos idées et présentez votre proposition de valeur de manière pertinente.</p>
-            </div>
-          </button>
-
-          <!-- Tuile C : Closing (seule carte pleine couleur accent #502976) -->
-          <button type="button" class="tile tile--accent tile--c" data-filter="closing">
+          <!-- Axe 2 : Closing et persuasion (seule tuile pleine couleur accent #502976) -->
+          <button type="button" class="tile tile--accent tile--2" data-filter="closing">
             <div class="tile__top">
               <span class="tile__icon" aria-hidden="true"><i data-lucide="handshake" width="18" height="18"></i></span>
               <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
@@ -2154,13 +2235,38 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
             <span class="tile__big" aria-hidden="true">+</span>
 
             <div class="tile__body">
-              <h3>Closing</h3>
-              <p>De la compréhension des besoins à l'accompagnement de la décision d'achat.</p>
+              <h3>Maîtriser le closing et la persuasion</h3>
+              <p>Comprenez votre interlocuteur, valorisez votre proposition et accompagnez la décision d'achat sans forcer.</p>
+              <span class="tile__benefit">
+                <i data-lucide="check" width="13" height="13"></i>
+                Convertir davantage d'opportunités
+              </span>
             </div>
           </button>
 
-          <!-- Tuile D : Communication -->
-          <button type="button" class="tile glass tile--d" data-filter="communication">
+          <!-- Axe 3 : Concevoir et animer des masterclass -->
+          <button type="button" class="tile glass tile--3" data-filter="masterclass">
+            <div class="tile__bg">
+              <img src="./assets/programmes/prog-04.jpg" alt="Concevoir et animer des masterclass">
+            </div>
+
+            <div class="tile__top">
+              <span class="tile__icon" aria-hidden="true"><i data-lucide="video" width="18" height="18"></i></span>
+              <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
+            </div>
+
+            <div class="tile__body">
+              <h3>Concevoir et animer des masterclass</h3>
+              <p>Structurez vos webinaires et vos sessions de formation pour partager votre savoir auprès de votre audience.</p>
+              <span class="tile__benefit">
+                <i data-lucide="check" width="13" height="13"></i>
+                Transmettre votre expertise avec méthode
+              </span>
+            </div>
+          </button>
+
+          <!-- Axe 4 : Prendre la parole et valoriser son expertise sur scène -->
+          <button type="button" class="tile glass tile--4" data-filter="communication">
             <div class="tile__top">
               <span class="tile__icon" aria-hidden="true"><i data-lucide="mic" width="18" height="18"></i></span>
               <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
@@ -2172,68 +2278,32 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
             </div>
 
             <div class="tile__body">
-              <h3>Communication</h3>
-              <p>Créez une première impression positive et donnez davantage d'impact à vos prises de parole.</p>
+              <h3>Prendre la parole et valoriser son expertise sur scène</h3>
+              <p>Travaillez votre présentation et votre communication orale pour capter l'attention dès les premiers instants.</p>
+              <span class="tile__benefit">
+                <i data-lucide="check" width="13" height="13"></i>
+                Marquer les esprits face à un public
+              </span>
             </div>
           </button>
-
-          <!-- Tuile E : Webinaires -->
-          <button type="button" class="tile glass tile--e" data-filter="webinaires">
-            <div class="tile__bg">
-              <img src="./assets/programmes/prog-04.jpg" alt="Les webinaires dans l'univers Houraye Dieye">
-            </div>
-
-            <div class="tile__top">
-              <span class="tile__icon" aria-hidden="true"><i data-lucide="video" width="18" height="18"></i></span>
-              <span class="tile__go" aria-hidden="true"><i data-lucide="arrow-up-right" width="16" height="16"></i></span>
-            </div>
-
-            <div class="tile__body">
-              <h3>Webinaires</h3>
-              <p>Des programmes dédiés pour franchir une nouvelle étape dans votre parcours d'apprentissage.</p>
-            </div>
-          </button>
-
-          <!-- Tuile F : Développement de clientèle -->
-          <button type="button" class="tile glass tile--f" data-filter="clientele">
-            <div class="tile__body">
-              <h3>Développement de clientèle</h3>
-              <p>Passez d'une recherche ponctuelle à une démarche structurée pour identifier et attirer vos prochains clients.</p>
-            </div>
-
-            <div class="days" aria-hidden="true">
-              <span class="day is-on"><small>J1</small><i></i></span>
-              <span class="day is-on"><small>J2</small><i></i></span>
-              <span class="day is-on"><small>J3</small><i></i></span>
-              <span class="day"><small>J4</small><i></i></span>
-              <span class="day"><small>J5</small><i></i></span>
-              <span class="day"><small>J6</small><i></i></span>
-              <span class="day is-goal"><small>J7</small><i></i></span>
-            </div>
-          </button>
-        </div>
-
-        <div class="univers__note" data-reveal>
-          <p>C'est pourquoi l'univers Houraye Dieye rassemble plusieurs formations et programmes autour de différentes compétences : la vente, la persuasion, la communication, le closing, les webinaires et le développement de clientèle.</p>
-          <p style="margin-top: 12px;">Que vous soyez au début de votre parcours ou déjà engagé dans une activité professionnelle, vous pouvez explorer les programmes correspondant à vos besoins.</p>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SECTION 04 — LES FORMATIONS ET PROGRAMMES (Showcase interactif)
+         SECTION 04 — CATALOGUE DES FORMATIONS (par défaut sur « Tous »)
          ==================================================================== -->
     <section class="section section--alt" id="programmes">
       <div class="glow" style="width: 560px; height: 560px; right: -200px; top: 120px;" aria-hidden="true"></div>
 
       <div class="container">
         <div class="head center">
-          <span class="eyebrow">Explorez le catalogue</span>
-          <h2 class="title" data-split>Des programmes pour apprendre, progresser et passer à l'action.</h2>
-          <p class="lead" data-reveal>Découvrez l'ensemble des formations disponibles et choisissez celle qui correspond à vos objectifs actuels.</p>
+          <span class="eyebrow">Catalogue</span>
+          <h2 class="title" data-split>Découvrez les formations</h2>
+          <p class="lead" data-reveal>Développez vos compétences commerciales, améliorez votre communication et apprenez à vendre avec davantage de maîtrise grâce aux différents programmes de Houraye Dieye.</p>
         </div>
 
-        <!-- Filtres par thématique avec pilule coulissante -->
+        <!-- Filtres par thématique : « Tous » actif par défaut -->
         <div class="tabs__wrap" data-reveal>
           <div class="tabs glass" id="cat-tabs" role="tablist" aria-label="Filtrer les programmes par thématique">
             <span class="tabs__pill" id="tabs-pill" aria-hidden="true"></span>
@@ -2249,29 +2319,27 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 
         <!-- Showcase split : liste des 10 programmes + aperçu visuel sticky -->
         <div class="showcase" id="showcase">
-          <div class="plist glass" id="plist" role="listbox" aria-label="Liste des programmes">
+          <div class="plist glass" id="plist" role="listbox" aria-label="Liste des formations">
 
             <button type="button" class="pitem is-active" role="option" aria-selected="true" data-id="01" data-cat="vente masterclass">
               <span class="pitem__num">01</span>
-              <span class="pitem__title">Masterclass Privée Le Jeu de la Vente Africa</span>
+              <span class="pitem__title">MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA</span>
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
               <span class="pdata" data-badge="Vente · Masterclass" data-title="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA" data-cta="DÉCOUVRIR LA MASTERCLASS" data-img="./assets/programmes/prog-01.jpg">
-                <p>La vente est une compétence qui s'apprend, se développe et se perfectionne.</p>
-                <p>Cette masterclass vous invite à approfondir votre compréhension de la vente et à découvrir les approches nécessaires pour mieux conduire vos échanges commerciaux.</p>
-                <p>Un rendez-vous pour celles et ceux qui souhaitent développer leur approche commerciale et renforcer leur capacité à vendre.</p>
+                <p>Une masterclass consacrée aux fondements de la vente et à la conduite des échanges commerciaux.</p>
+                <p>Idéale pour développer votre approche commerciale et vendre vos offres avec plus d'assurance.</p>
               </span>
             </button>
 
             <button type="button" class="pitem" role="option" aria-selected="false" data-id="02" data-cat="communication">
               <span class="pitem__num">02</span>
-              <span class="pitem__title">L'Art de se présenter avec impact</span>
+              <span class="pitem__title">L'Art de se Présenter avec Impact</span>
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Communication" data-title="L'ART DE SE PRÉSENTER AVEC IMPACT" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-02.jpg">
-                <p>Savoir se présenter est une compétence essentielle pour créer une première impression positive et marquer les esprits.</p>
-                <p>Découvrez comment travailler votre présentation, mieux communiquer votre valeur et donner davantage d'impact à vos prises de parole.</p>
-                <p>Un programme pour celles et ceux qui veulent apprendre à mieux se présenter et à valoriser leur personnalité et leur expertise.</p>
+              <span class="pdata" data-badge="Communication · Scène" data-title="L'Art de se Présenter avec Impact" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-02.jpg">
+                <p>Un programme axé sur l'art de se présenter, de formuler sa valeur et de captiver dès les premiers mots.</p>
+                <p>Pour valoriser votre expertise et gagner en assurance lors de vos prises de parole.</p>
               </span>
             </button>
 
@@ -2281,31 +2349,30 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
               <span class="pdata" data-badge="Closing · Vente" data-title="CLOSING+™" data-cta="DÉCOUVRIR CLOSING+™" data-img="./assets/programmes/prog-03.jpg">
-                <p>Transformer une opportunité commerciale en décision d'achat demande bien plus qu'un simple argumentaire.</p>
-                <p>Avec CLOSING+™, explorez l'univers du closing et développez votre approche des échanges commerciaux, de la compréhension des besoins à l'accompagnement de la décision.</p>
-                <p>Un programme destiné à celles et ceux qui souhaitent renforcer leurs compétences dans la conclusion des ventes.</p>
+                <p>Une formation dédiée au closing, de la compréhension des besoins de l'interlocuteur à la décision d'achat.</p>
+                <p>Conçue pour renforcer votre maîtrise dans la conclusion de vos ventes.</p>
               </span>
             </button>
 
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="04" data-cat="webinaires">
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="04" data-cat="webinaires masterclass">
               <span class="pitem__num">04</span>
               <span class="pitem__title">WÉBI+™</span>
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
               <span class="pdata" data-badge="Webinaires" data-title="WÉBI+™" data-cta="DÉCOUVRIR WÉBI+™" data-img="./assets/programmes/prog-04.jpg">
                 <p>Découvrez WÉBI+™, un programme de l'univers Houraye Dieye.</p>
-                <p>Explorez une nouvelle opportunité de développer vos compétences et d'enrichir votre parcours grâce à une formation pensée pour vous faire progresser.</p>
+                <p>Une formation pensée pour développer vos compétences et enrichir votre parcours.</p>
               </span>
             </button>
 
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="05" data-cat="webinaires">
+            <button type="button" class="pitem" role="option" aria-selected="false" data-id="05" data-cat="webinaires masterclass">
               <span class="pitem__num">05</span>
               <span class="pitem__title">Fix Webi™</span>
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
               <span class="pdata" data-badge="Webinaires" data-title="Fix Webi™" data-cta="DÉCOUVRIR FIX WEBI™" data-img="./assets/programmes/prog-05.jpg">
                 <p>Découvrez Fix Webi™, un programme dédié à celles et ceux qui souhaitent aller plus loin dans leur parcours d'apprentissage.</p>
-                <p>Explorez son contenu et découvrez comment ce programme peut s'inscrire dans vos objectifs de développement.</p>
+                <p>Explorez son contenu pour l'inscrire dans vos objectifs de développement.</p>
               </span>
             </button>
 
@@ -2314,57 +2381,53 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               <span class="pitem__title">Masterclass Exclusive 2026</span>
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Masterclass" data-title="MASTERCLASS EXCLUSIVE 2026" data-cta="DÉCOUVRIR LA MASTERCLASS 2026" data-img="./assets/programmes/prog-06.jpg">
-                <p>Une occasion de découvrir de nouveaux enseignements, d'approfondir vos connaissances et de développer votre approche professionnelle.</p>
-                <p>La Masterclass Exclusive 2026 vous invite à explorer une expérience d'apprentissage autour des thématiques proposées par Houraye Dieye.</p>
+              <span class="pdata" data-badge="Masterclass" data-title="Masterclass Exclusive 2026" data-cta="DÉCOUVRIR LA MASTERCLASS 2026" data-img="./assets/programmes/prog-06.jpg">
+                <p>Un rendez-vous dédié aux enseignements et aux thématiques phares de Houraye Dieye.</p>
+                <p>Une occasion d'approfondir vos connaissances et de faire progresser votre approche professionnelle.</p>
               </span>
             </button>
 
             <button type="button" class="pitem" role="option" aria-selected="false" data-id="07" data-cat="clientele vente">
               <span class="pitem__num">07</span>
-              <span class="pitem__title">(Afrique) 7 Jours pour trouver tes 5 prochains clients</span>
+              <span class="pitem__title">(Afrique) 7 jours pour trouver tes 5 prochains clients</span>
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Clientèle · Prospection" data-title="(AFRIQUE) 7 JOURS POUR TROUVER TES 5 PROCHAINS CLIENTS" data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-07.jpg">
-                <p>Trouver de nouveaux clients est un enjeu majeur pour toute personne qui souhaite développer son activité.</p>
-                <p>Ce programme de 7 jours vous propose de vous concentrer sur un objectif concret : mettre en place une démarche pour identifier et attirer vos cinq prochains clients.</p>
-                <p>Une opportunité pour passer de la recherche de clients à une démarche plus structurée de prospection.</p>
+              <span class="pdata" data-badge="Clientèle · Prospection" data-title="(Afrique) 7 jours pour trouver tes 5 prochains clients" data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-07.jpg">
+                <p>Un programme centré sur la prospection pour identifier et attirer de nouveaux clients.</p>
+                <p>Pour passer d'une recherche ponctuelle à une démarche commerciale plus structurée.</p>
               </span>
             </button>
 
             <button type="button" class="pitem" role="option" aria-selected="false" data-id="08" data-cat="vente masterclass">
               <span class="pitem__num">08</span>
-              <span class="pitem__title">Formation Le Jeu de la Vente™ : Elite Pro</span>
+              <span class="pitem__title">FORMATION Le Jeu de la Vente™ : Elite Pro</span>
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Vente · Approfondissement" data-title="FORMATION LE JEU DE LA VENTE™ : ELITE PRO" data-cta="DÉCOUVRIR ELITE PRO" data-img="./assets/programmes/prog-08.jpg">
-                <p>Vous souhaitez aller plus loin dans votre maîtrise de la vente ?</p>
-                <p>Le Jeu de la Vente™ : Elite Pro est un programme à découvrir pour approfondir votre approche commerciale et développer votre expertise dans l'univers de la vente.</p>
-                <p>Explorez cette formation et découvrez les enseignements proposés pour franchir une nouvelle étape dans votre progression.</p>
+              <span class="pdata" data-badge="Vente · Approfondissement" data-title="FORMATION Le Jeu de la Vente™ : Elite Pro" data-cta="DÉCOUVRIR ELITE PRO" data-img="./assets/programmes/prog-08.jpg">
+                <p>Une formation conçue pour approfondir votre maîtrise de la vente et votre approche commerciale.</p>
+                <p>Destinée aux professionnels souhaitant renforcer leur expertise commerciale.</p>
               </span>
             </button>
 
             <button type="button" class="pitem" role="option" aria-selected="false" data-id="09" data-cat="vente communication">
               <span class="pitem__num">09</span>
-              <span class="pitem__title">L'Art de la persuasion dans la vente</span>
+              <span class="pitem__title">L'Art de la Persuasion dans la Vente</span>
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Persuasion · Vente" data-title="L'ART DE LA PERSUASION DANS LA VENTE" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-09.jpg">
-                <p>Convaincre ne consiste pas à parler davantage. Il s'agit de savoir communiquer, comprendre son interlocuteur et présenter une proposition de valeur de manière pertinente.</p>
-                <p>Cette formation vous invite à explorer les mécanismes de la persuasion appliqués à la vente et à développer une communication commerciale plus convaincante.</p>
-                <p>Apprenez à mieux défendre vos idées, valoriser vos offres et conduire vos échanges avec davantage d'impact.</p>
+              <span class="pdata" data-badge="Persuasion · Vente" data-title="L'Art de la Persuasion dans la Vente" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-09.jpg">
+                <p>Une formation centrée sur les mécanismes de la persuasion, l'écoute de l'interlocuteur et la valorisation de votre offre.</p>
+                <p>Pour défendre vos idées avec pertinence et rendre votre communication commerciale plus convaincante.</p>
               </span>
             </button>
 
             <button type="button" class="pitem" role="option" aria-selected="false" data-id="10" data-cat="vente">
               <span class="pitem__num">10</span>
-              <span class="pitem__title">3 Jours pour transformer ta façon de vendre — avec plaisir, clarté et impact.</span>
+              <span class="pitem__title">3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.</span>
               <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
               <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Vente · 3 Jours" data-title="3 JOURS POUR TRANSFORMER TA FAÇON DE VENDRE — AVEC PLAISIR, CLARTÉ ET IMPACT." data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-10.jpg">
-                <p>Et si vous pouviez changer votre regard sur la vente ?</p>
-                <p>Pendant trois jours, découvrez une autre manière d'aborder vos échanges commerciaux et de développer votre approche de la vente.</p>
-                <p>Un programme qui met l'accent sur trois dimensions essentielles : le plaisir de vendre, la clarté dans votre communication et l'impact de votre démarche commerciale.</p>
+              <span class="pdata" data-badge="Vente · Pratique" data-title="3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact." data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-10.jpg">
+                <p>Un programme consacré à une nouvelle manière d'aborder vos échanges commerciaux autour du plaisir, de la clarté et de l'impact.</p>
+                <p>Pour vendre plus naturellement tout en affirmant votre valeur.</p>
               </span>
             </button>
           </div>
@@ -2383,9 +2446,8 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               <h3 class="preview__title" id="preview-title">MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA</h3>
 
               <div class="preview__desc" id="preview-desc">
-                <p>La vente est une compétence qui s'apprend, se développe et se perfectionne.</p>
-                <p>Cette masterclass vous invite à approfondir votre compréhension de la vente et à découvrir les approches nécessaires pour mieux conduire vos échanges commerciaux.</p>
-                <p>Un rendez-vous pour celles et ceux qui souhaitent développer leur approche commerciale et renforcer leur capacité à vendre.</p>
+                <p>Une masterclass consacrée aux fondements de la vente et à la conduite des échanges commerciaux.</p>
+                <p>Idéale pour développer votre approche commerciale et vendre vos offres avec plus d'assurance.</p>
               </div>
 
               <div class="preview__foot">
@@ -2471,31 +2533,22 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
     </section>
 
     <!-- ====================================================================
-         SECTION 05 — ORIENTATION DES VISITEURS (Simulateur)
+         SECTION 05 — ORIENTATION DES VISITEURS
          ==================================================================== -->
     <section class="section" id="orientation">
       <div class="container">
         <div class="orient">
           <div>
-            <span class="eyebrow">Trouvez votre prochaine étape</span>
-            <h2 class="title" data-split>Quel que soit votre point de départ, il existe un programme pour accompagner votre progression.</h2>
-            <p class="lead" style="margin-top: 20px;" data-reveal>Vous avez un objectif précis, mais vous ne savez pas encore quelle formation choisir ? Commencez par identifier votre besoin :</p>
+            <span class="eyebrow">Orientation</span>
+            <h2 class="title" data-split>Quel est votre prochain objectif ?</h2>
+            <p class="lead" style="margin-top: 20px;" data-reveal>Identifiez votre priorité actuelle pour afficher les programmes correspondants :</p>
 
-            <div class="needs" id="needs-list" role="radiogroup" aria-label="Sélectionner votre besoin principal">
+            <div class="needs" id="needs-list" role="radiogroup" aria-label="Sélectionner votre objectif">
               <button type="button" class="need is-on" role="radio" aria-checked="true" data-need="commercial">
                 <span class="need__icon" aria-hidden="true"><i data-lucide="trending-up" width="18" height="18"></i></span>
                 <span>
-                  <h3>Vous souhaitez développer vos compétences commerciales ?</h3>
-                  <p>Explorez les programmes consacrés à la vente, à la persuasion et au closing.</p>
-                </span>
-                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
-              </button>
-
-              <button type="button" class="need" role="radio" aria-checked="false" data-need="communication">
-                <span class="need__icon" aria-hidden="true"><i data-lucide="mic" width="18" height="18"></i></span>
-                <span>
-                  <h3>Vous souhaitez mieux vous présenter et communiquer ?</h3>
-                  <p>Découvrez les formations dédiées à la présentation et à l'impact.</p>
+                  <h3>Vous souhaitez mieux vendre ?</h3>
+                  <p>Découvrez les formations dédiées aux techniques de vente, au closing et à la persuasion.</p>
                 </span>
                 <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
               </button>
@@ -2503,17 +2556,26 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               <button type="button" class="need" role="radio" aria-checked="false" data-need="clientele">
                 <span class="need__icon" aria-hidden="true"><i data-lucide="users" width="18" height="18"></i></span>
                 <span>
-                  <h3>Vous souhaitez développer votre clientèle ?</h3>
-                  <p>Explorez les programmes axés sur la recherche de clients et la prospection.</p>
+                  <h3>Vous souhaitez trouver davantage de clients ?</h3>
+                  <p>Explorez les programmes consacrés à la prospection et au développement commercial.</p>
                 </span>
                 <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
               </button>
 
-              <button type="button" class="need" role="radio" aria-checked="false" data-need="approfondir">
-                <span class="need__icon" aria-hidden="true"><i data-lucide="layers" width="18" height="18"></i></span>
+              <button type="button" class="need" role="radio" aria-checked="false" data-need="masterclass">
+                <span class="need__icon" aria-hidden="true"><i data-lucide="video" width="18" height="18"></i></span>
                 <span>
-                  <h3>Vous souhaitez approfondir vos connaissances ?</h3>
-                  <p>Découvrez les différentes masterclass et formations disponibles.</p>
+                  <h3>Vous souhaitez animer des masterclass ?</h3>
+                  <p>Découvrez les ressources et programmes liés aux webinaires et à la transmission de votre expertise.</p>
+                </span>
+                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
+              </button>
+
+              <button type="button" class="need" role="radio" aria-checked="false" data-need="scene">
+                <span class="need__icon" aria-hidden="true"><i data-lucide="mic" width="18" height="18"></i></span>
+                <span>
+                  <h3>Vous souhaitez prendre la parole sur scène ?</h3>
+                  <p>Explorez les programmes qui vous permettent de travailler votre présentation, votre communication et votre impact.</p>
                 </span>
                 <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
               </button>
@@ -2522,19 +2584,19 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 
           <div class="sim glass" data-reveal>
             <div class="sim__head">
-              <span class="sim__label">Programmes correspondants</span>
+              <span class="sim__label">Programmes recommandés</span>
               <span class="sim__count" id="sim-count">5 programmes</span>
             </div>
 
-            <h3 class="sim__title" id="sim-title">Vente, persuasion et closing</h3>
+            <h3 class="sim__title" id="sim-title">Vente, closing et persuasion</h3>
 
             <div class="sim__list" id="sim-list" aria-live="polite"></div>
 
             <div class="sim__foot">
-              <p>Cliquez sur un programme pour consulter sa présentation complète.</p>
+              <p>Cliquez sur une formation pour consulter sa présentation complète.</p>
               <!-- From Uiverse.io by Creatlydev -->
               <a href="#programmes" class="button">
-                <span class="button__text">Explorer tous les programmes</span>
+                <span class="button__text">Voir toutes les formations</span>
                 <span class="button__icon-wrapper" aria-hidden="true">
                   <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
                     <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
@@ -2551,65 +2613,60 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
     </section>
 
     <!-- ====================================================================
-         SECTION 06 — POURQUOI CHOISIR CET UNIVERS ? (Value Stack + Dot Chart)
+         SECTION 06 — MÉTHODE / APPROCHE (Value Stack + Dot Chart)
          ==================================================================== -->
-    <section class="section section--alt" id="pourquoi">
+    <section class="section section--alt" id="approche">
       <div class="glow" style="width: 520px; height: 520px; left: 50%; top: -120px; transform: translateX(-50%);" aria-hidden="true"></div>
 
       <div class="container">
         <div class="head center">
-          <span class="eyebrow">Apprendre avec une intention</span>
-          <h2 class="title" data-split>Ne vous contentez pas d'accumuler des connaissances. Donnez-leur une direction.</h2>
-          <p class="lead" data-reveal>Chaque formation représente une possibilité d'apprentissage et une occasion de travailler sur une compétence particulière.</p>
+          <span class="eyebrow">Méthode</span>
+          <h2 class="title" data-split>Apprendre. Pratiquer. Maîtriser.</h2>
+          <p class="lead" data-reveal>Une approche centrée sur l'acquisition de compétences commerciales concrètes et directement applicables.</p>
         </div>
 
         <div class="stack glass" data-reveal>
           <div class="stack__chart">
             <div class="stack__chart-head">
-              <span>En explorant les programmes Houraye Dieye, vous pouvez :</span>
-              <strong>6 axes de progression</strong>
+              <span>Les cinq piliers de la démarche</span>
+              <strong>5 leviers clés</strong>
             </div>
             <div class="dots" id="dots-chart" aria-hidden="true"></div>
           </div>
 
           <ul class="stack__rows">
             <li class="srow">
-              <span class="srow__icon" aria-hidden="true"><i data-lucide="award" width="18" height="18"></i></span>
-              <p>Développer de nouvelles compétences professionnelles.</p>
-              <span class="srow__tag">Compétences</span>
-            </li>
-            <li class="srow">
-              <span class="srow__icon" aria-hidden="true"><i data-lucide="trending-up" width="18" height="18"></i></span>
-              <p>Approfondir votre maîtrise de la vente.</p>
-              <span class="srow__tag">Maîtrise</span>
-            </li>
-            <li class="srow">
-              <span class="srow__icon" aria-hidden="true"><i data-lucide="mic" width="18" height="18"></i></span>
-              <p>Améliorer votre communication et votre présentation.</p>
-              <span class="srow__tag">Impact</span>
-            </li>
-            <li class="srow">
               <span class="srow__icon" aria-hidden="true"><i data-lucide="compass" width="18" height="18"></i></span>
-              <p>Découvrir de nouvelles approches commerciales.</p>
-              <span class="srow__tag">Approches</span>
+              <p>Comprendre les mécanismes de la vente.</p>
+              <span class="srow__tag">Analyse</span>
+            </li>
+            <li class="srow">
+              <span class="srow__icon" aria-hidden="true"><i data-lucide="message-square-quote" width="18" height="18"></i></span>
+              <p>Développer sa capacité à convaincre.</p>
+              <span class="srow__tag">Persuasion</span>
+            </li>
+            <li class="srow">
+              <span class="srow__icon" aria-hidden="true"><i data-lucide="layers" width="18" height="18"></i></span>
+              <p>Structurer son discours commercial.</p>
+              <span class="srow__tag">Clarté</span>
+            </li>
+            <li class="srow">
+              <span class="srow__icon" aria-hidden="true"><i data-lucide="award" width="18" height="18"></i></span>
+              <p>Savoir présenter et valoriser son offre.</p>
+              <span class="srow__tag">Valeur</span>
             </li>
             <li class="srow">
               <span class="srow__icon" aria-hidden="true"><i data-lucide="target" width="18" height="18"></i></span>
-              <p>Structurer votre démarche de prospection.</p>
-              <span class="srow__tag">Structure</span>
-            </li>
-            <li class="srow">
-              <span class="srow__icon" aria-hidden="true"><i data-lucide="arrow-up-right" width="18" height="18"></i></span>
-              <p>Continuer à faire évoluer votre expertise.</p>
-              <span class="srow__tag">Évolution</span>
+              <p>Passer de la connaissance à la pratique.</p>
+              <span class="srow__tag">Action</span>
             </li>
           </ul>
 
           <div class="stack__foot">
-            <p>Votre progression commence lorsque vous décidez de passer à l'action.</p>
+            <p>Passez à l'action avec des formations orientées terrain.</p>
             <!-- From Uiverse.io by Creatlydev -->
             <a href="#programmes" class="button">
-              <span class="button__text">Découvrir les programmes</span>
+              <span class="button__text">Découvrir les formations</span>
               <span class="button__icon-wrapper" aria-hidden="true">
                 <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
                   <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
@@ -2625,66 +2682,86 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
     </section>
 
     <!-- ====================================================================
-         SECTION 07 — À PROPOS DE HOURAYE DIEYE
+         SECTION 07 — QUI SUIS-JE ? (Style SaaS Builders + 4 Réseaux Sociaux)
          ==================================================================== -->
     <section class="section" id="a-propos">
       <div class="container">
-        <div class="about">
-          <div class="about__visual" data-reveal>
-            <div class="about__halo" aria-hidden="true"></div>
-            <img class="about__img" src="./assets/houraye-coach.webp" alt="Portrait de Houraye Dieye, formatrice et coach" width="900" height="975">
-
-            <span class="about__chip glass about__chip--1">
-              <i data-lucide="award" width="15" height="15"></i>
-              Vente &amp; Closing
-            </span>
-            <span class="about__chip glass about__chip--2">
-              <i data-lucide="mic" width="15" height="15"></i>
-              Communication
-            </span>
-            <span class="about__chip glass about__chip--3">
-              <i data-lucide="briefcase" width="15" height="15"></i>
-              Développement commercial
-            </span>
-          </div>
-
-          <div class="about__copy">
-            <span class="eyebrow">Rencontrez votre formatrice</span>
-            <h2 class="title" data-split>Derrière chaque programme, une volonté de transmettre et de faire évoluer les pratiques.</h2>
-
-            <p data-reveal>Houraye Dieye vous ouvre les portes de son univers de formations et d'accompagnements.</p>
-            <p data-reveal>À travers les différents programmes qu'elle propose, elle partage des ressources et des enseignements autour de compétences essentielles pour évoluer dans le monde professionnel, notamment la vente, la communication et le développement commercial.</p>
-            <p data-reveal>Son univers s'adresse aux personnes qui souhaitent apprendre, se perfectionner et donner une nouvelle dimension à leurs ambitions.</p>
-
-            <div class="about__sign" data-reveal>Houraye Dieye</div>
-
-            <div class="facts" data-reveal>
-              <div class="fact glass">
-                <strong>10</strong>
-                <span>programmes disponibles dès maintenant</span>
-              </div>
-              <div class="fact glass">
-                <strong>6</strong>
-                <span>thématiques clés explorées</span>
-              </div>
-              <div class="fact glass">
-                <strong>3</strong>
-                <span>nouveaux programmes à venir</span>
-              </div>
+        <div class="about-card" data-reveal>
+          <div class="about">
+            <div class="about__frame">
+              <img class="about__img" src="./assets/houraye-portrait.webp" alt="Portrait de Houraye Dieye, auteur, conférencière et experte de la vente" width="830" height="1189">
             </div>
 
-            <!-- From Uiverse.io by Creatlydev -->
-            <a href="#programmes" class="button button--lg" data-reveal>
-              <span class="button__text">En savoir plus</span>
-              <span class="button__icon-wrapper" aria-hidden="true">
-                <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
-                  <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
-                </svg>
-                <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
-                  <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
-                </svg>
-              </span>
-            </a>
+            <div class="about__copy">
+              <span class="about__pill">Qui suis-je ?</span>
+              <h2 class="title" data-split>Je m'appelle <em>Houraye Dieye</em></h2>
+              <p class="about__role">Auteur • Conférencière • Experte de la vente</p>
+
+              <!-- Réseaux sociaux et abonnés placés en bas du nom -->
+              <div class="social-grid" aria-label="Réseaux sociaux de Houraye Dieye">
+                <a href="#" class="social-pill social-link" data-social="YouTube">
+                  <span class="social-pill__icon" aria-hidden="true">
+                    <i data-lucide="youtube" width="18" height="18"></i>
+                  </span>
+                  <span class="social-pill__meta">
+                    <span class="social-pill__name">YouTube</span>
+                    <span class="social-pill__count" data-followers-for="YouTube">Chaîne officielle</span>
+                  </span>
+                </a>
+
+                <a href="#" class="social-pill social-link" data-social="Instagram">
+                  <span class="social-pill__icon" aria-hidden="true">
+                    <i data-lucide="instagram" width="18" height="18"></i>
+                  </span>
+                  <span class="social-pill__meta">
+                    <span class="social-pill__name">Instagram</span>
+                    <span class="social-pill__count" data-followers-for="Instagram">Compte officiel</span>
+                  </span>
+                </a>
+
+                <a href="#" class="social-pill social-link" data-social="TikTok">
+                  <span class="social-pill__icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                    </svg>
+                  </span>
+                  <span class="social-pill__meta">
+                    <span class="social-pill__name">TikTok</span>
+                    <span class="social-pill__count" data-followers-for="TikTok">Compte officiel</span>
+                  </span>
+                </a>
+
+                <a href="#" class="social-pill social-link" data-social="LinkedIn">
+                  <span class="social-pill__icon" aria-hidden="true">
+                    <i data-lucide="linkedin" width="18" height="18"></i>
+                  </span>
+                  <span class="social-pill__meta">
+                    <span class="social-pill__name">LinkedIn</span>
+                    <span class="social-pill__count" data-followers-for="LinkedIn">Profil officiel</span>
+                  </span>
+                </a>
+              </div>
+
+              <div class="about__bio">
+                <p>Auteur, conférencière et experte de la vente, j'accompagne les entrepreneurs et les professionnels qui souhaitent développer leurs compétences commerciales et mieux vendre leurs offres.</p>
+                <p>À travers mes formations, mes masterclass et mes prises de parole sur scène, je transmets des méthodes concrètes pour structurer votre démarche commerciale, convaincre avec clarté et partager votre savoir avec impact.</p>
+              </div>
+
+              <!-- From Uiverse.io by Creatlydev -->
+              <div>
+                <a href="#programmes" class="button button--lg">
+                  <span class="button__text">Découvrir les formations</span>
+                  <span class="button__icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                      <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                    </svg>
+                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                      <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2697,10 +2774,9 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
       <div class="container">
         <div class="reel-head">
           <div>
-            <span class="eyebrow">Ils ont fait le pas</span>
-            <h2 class="title" data-split>Découvrez les expériences de celles et ceux qui ont rejoint les programmes.</h2>
-            <p class="lead" style="margin-top: 18px;" data-reveal>Derrière chaque parcours d'apprentissage, il y a une expérience, une prise de conscience et parfois une nouvelle manière d'aborder son activité.</p>
-            <p class="lead" style="margin-top: 10px;" data-reveal>Découvrez les témoignages des participants aux formations et accompagnements de Houraye Dieye.</p>
+            <span class="eyebrow">Témoignages</span>
+            <h2 class="title" data-split>Ils en parlent</h2>
+            <p class="lead" style="margin-top: 18px;" data-reveal>Découvrez les retours authentiques des participants qui ont suivi les formations et accompagnements de Houraye Dieye.</p>
           </div>
 
           <div class="reel-ctrl" data-reveal>
@@ -2823,7 +2899,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 
         <p class="reel-note" data-reveal>
           <i data-lucide="info" width="15" height="15"></i>
-          <span>Les témoignages seront intégrés à partir des retours authentiques des participants. Cliquez sur une vidéo pour lancer la lecture.</span>
+          <span>Retours authentiques des participants. Cliquez sur une vidéo pour lancer la lecture.</span>
         </p>
       </div>
     </section>
@@ -2835,8 +2911,8 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
       <div class="container">
         <div class="faq">
           <div class="faq__aside">
-            <span class="eyebrow">Questions fréquentes</span>
-            <h2 class="title" data-split>Tout ce que vous devez savoir avant de choisir votre programme.</h2>
+            <span class="eyebrow">Informations pratiques</span>
+            <h2 class="title" data-split>Questions fréquentes</h2>
 
             <div class="help glass" data-reveal>
               <div class="help__avatars">
@@ -2847,8 +2923,8 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
                   <img src="./assets/avatars/a4.jpg" alt="" width="38" height="38">
                 </div>
               </div>
-              <h3>Besoin d'être orienté ?</h3>
-              <p>Identifiez votre objectif actuel et découvrez en quelques secondes les programmes correspondants.</p>
+              <h3>Besoin d'aide pour choisir ?</h3>
+              <p>Identifiez votre objectif actuel et repérez en un instant les programmes les plus adaptés.</p>
               <!-- From Uiverse.io by Creatlydev -->
               <a href="#orientation" class="button">
                 <span class="button__text">Trouver mon programme</span>
@@ -2872,67 +2948,67 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               </button>
               <div class="qa__panel">
                 <div>
-                  <p>Plusieurs programmes sont disponibles autour de thématiques telles que la vente, le closing, la persuasion, la communication, les webinaires et le développement de clientèle.</p>
+                  <p>Les programmes couvrent les techniques de vente, le closing, la persuasion, la prospection, l'animation de webinaires ou de masterclass ainsi que la prise de parole.</p>
                 </div>
               </div>
             </article>
 
             <article class="qa__item glass">
               <button type="button" class="qa__btn" aria-expanded="false">
-                <span>2. Comment choisir la formation qui me correspond ?</span>
+                <span>2. Comment fonctionne l'inscription à un programme ?</span>
                 <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
               </button>
               <div class="qa__panel">
                 <div>
-                  <p>Chaque programme possède une thématique et un objectif propres. Prenez le temps de consulter sa présentation afin d'identifier celui qui répond le mieux à vos besoins.</p>
+                  <p>Cliquez sur le bouton de la formation qui vous intéresse afin d'accéder à sa page dédiée et consulter les informations ainsi que les modalités d'inscription.</p>
                 </div>
               </div>
             </article>
 
             <article class="qa__item glass">
               <button type="button" class="qa__btn" aria-expanded="false">
-                <span>3. Puis-je suivre plusieurs formations ?</span>
+                <span>3. Comment accéder aux programmes ?</span>
                 <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
               </button>
               <div class="qa__panel">
                 <div>
-                  <p>Vous pouvez explorer plusieurs programmes en fonction de vos objectifs et des modalités propres à chaque formation.</p>
+                  <p>Les modalités et conditions d'accès sont précisées directement sur la page individuelle de chaque formation ou masterclass.</p>
                 </div>
               </div>
             </article>
 
             <article class="qa__item glass">
               <button type="button" class="qa__btn" aria-expanded="false">
-                <span>4. Comment accéder à une formation ?</span>
+                <span>4. Puis-je suivre plusieurs formations ou accompagnements ?</span>
                 <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
               </button>
               <div class="qa__panel">
                 <div>
-                  <p>Cliquez sur le bouton de présentation du programme qui vous intéresse. Vous serez redirigé vers sa page dédiée pour consulter les informations et les modalités d'inscription.</p>
+                  <p>Oui, vous pouvez explorer plusieurs programmes selon vos objectifs et les modalités propres à chaque accompagnement.</p>
                 </div>
               </div>
             </article>
 
             <article class="qa__item glass">
               <button type="button" class="qa__btn" aria-expanded="false">
-                <span>5. Les programmes sont-ils accessibles à tous ?</span>
+                <span>5. Comment choisir la formation adaptée à mon besoin ?</span>
                 <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
               </button>
               <div class="qa__panel">
                 <div>
-                  <p>Les conditions d'accès peuvent varier d'un programme à l'autre. Consultez la page individuelle de chaque formation pour connaître les conditions applicables.</p>
+                  <p>Utilisez la section d'orientation ci-dessus ou parcourez le catalogue afin d'identifier le programme correspondant à votre priorité du moment.</p>
                 </div>
               </div>
             </article>
 
             <article class="qa__item glass">
               <button type="button" class="qa__btn" aria-expanded="false">
-                <span>6. Comment obtenir davantage d'informations ?</span>
+                <span>6. Comment contacter Houraye Dieye pour en savoir plus ?</span>
                 <span class="qa__plus" aria-hidden="true"><i data-lucide="plus" width="16" height="16"></i></span>
               </button>
               <div class="qa__panel">
                 <div>
-                  <p>Vous pouvez utiliser les moyens de contact officiels de Houraye Dieye pour obtenir des renseignements complémentaires.</p>
+                  <p>Vous pouvez utiliser les canaux de contact et les réseaux officiels de Houraye Dieye indiqués sur cette page pour obtenir des précisions complémentaires.</p>
                 </div>
               </div>
             </article>
@@ -2952,17 +3028,15 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
           </div>
 
           <span class="eyebrow">Passez à l'action</span>
-          <h2 class="title" data-split>Votre prochaine évolution commence par une décision.</h2>
+          <h2 class="title" data-split>Prêt à développer votre expertise ?</h2>
 
           <div class="final__copy">
-            <p>Vous avez découvert l'univers Houraye Dieye. Vous connaissez maintenant les différentes possibilités qui s'offrent à vous.</p>
-            <p>Il ne vous reste plus qu'à choisir le programme qui correspond à vos ambitions et à faire le premier pas vers votre prochaine étape.</p>
-            <p>Ne remettez pas à demain les compétences que vous pouvez commencer à développer aujourd'hui.</p>
+            <p>Explorez les programmes de Houraye Dieye et choisissez celui qui correspond à vos objectifs.</p>
           </div>
 
           <!-- From Uiverse.io by Creatlydev -->
           <a href="#programmes" class="button button--lg">
-            <span class="button__text">Découvrir tous les programmes</span>
+            <span class="button__text">Découvrir les formations</span>
             <span class="button__icon-wrapper" aria-hidden="true">
               <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
                 <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
@@ -2990,7 +3064,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
                 <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               </div>
             </div>
-            <p class="trust__text">Rejoignez celles et ceux qui développent leurs compétences dès aujourd'hui.</p>
+            <p class="trust__text">Rejoignez les entrepreneurs et professionnels qui ont choisi ces programmes.</p>
           </div>
         </div>
       </div>
@@ -3008,7 +3082,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
             <span class="brand__mark" aria-hidden="true">HD</span>
             <span class="brand__name">Houraye Dieye</span>
           </a>
-          <p>Un univers de formations et d'accompagnements pour apprendre, progresser et développer son potentiel.</p>
+          <p>Auteur • Conférencière • Experte de la vente. Des formations et accompagnements pour mieux vendre vos offres et partager votre expertise.</p>
         </div>
 
         <div>
@@ -3027,15 +3101,23 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
           <h4>Suivez Houraye Dieye</h4>
           <ul>
             <li>
+              <a href="#" class="social-link" data-social="YouTube">
+                <i data-lucide="youtube" width="16" height="16"></i>
+                <span>YouTube</span>
+              </a>
+            </li>
+            <li>
               <a href="#" class="social-link" data-social="Instagram">
                 <i data-lucide="instagram" width="16" height="16"></i>
                 <span>Instagram</span>
               </a>
             </li>
             <li>
-              <a href="#" class="social-link" data-social="Facebook">
-                <i data-lucide="facebook" width="16" height="16"></i>
-                <span>Facebook</span>
+              <a href="#" class="social-link" data-social="TikTok">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                </svg>
+                <span>TikTok</span>
               </a>
             </li>
             <li>
@@ -3045,9 +3127,9 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               </a>
             </li>
             <li>
-              <a href="#" class="social-link" data-social="YouTube">
-                <i data-lucide="youtube" width="16" height="16"></i>
-                <span>YouTube</span>
+              <a href="#" class="social-link" data-social="Facebook">
+                <i data-lucide="facebook" width="16" height="16"></i>
+                <span>Facebook</span>
               </a>
             </li>
           </ul>
@@ -3065,7 +3147,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 
       <div class="footer__bottom">
         <span>© 2026 Houraye Dieye. Tous droits réservés.</span>
-        <span>L'univers des formations et des accompagnements</span>
+        <span>Auteur • Conférencière • Experte de la vente</span>
       </div>
     </div>
 

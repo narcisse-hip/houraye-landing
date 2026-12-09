@@ -20,10 +20,19 @@
   };
 
   const SOCIAL_LINKS = {
-    Instagram: '',
-    Facebook: '',
-    LinkedIn: '',
     YouTube: '',
+    Instagram: '',
+    TikTok: '',
+    LinkedIn: '',
+    Facebook: '',
+  };
+
+  // Nombre d'abonnés à renseigner selon les chiffres officiels (ex. '12 k abonnés')
+  const SOCIAL_FOLLOWERS = {
+    YouTube: '',
+    Instagram: '',
+    TikTok: '',
+    LinkedIn: '',
   };
 
   const HERO_VIDEO_WISTIA_ID = '';
@@ -274,37 +283,15 @@
       );
     }
 
-    // Introduction : mise en avant progressive mot par mot
-    const statement = document.getElementById('intro-statement');
-    if (statement) {
-      statement.querySelectorAll('p').forEach((p) => splitTextIntoWords(p, 'w'));
-      const statementWords = statement.querySelectorAll('.w');
-      gsap.to(statementWords, {
-        opacity: 1,
-        stagger: 0.05,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: statement,
-          start: 'top 82%',
-          end: 'bottom 48%',
-          scrub: 0.5,
-        },
-      });
-    }
-
-    // Processus : tracé de la ligne ondulée
-    const processPath = document.getElementById('process-path');
-    if (processPath && typeof processPath.getTotalLength === 'function') {
-      const length = processPath.getTotalLength();
-      gsap.set(processPath, { strokeDasharray: length, strokeDashoffset: length });
-      gsap.to(processPath, {
-        strokeDashoffset: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.process',
-          start: 'top 85%',
-          end: 'top 35%',
-          scrub: 0.6,
+    // Univers (Section 02) : cascade sur les 3 cartes
+    const univCards = document.querySelectorAll('#univ-grid .univ-card');
+    if (univCards.length) {
+      gsap.set(univCards, { opacity: 0, y: 26 });
+      ScrollTrigger.batch(univCards, {
+        start: 'top 90%',
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' });
         },
       });
     }
@@ -337,14 +324,6 @@
           scrollTrigger: { trigger: dotsContainer, start: 'top 88%', once: true },
         }
       );
-    }
-  } else {
-    // Repli sans GSAP : afficher le texte d'intro pleinement lisible
-    const statement = document.getElementById('intro-statement');
-    if (statement) {
-      statement.querySelectorAll('.w').forEach((w) => {
-        w.style.opacity = '1';
-      });
     }
   }
 
@@ -580,9 +559,8 @@
     });
   }
 
-  // Init pilule des onglets
-  const initialActiveTab = tabButtons.find((b) => b.classList.contains('is-active'));
-  updateTabsPill(initialActiveTab);
+  // Init : le sélecteur par défaut reste strictement sur « Tous »
+  applyTabFilter('all', false);
   window.addEventListener('resize', () => {
     const cur = tabButtons.find((b) => b.classList.contains('is-active'));
     updateTabsPill(cur);
@@ -608,20 +586,20 @@
   // ---------- Simulateur d'orientation (Section 05) ----------
   const ORIENT_MAP = {
     commercial: {
-      title: 'Vente, persuasion et closing',
+      title: 'Vente, closing et persuasion',
       ids: ['01', '03', '08', '09', '10'],
     },
-    communication: {
-      title: 'Présentation et communication',
-      ids: ['02', '04', '05', '09'],
-    },
     clientele: {
-      title: 'Développement de clientèle',
+      title: 'Prospection et développement commercial',
       ids: ['07', '01', '03'],
     },
-    approfondir: {
-      title: 'Masterclass et approfondissement',
-      ids: ['06', '08', '01'],
+    masterclass: {
+      title: 'Webinaires et masterclass',
+      ids: ['04', '05', '06', '01'],
+    },
+    scene: {
+      title: 'Présentation, communication et scène',
+      ids: ['02', '09', '06'],
     },
   };
 
@@ -794,7 +772,14 @@
     });
   });
 
-  // ---------- Réseaux sociaux & mentions légales ----------
+  // ---------- Réseaux sociaux, abonnés & mentions légales ----------
+  Object.entries(SOCIAL_FOLLOWERS).forEach(([network, value]) => {
+    if (!value) return;
+    document.querySelectorAll(`[data-followers-for="${network}"]`).forEach((el) => {
+      el.textContent = value;
+    });
+  });
+
   document.querySelectorAll('.social-link').forEach((link) => {
     const name = link.dataset.social || '';
     const url = SOCIAL_LINKS[name] || '';
