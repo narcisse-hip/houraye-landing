@@ -35,6 +35,8 @@
 
   const BOOKING_URL = '';
 
+  const BOOK_ORDER_URL = '';
+
   const HERO_VIDEO_WISTIA_ID = '';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -854,5 +856,52 @@
       isVisible = false;
       cursorGlow.classList.remove('is-visible');
     });
+  }
+
+  // ---------- Boîte cadeau flottante & pop-up livre ----------
+  const giftFab = document.getElementById('gift-fab');
+  const bookModal = document.getElementById('book-modal');
+  const bookClose = document.getElementById('book-modal-close');
+  const bookBackdrop = document.getElementById('book-modal-backdrop');
+  const bookOrderBtn = document.getElementById('book-order-btn');
+
+  function setBookModalOpen(isOpen) {
+    if (!bookModal) return;
+    bookModal.classList.toggle('is-open', isOpen);
+    bookModal.setAttribute('aria-hidden', String(!isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (lenis) {
+      if (isOpen) lenis.stop();
+      else lenis.start();
+    }
+    if (isOpen && bookClose) {
+      setTimeout(() => bookClose.focus(), 60);
+    } else if (!isOpen && giftFab) {
+      giftFab.focus();
+    }
+  }
+
+  if (giftFab && bookModal) {
+    giftFab.addEventListener('click', () => setBookModalOpen(true));
+    if (bookClose) bookClose.addEventListener('click', () => setBookModalOpen(false));
+    if (bookBackdrop) bookBackdrop.addEventListener('click', () => setBookModalOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && bookModal.classList.contains('is-open')) {
+        setBookModalOpen(false);
+      }
+    });
+  }
+
+  if (bookOrderBtn) {
+    if (BOOK_ORDER_URL) {
+      bookOrderBtn.setAttribute('href', BOOK_ORDER_URL);
+      bookOrderBtn.setAttribute('target', '_blank');
+      bookOrderBtn.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      bookOrderBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Le lien de commande du livre sera ajouté prochainement.');
+      });
+    }
   }
 })();

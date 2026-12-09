@@ -193,24 +193,6 @@
           <p class="trust__text"><b>Ils ont rejoint les programmes</b> — <a href="#temoignages">voir les 7 témoignages vidéo</a></p>
         </div>
       </div>
-
-      <!-- Bandeau défilant des thématiques -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="trending-up" width="16" height="16"></i></span><span>Vente</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="handshake" width="16" height="16"></i></span><span>Closing</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="message-square-quote" width="16" height="16"></i></span><span>Persuasion</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="video" width="16" height="16"></i></span><span>Masterclass</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="mic" width="16" height="16"></i></span><span>Prise de parole</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="target" width="16" height="16"></i></span><span>Prospection</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="trending-up" width="16" height="16"></i></span><span>Vente</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="handshake" width="16" height="16"></i></span><span>Closing</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="message-square-quote" width="16" height="16"></i></span><span>Persuasion</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="video" width="16" height="16"></i></span><span>Masterclass</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="mic" width="16" height="16"></i></span><span>Prise de parole</span></span>
-          <span class="marquee__item"><span class="marquee__icon"><i data-lucide="target" width="16" height="16"></i></span><span>Prospection</span></span>
-        </div>
-      </div>
     </section>
 
     <!-- ====================================================================
@@ -274,17 +256,6 @@
               <span class="univ-tag">Accompagnement</span>
             </div>
           </article>
-        </div>
-
-        <div class="univ-band glass" data-reveal>
-          <div class="univ-band__left">
-            <span class="univ-band__icon" aria-hidden="true"><i data-lucide="award" width="18" height="18"></i></span>
-            <p>Un écosystème de formations conçu pour les entrepreneurs, professionnels et experts qui veulent vendre et transmettre.</p>
-          </div>
-          <a href="#expertise" class="univ-band__link">
-            <span>Voir les 4 axes d'expertise</span>
-            <i data-lucide="arrow-right" width="16" height="16"></i>
-          </a>
         </div>
       </div>
     </section>
@@ -1253,6 +1224,60 @@
 
     <div class="footer__word" aria-hidden="true">LE JEU DE LA VENTE</div>
   </footer>
+
+  <!-- Boîte cadeau flottante (Livre Le Jeu de la Vente) -->
+  <button type="button" class="gift-fab" id="gift-fab" aria-label="Découvrir le livre Le Jeu de la Vente" aria-haspopup="dialog" aria-controls="book-modal">
+    <svg class="gift-fab__ring" viewBox="0 0 68 68" aria-hidden="true">
+      <circle cx="34" cy="34" r="31" />
+    </svg>
+    <span class="gift-fab__core" aria-hidden="true">
+      <i data-lucide="gift" width="22" height="22"></i>
+    </span>
+    <span class="gift-fab__badge" aria-hidden="true"></span>
+    <span class="gift-fab__tip">Découvrir le livre</span>
+  </button>
+
+  <!-- Pop-up vente du livre LE JEU DE LA VENTE -->
+  <div class="book-modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" aria-hidden="true">
+    <div class="book-modal__backdrop" id="book-modal-backdrop"></div>
+    <div class="book-modal__card">
+      <button type="button" class="book-modal__close" id="book-modal-close" aria-label="Fermer la fenêtre">
+        <i data-lucide="x" width="18" height="18"></i>
+      </button>
+
+      <div class="book-modal__grid">
+        <div class="book-modal__visual">
+          <img src="./assets/livre-jeu-de-la-vente.webp" alt="Livre Le Jeu de la Vente par Houraye Dieye" width="819" height="1024">
+        </div>
+
+        <div class="book-modal__body">
+          <span class="book-modal__status"><i></i>Disponible à la commande</span>
+          <h3 class="book-modal__title" id="book-modal-title">LE JEU DE LA VENTE</h3>
+          <p class="book-modal__author">Houraye Dieye</p>
+          <span class="book-modal__price">49,49 €</span>
+
+          <p class="book-modal__lead">Et si vous changiez votre façon de vendre&nbsp;?</p>
+          <div class="book-modal__desc">
+            <p>Découvrez Le Jeu de la Vente, le livre de Houraye Dieye qui présente les 6 clés des entrepreneurs qui réussissent.</p>
+            <p>Un ouvrage pour enrichir votre réflexion sur la vente et développer votre approche commerciale</p>
+          </div>
+
+          <!-- From Uiverse.io by Creatlydev -->
+          <a href="#" class="button button--lg" id="book-order-btn">
+            <span class="button__text">Commander</span>
+            <span class="button__icon-wrapper" aria-hidden="true">
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
