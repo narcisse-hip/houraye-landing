@@ -261,6 +261,15 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
    01 — HERO (centré + mockup vidéo)
    ========================================================================== */
 .hero { padding: 170px 0 96px; text-align: center; overflow: hidden; }
+.hero__rays {
+  position: absolute; inset: -14% -10% auto; height: 1050px; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 8%, rgba(80, 41, 118, 0.52), rgba(80, 41, 118, 0.16) 48%, transparent 76%),
+    radial-gradient(ellipse 36% 32% at 50% 24%, rgba(196, 176, 222, 0.12), transparent 70%),
+    conic-gradient(from 180deg at 50% -6%, transparent 152deg, rgba(80, 41, 118, 0.22) 168deg, rgba(255, 255, 255, 0.045) 174deg, transparent 180deg, rgba(255, 255, 255, 0.04) 186deg, rgba(80, 41, 118, 0.18) 194deg, transparent 208deg, transparent 360deg);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 96%);
+}
 .hero > .container { position: relative; z-index: 1; }
 
 .hero__kicker {
@@ -1001,13 +1010,17 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   display: grid;
   place-items: center;
   padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s var(--ease);
 }
 .book-modal.is-open { opacity: 1; pointer-events: auto; }
 .book-modal__backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: rgba(5, 4, 8, 0.78);
   backdrop-filter: blur(18px);
@@ -1016,9 +1029,12 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 .book-modal__card {
   position: relative;
   z-index: 1;
-  width: min(860px, 100%);
+  width: min(880px, 100%);
   max-height: calc(100dvh - 36px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   border-radius: 28px;
   padding: 36px;
   background: #0a0a0d;
@@ -1046,23 +1062,31 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 .book-modal__close:hover { background: #fff; color: #0a0810; transform: rotate(90deg); }
 .book-modal__grid {
   display: grid;
-  grid-template-columns: 0.86fr 1.14fr;
-  gap: 36px;
-  align-items: center;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 32px;
+  align-items: stretch;
 }
 .book-modal__visual {
   position: relative;
   border-radius: 22px;
-  padding: 24px;
+  padding: 12px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 .book-modal__visual img {
-  width: min(290px, 100%);
+  display: block;
+  width: 100%;
+  max-width: 340px;
   height: auto;
-  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.65));
+  object-fit: contain;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.65));
 }
 .book-modal__status {
   display: inline-flex;
@@ -1193,8 +1217,9 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .about-card { padding: 32px; }
   .about__frame { max-width: 440px; margin: 0 auto; width: 100%; }
   .about__img { min-height: 0; aspect-ratio: 4 / 5; }
-  .book-modal__grid { grid-template-columns: 1fr; gap: 24px; }
-  .book-modal__visual img { width: min(210px, 100%); }
+  .book-modal__grid { grid-template-columns: 1fr; gap: 22px; }
+  .book-modal__visual { padding: 10px; }
+  .book-modal__visual img { width: 100%; max-width: 310px; }
 }
 
 @media (max-width: 640px) {
@@ -1340,8 +1365,33 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .gift-fab { right: 12px; top: 50%; bottom: auto; width: 56px; height: 56px; transform: translateY(-50%); }
   .gift-fab__core { width: 44px; height: 44px; }
   .gift-fab__tip { display: none; }
-  .book-modal { padding: 14px; }
-  .book-modal__card { padding: 22px; border-radius: 22px; }
+  .book-modal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 14px 12px 28px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  .book-modal__card {
+    margin: auto 0;
+    max-height: none;
+    overflow: visible;
+    width: 100%;
+    padding: 18px 16px 24px;
+    border-radius: 22px;
+    touch-action: pan-y;
+  }
+  .book-modal__visual {
+    width: 100%;
+    padding: 8px;
+  }
+  .book-modal__visual img {
+    width: 94%;
+    max-width: 320px;
+  }
   .book-modal__body { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .book-modal__pricing { justify-content: center; }
   .book-modal__body .button { width: auto; justify-content: center; }

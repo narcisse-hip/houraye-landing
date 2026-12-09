@@ -90,13 +90,14 @@
          SECTION 01 — HERO (centré + lecteur vidéo centré sans photo ni chips)
          ==================================================================== -->
     <section class="section hero" id="accueil">
+      <div class="hero__rays" aria-hidden="true"></div>
 
       <div class="container">
         <div class="hero__kicker glass" data-reveal>
           <span class="hero__kicker-icon" aria-hidden="true">
-            <i data-lucide="sparkles" width="13" height="13"></i>
+            <i data-lucide="crown" width="13" height="13"></i>
           </span>
-          <span>Houraye Dieye · Auteur · Conférencière · Experte de la vente</span>
+          <span>Le Jeu de la Vente</span>
         </div>
 
         <h1 class="hero__title" data-split>
@@ -1243,16 +1244,16 @@
   </button>
 
   <!-- Pop-up vente du livre LE JEU DE LA VENTE -->
-  <div class="book-modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" aria-hidden="true">
+  <div class="book-modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" aria-hidden="true" data-lenis-prevent>
     <div class="book-modal__backdrop" id="book-modal-backdrop"></div>
-    <div class="book-modal__card">
+    <div class="book-modal__card" data-lenis-prevent>
       <button type="button" class="book-modal__close" id="book-modal-close" aria-label="Fermer la fenêtre">
         <i data-lucide="x" width="18" height="18"></i>
       </button>
 
       <div class="book-modal__grid">
         <div class="book-modal__visual">
-          <img src="./assets/livre-jeu-de-la-vente.webp" alt="Livre Le Jeu de la Vente par Houraye Dieye" width="819" height="1024">
+          <img src="./assets/livre-jeu-de-la-vente.webp" alt="Livre Le Jeu de la Vente par Houraye Dieye" width="628" height="834">
         </div>
 
         <div class="book-modal__body">

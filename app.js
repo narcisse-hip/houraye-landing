@@ -869,14 +869,26 @@
     if (!bookModal) return;
     bookModal.classList.toggle('is-open', isOpen);
     bookModal.setAttribute('aria-hidden', String(!isOpen));
+    document.documentElement.style.overflow = isOpen ? 'hidden' : '';
     document.body.style.overflow = isOpen ? 'hidden' : '';
     if (lenis) {
       if (isOpen) lenis.stop();
       else lenis.start();
     }
-    if (isOpen && bookClose) {
-      setTimeout(() => bookClose.focus(), 60);
-    } else if (!isOpen && giftFab) {
+    if (isOpen) {
+      bookModal.scrollTop = 0;
+      const card = bookModal.querySelector('.book-modal__card');
+      if (card) card.scrollTop = 0;
+      if (bookClose) {
+        setTimeout(() => {
+          try {
+            bookClose.focus({ preventScroll: true });
+          } catch (_) {
+            bookClose.focus();
+          }
+        }, 60);
+      }
+    } else if (giftFab) {
       giftFab.focus();
     }
   }
@@ -885,6 +897,9 @@
     giftFab.addEventListener('click', () => setBookModalOpen(true));
     if (bookClose) bookClose.addEventListener('click', () => setBookModalOpen(false));
     if (bookBackdrop) bookBackdrop.addEventListener('click', () => setBookModalOpen(false));
+    bookModal.addEventListener('click', (e) => {
+      if (e.target === bookModal) setBookModalOpen(false);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && bookModal.classList.contains('is-open')) {
         setBookModalOpen(false);
