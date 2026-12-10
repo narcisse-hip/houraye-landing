@@ -392,217 +392,239 @@
           </div>
         </div>
 
-        <!-- Showcase split : liste des 10 programmes + aperçu visuel sticky -->
-        <div class="showcase" id="showcase">
-          <div class="plist glass" id="plist" role="listbox" aria-label="Liste des formations">
+        <!-- Grille responsive des 10 formations -->
+        <div class="pgrid" id="pgrid" aria-live="polite">
 
-            <button type="button" class="pitem is-active" role="option" aria-selected="true" data-id="01" data-cat="vente masterclass">
-              <span class="pitem__num">01</span>
-              <span class="pitem__title">MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Vente · Masterclass" data-title="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA" data-cta="DÉCOUVRIR LA MASTERCLASS" data-img="./assets/programmes/prog-01.jpg">
-                <p>Une masterclass consacrée aux fondements de la vente et à la conduite des échanges commerciaux.</p>
-                <p>Idéale pour développer votre approche commerciale et vendre vos offres avec plus d'assurance.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="02" data-cat="communication">
-              <span class="pitem__num">02</span>
-              <span class="pitem__title">L'Art de se Présenter avec Impact</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Communication · Scène" data-title="L'Art de se Présenter avec Impact" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-02.jpg">
-                <p>Un programme axé sur l'art de se présenter, de formuler sa valeur et de captiver dès les premiers mots.</p>
-                <p>Pour valoriser votre expertise et gagner en assurance lors de vos prises de parole.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="03" data-cat="closing vente">
-              <span class="pitem__num">03</span>
-              <span class="pitem__title">CLOSING+™</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Closing · Vente" data-title="CLOSING+™" data-cta="DÉCOUVRIR CLOSING+™" data-img="./assets/programmes/prog-03.jpg">
-                <p>Une formation dédiée au closing, de la compréhension des besoins de l'interlocuteur à la décision d'achat.</p>
-                <p>Conçue pour renforcer votre maîtrise dans la conclusion de vos ventes.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="04" data-cat="webinaires masterclass">
-              <span class="pitem__num">04</span>
-              <span class="pitem__title">WÉBI+™</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Webinaires" data-title="WÉBI+™" data-cta="DÉCOUVRIR WÉBI+™" data-img="./assets/programmes/prog-04.jpg">
-                <p>Découvrez WÉBI+™, un programme de l'univers Houraye Dieye.</p>
-                <p>Une formation pensée pour développer vos compétences et enrichir votre parcours.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="05" data-cat="webinaires masterclass">
-              <span class="pitem__num">05</span>
-              <span class="pitem__title">Fix Webi™</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Webinaires" data-title="Fix Webi™" data-cta="DÉCOUVRIR FIX WEBI™" data-img="./assets/programmes/prog-05.jpg">
-                <p>Découvrez Fix Webi™, un programme dédié à celles et ceux qui souhaitent aller plus loin dans leur parcours d'apprentissage.</p>
-                <p>Explorez son contenu pour l'inscrire dans vos objectifs de développement.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="06" data-cat="masterclass">
-              <span class="pitem__num">06</span>
-              <span class="pitem__title">Masterclass Exclusive 2026</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Masterclass" data-title="Masterclass Exclusive 2026" data-cta="DÉCOUVRIR LA MASTERCLASS 2026" data-img="./assets/programmes/prog-06.jpg">
-                <p>Un rendez-vous dédié aux enseignements et aux thématiques phares de Houraye Dieye.</p>
-                <p>Une occasion d'approfondir vos connaissances et de faire progresser votre approche professionnelle.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="07" data-cat="clientele vente">
-              <span class="pitem__num">07</span>
-              <span class="pitem__title">(Afrique) 7 jours pour trouver tes 5 prochains clients</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Clientèle · Prospection" data-title="(Afrique) 7 jours pour trouver tes 5 prochains clients" data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-07.jpg">
-                <p>Un programme centré sur la prospection pour identifier et attirer de nouveaux clients.</p>
-                <p>Pour passer d'une recherche ponctuelle à une démarche commerciale plus structurée.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="08" data-cat="vente masterclass">
-              <span class="pitem__num">08</span>
-              <span class="pitem__title">FORMATION Le Jeu de la Vente™ : Elite Pro</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Vente · Approfondissement" data-title="FORMATION Le Jeu de la Vente™ : Elite Pro" data-cta="DÉCOUVRIR ELITE PRO" data-img="./assets/programmes/prog-08.jpg">
-                <p>Une formation conçue pour approfondir votre maîtrise de la vente et votre approche commerciale.</p>
-                <p>Destinée aux professionnels souhaitant renforcer leur expertise commerciale.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="09" data-cat="vente communication">
-              <span class="pitem__num">09</span>
-              <span class="pitem__title">L'Art de la Persuasion dans la Vente</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Persuasion · Vente" data-title="L'Art de la Persuasion dans la Vente" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-09.jpg">
-                <p>Une formation centrée sur les mécanismes de la persuasion, l'écoute de l'interlocuteur et la valorisation de votre offre.</p>
-                <p>Pour défendre vos idées avec pertinence et rendre votre communication commerciale plus convaincante.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="10" data-cat="vente">
-              <span class="pitem__num">10</span>
-              <span class="pitem__title">3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Vente · Pratique" data-title="3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact." data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-10.jpg">
-                <p>Un programme consacré à une nouvelle manière d'aborder vos échanges commerciaux autour du plaisir, de la clarté et de l'impact.</p>
-                <p>Pour vendre plus naturellement tout en affirmant votre valeur.</p>
-              </span>
-            </button>
-          </div>
-
-          <!-- Carte d'aperçu active -->
-          <article class="preview glass" id="preview" aria-live="polite">
-            <div class="preview__media">
-              <img id="preview-img" src="./assets/programmes/prog-01.jpg" alt="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA">
-              <div class="preview__badges">
-                <span class="badge badge--accent" id="preview-num">PROGRAMME 01</span>
-                <span class="badge" id="preview-badge">Vente · Masterclass</span>
-              </div>
+          <article class="pcard glass" data-id="01" data-cat="vente masterclass" data-title="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA" data-img="./assets/programmes/prog-01.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-01.jpg" alt="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="crown" width="13" height="13"></i><span>Masterclass</span></span>
+              <span class="pcard__num">01</span>
             </div>
-
-            <div class="preview__body">
-              <h3 class="preview__title" id="preview-title">MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA</h3>
-
-              <div class="preview__desc" id="preview-desc">
-                <p>Une masterclass consacrée aux fondements de la vente et à la conduite des échanges commerciaux.</p>
-                <p>Idéale pour développer votre approche commerciale et vendre vos offres avec plus d'assurance.</p>
+            <div class="pcard__body">
+              <h3 class="pcard__title">MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA</h3>
+              <p class="pcard__desc">Une masterclass consacrée aux fondements de la vente et à la conduite des échanges commerciaux, idéale pour vendre vos offres avec plus d'assurance.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="sparkles" width="14" height="14"></i><span>Vente · Masterclass</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 01</span></span>
               </div>
-
-              <div class="preview__foot">
-                <!-- From Uiverse.io by Creatlydev -->
-                <a href="#" class="button" id="preview-cta" data-program-id="01">
-                  <span class="button__text" id="preview-cta-text">DÉCOUVRIR LA MASTERCLASS</span>
-                  <span class="button__icon-wrapper" aria-hidden="true">
-                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
-                      <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
-                    </svg>
-                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
-                      <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
-                    </svg>
-                  </span>
-                </a>
-
-                <div class="preview__nav">
-                  <button type="button" class="round-btn" id="prog-prev" aria-label="Programme précédent">
-                    <i data-lucide="arrow-left" width="18" height="18"></i>
-                  </button>
-                  <button type="button" class="round-btn" id="prog-next" aria-label="Programme suivant">
-                    <i data-lucide="arrow-right" width="18" height="18"></i>
-                  </button>
-                </div>
-              </div>
+              <a href="#" class="button pcard__cta" data-program-id="01">
+                <span class="button__text">DÉCOUVRIR LA MASTERCLASS</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
             </div>
           </article>
-        </div>
 
-        <!-- Programmes 11, 12 et 13 — À venir -->
-        <div class="locked-head" data-reveal>
-          <h3>Programmes 11, 12 et 13</h3>
-          <p>Les trois autres formations du catalogue seront intégrées ici dès que leurs intitulés et leurs informations seront disponibles.</p>
-        </div>
-
-        <div class="locked" data-reveal>
-          <div class="lcard glass">
-            <img src="./assets/programmes/prog-03.jpg" alt="">
-            <div class="lcard__inner">
-              <span class="lcard__num">PROGRAMME 11</span>
-              <span class="lcard__lock">
-                <i data-lucide="lock" width="14" height="14"></i>
-                Bientôt disponible
-              </span>
-              <div>
-                <div class="lcard__line"></div>
-                <div class="lcard__line"></div>
-              </div>
+          <article class="pcard glass" data-id="02" data-cat="communication" data-title="L'Art de se Présenter avec Impact" data-img="./assets/programmes/prog-02.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-02.jpg" alt="L'Art de se Présenter avec Impact" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">02</span>
             </div>
-          </div>
-
-          <div class="lcard glass">
-            <img src="./assets/programmes/prog-08.jpg" alt="">
-            <div class="lcard__inner">
-              <span class="lcard__num">PROGRAMME 12</span>
-              <span class="lcard__lock">
-                <i data-lucide="lock" width="14" height="14"></i>
-                Bientôt disponible
-              </span>
-              <div>
-                <div class="lcard__line"></div>
-                <div class="lcard__line"></div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">L'Art de se Présenter avec Impact</h3>
+              <p class="pcard__desc">Un programme axé sur l'art de se présenter, de formuler sa valeur et de captiver dès les premiers mots pour gagner en assurance à l'oral.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="mic" width="14" height="14"></i><span>Communication · Scène</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 02</span></span>
               </div>
+              <a href="#" class="button pcard__cta" data-program-id="02">
+                <span class="button__text">DÉCOUVRIR LA FORMATION</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
             </div>
-          </div>
+          </article>
 
-          <div class="lcard glass">
-            <img src="./assets/programmes/prog-05.jpg" alt="">
-            <div class="lcard__inner">
-              <span class="lcard__num">PROGRAMME 13</span>
-              <span class="lcard__lock">
-                <i data-lucide="lock" width="14" height="14"></i>
-                Bientôt disponible
-              </span>
-              <div>
-                <div class="lcard__line"></div>
-                <div class="lcard__line"></div>
-              </div>
+          <article class="pcard glass" data-id="03" data-cat="closing vente" data-title="CLOSING+™" data-img="./assets/programmes/prog-03.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-03.jpg" alt="CLOSING+™" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">03</span>
             </div>
-          </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">CLOSING+™</h3>
+              <p class="pcard__desc">Une formation dédiée au closing, de la compréhension des besoins de l'interlocuteur à la décision d'achat, pour conclure vos ventes avec maîtrise.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="target" width="14" height="14"></i><span>Closing · Vente</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 03</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="03">
+                <span class="button__text">DÉCOUVRIR CLOSING+™</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="04" data-cat="webinaires masterclass" data-title="WÉBI+™" data-img="./assets/programmes/prog-04.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-04.jpg" alt="WÉBI+™" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="video" width="13" height="13"></i><span>Webinaire</span></span>
+              <span class="pcard__num">04</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">WÉBI+™</h3>
+              <p class="pcard__desc">Découvrez WÉBI+™, un programme de l'univers Houraye Dieye pensé pour développer vos compétences et enrichir votre parcours.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="radio" width="14" height="14"></i><span>Webinaires</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 04</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="04">
+                <span class="button__text">DÉCOUVRIR WÉBI+™</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="05" data-cat="webinaires masterclass" data-title="Fix Webi™" data-img="./assets/programmes/prog-05.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-05.jpg" alt="Fix Webi™" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="video" width="13" height="13"></i><span>Webinaire</span></span>
+              <span class="pcard__num">05</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">Fix Webi™</h3>
+              <p class="pcard__desc">Découvrez Fix Webi™, un programme dédié à celles et ceux qui souhaitent aller plus loin dans leur parcours d'apprentissage et leurs objectifs.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="radio" width="14" height="14"></i><span>Webinaires</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 05</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="05">
+                <span class="button__text">DÉCOUVRIR FIX WEBI™</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="06" data-cat="masterclass" data-title="Masterclass Exclusive 2026" data-img="./assets/programmes/prog-06.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-06.jpg" alt="Masterclass Exclusive 2026" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="crown" width="13" height="13"></i><span>Masterclass</span></span>
+              <span class="pcard__num">06</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">Masterclass Exclusive 2026</h3>
+              <p class="pcard__desc">Un rendez-vous dédié aux enseignements et aux thématiques phares de Houraye Dieye pour approfondir vos connaissances professionnelles.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="award" width="14" height="14"></i><span>Masterclass</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 06</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="06">
+                <span class="button__text">DÉCOUVRIR LA MASTERCLASS</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="07" data-cat="clientele vente" data-title="(Afrique) 7 jours pour trouver tes 5 prochains clients" data-img="./assets/programmes/prog-07.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-07.jpg" alt="(Afrique) 7 jours pour trouver tes 5 prochains clients" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">07</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">(Afrique) 7 jours pour trouver tes 5 prochains clients</h3>
+              <p class="pcard__desc">Un programme centré sur la prospection pour identifier et attirer de nouveaux clients grâce à une démarche commerciale structurée.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="users" width="14" height="14"></i><span>Clientèle · Prospection</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 07</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="07">
+                <span class="button__text">DÉCOUVRIR LE PROGRAMME</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="08" data-cat="vente masterclass" data-title="FORMATION Le Jeu de la Vente™ : Elite Pro" data-img="./assets/programmes/prog-08.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-08.jpg" alt="FORMATION Le Jeu de la Vente™ : Elite Pro" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">08</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">FORMATION Le Jeu de la Vente™ : Elite Pro</h3>
+              <p class="pcard__desc">Une formation conçue pour approfondir votre maîtrise de la vente et renforcer durablement votre expertise commerciale.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="briefcase" width="14" height="14"></i><span>Vente · Approfondissement</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 08</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="08">
+                <span class="button__text">DÉCOUVRIR ELITE PRO</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="09" data-cat="vente communication" data-title="L'Art de la Persuasion dans la Vente" data-img="./assets/programmes/prog-09.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-09.jpg" alt="L'Art de la Persuasion dans la Vente" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">09</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">L'Art de la Persuasion dans la Vente</h3>
+              <p class="pcard__desc">Une formation centrée sur les mécanismes de la persuasion, l'écoute de l'interlocuteur et la valorisation convaincante de votre offre.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="message-square" width="14" height="14"></i><span>Persuasion · Vente</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 09</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="09">
+                <span class="button__text">DÉCOUVRIR LA FORMATION</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="10" data-cat="vente" data-title="3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact." data-img="./assets/programmes/prog-10.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-10.jpg" alt="3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact." loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">10</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.</h3>
+              <p class="pcard__desc">Un programme consacré à une nouvelle manière d'aborder vos échanges commerciaux pour vendre plus naturellement tout en affirmant votre valeur.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="zap" width="14" height="14"></i><span>Vente · Pratique</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 10</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="10">
+                <span class="button__text">DÉCOUVRIR LE PROGRAMME</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>

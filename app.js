@@ -363,30 +363,13 @@
     });
   }
 
-  // ---------- Catalogue Showcase (Section 04) ----------
-  const showcaseEl = document.getElementById('showcase');
-  const plistEl = document.getElementById('plist');
-  const programItems = Array.from(document.querySelectorAll('#plist .pitem'));
+  // ---------- Catalogue en grille responsive (Section 04) ----------
+  const pgridEl = document.getElementById('pgrid');
+  const programCards = Array.from(document.querySelectorAll('#pgrid .pcard'));
   const tabButtons = Array.from(document.querySelectorAll('#cat-tabs .tab'));
   const tabsPill = document.getElementById('tabs-pill');
 
-  const previewEl = document.getElementById('preview');
-  const previewImg = document.getElementById('preview-img');
-  const previewNum = document.getElementById('preview-num');
-  const previewBadge = document.getElementById('preview-badge');
-  const previewTitle = document.getElementById('preview-title');
-  const previewDesc = document.getElementById('preview-desc');
-  const previewCta = document.getElementById('preview-cta');
-  const previewCtaText = document.getElementById('preview-cta-text');
-  const progPrevBtn = document.getElementById('prog-prev');
-  const progNextBtn = document.getElementById('prog-next');
-
-  let activeProgramId = '01';
   let activeTab = 'all';
-
-  function getVisibleItems() {
-    return programItems.filter((item) => !item.classList.contains('is-hidden'));
-  }
 
   function updateTabsPill(tab) {
     if (!tabsPill || !tab) return;
@@ -394,78 +377,7 @@
     tabsPill.style.transform = `translateX(${tab.offsetLeft}px)`;
   }
 
-  function selectProgram(id, animate = true) {
-    const item = programItems.find((el) => el.dataset.id === id);
-    if (!item) return;
-
-    activeProgramId = id;
-
-    programItems.forEach((el) => {
-      const isActive = el === item;
-      el.classList.remove('is-active');
-      el.setAttribute('aria-selected', String(isActive));
-      if (isActive) {
-        // Force le redémarrage de la barre de progression CSS
-        void el.offsetWidth;
-        el.classList.add('is-active');
-      }
-    });
-
-    const data = item.querySelector('.pdata');
-    if (!data) return;
-
-    const applyContent = () => {
-      if (previewImg) {
-        previewImg.src = data.dataset.img || '';
-        previewImg.alt = data.dataset.title || '';
-      }
-      if (previewNum) previewNum.textContent = `PROGRAMME ${id}`;
-      if (previewBadge) previewBadge.textContent = data.dataset.badge || '';
-      if (previewTitle) previewTitle.textContent = data.dataset.title || '';
-      if (previewDesc) previewDesc.innerHTML = data.innerHTML;
-      if (previewCtaText) previewCtaText.textContent = data.dataset.cta || 'DÉCOUVRIR';
-      if (previewCta) {
-        const url = PROGRAM_LINKS[id] || '';
-        previewCta.setAttribute('href', url || '#');
-        previewCta.dataset.programId = id;
-        if (url) {
-          previewCta.setAttribute('target', '_blank');
-          previewCta.setAttribute('rel', 'noopener noreferrer');
-        } else {
-          previewCta.removeAttribute('target');
-          previewCta.removeAttribute('rel');
-        }
-      }
-    };
-
-    if (animate && hasGSAP && !reducedMotion && previewEl) {
-      window.gsap.to([previewTitle, previewDesc, previewImg], {
-        opacity: 0,
-        duration: 0.16,
-        ease: 'power2.in',
-        onComplete: () => {
-          applyContent();
-          window.gsap.to([previewTitle, previewDesc, previewImg], {
-            opacity: 1,
-            duration: 0.28,
-            ease: 'power2.out',
-          });
-        },
-      });
-    } else {
-      applyContent();
-    }
-  }
-
-  function stepProgram(delta) {
-    const visible = getVisibleItems();
-    if (!visible.length) return;
-    const currentIndex = visible.findIndex((el) => el.dataset.id === activeProgramId);
-    const nextIndex = (currentIndex + delta + visible.length) % visible.length;
-    selectProgram(visible[nextIndex].dataset.id, true);
-  }
-
-  function applyTabFilter(tabKey, shouldSelectFirst = true) {
+  function applyTabFilter(tabKey, animate = true) {
     activeTab = tabKey;
     const targetTab = tabButtons.find((btn) => btn.dataset.tab === tabKey) || tabButtons[0];
 
@@ -477,19 +389,34 @@
 
     updateTabsPill(targetTab);
 
-    programItems.forEach((item) => {
-      const cats = (item.dataset.cat || '').split(/\s+/);
+    const shown = [];
+    programCards.forEach((card) => {
+      const cats = (card.dataset.cat || '').split(/\s+/);
       const visible = tabKey === 'all' || cats.includes(tabKey);
-      item.classList.toggle('is-hidden', !visible);
+      card.classList.toggle('is-hidden', !visible);
+      if (visible) shown.push(card);
     });
 
-    const visible = getVisibleItems();
-    if (visible.length) {
-      const stillVisible = visible.some((el) => el.dataset.id === activeProgramId);
-      if (shouldSelectFirst && !stillVisible) {
-        selectProgram(visible[0].dataset.id, true);
-      }
+    if (animate && hasGSAP && !reducedMotion && shown.length) {
+      window.gsap.fromTo(
+        shown,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.4, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
     }
+
+    if (hasGSAP && window.ScrollTrigger) {
+      window.ScrollTrigger.refresh();
+    }
+  }
+
+  function focusProgramCard(id) {
+    const card = programCards.find((el) => el.dataset.id === id);
+    if (!card) return;
+    programCards.forEach((el) => el.classList.remove('is-highlighted'));
+    card.classList.add('is-highlighted');
+    scrollToTarget(`#pgrid .pcard[data-id="${id}"]`);
+    setTimeout(() => card.classList.remove('is-highlighted'), 2400);
   }
 
   tabButtons.forEach((btn) => {
@@ -498,66 +425,39 @@
     });
   });
 
-  programItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      selectProgram(item.dataset.id, true);
-    });
-  });
-
-  if (progPrevBtn) progPrevBtn.addEventListener('click', () => stepProgram(-1));
-  if (progNextBtn) progNextBtn.addEventListener('click', () => stepProgram(1));
-
-  // Auto-avance à la fin de la barre de progression de 8s
-  if (plistEl) {
-    plistEl.addEventListener('animationend', (e) => {
-      if (!e.target.classList.contains('pitem__bar')) return;
-      const parentItem = e.target.closest('.pitem');
-      if (!parentItem || !parentItem.classList.contains('is-active')) return;
-      stepProgram(1);
-    });
-  }
-
-  // Pause au survol et hors écran
-  if (showcaseEl) {
-    let hovered = false;
-    let inView = true;
-
-    const syncPausedState = () => {
-      showcaseEl.classList.toggle('is-paused', hovered || !inView);
-    };
-
-    showcaseEl.addEventListener('mouseenter', () => {
-      hovered = true;
-      syncPausedState();
-    });
-
-    showcaseEl.addEventListener('mouseleave', () => {
-      hovered = false;
-      syncPausedState();
-    });
-
-    if ('IntersectionObserver' in window) {
-      const showcaseObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            inView = entry.isIntersecting;
-            syncPausedState();
-          });
-        },
-        { threshold: 0.15 }
-      );
-      showcaseObs.observe(showcaseEl);
-    }
-  }
-
-  // Clic sur CTA d'aperçu si lien non renseigné
-  if (previewCta) {
-    previewCta.addEventListener('click', (e) => {
-      const id = previewCta.dataset.programId;
-      if (!PROGRAM_LINKS[id]) {
+  // Configuration des liens CTA de chaque carte
+  document.querySelectorAll('#pgrid .pcard__cta').forEach((cta) => {
+    const id = cta.dataset.programId;
+    const url = PROGRAM_LINKS[id] || '';
+    if (url) {
+      cta.setAttribute('href', url);
+      cta.setAttribute('target', '_blank');
+      cta.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      cta.setAttribute('href', '#');
+      cta.addEventListener('click', (e) => {
         e.preventDefault();
         showToast('Le lien vers la page dédiée de ce programme sera bientôt disponible.');
-      }
+      });
+    }
+  });
+
+  // Animation d'apparition au scroll sur les cartes
+  if (hasGSAP && !reducedMotion && programCards.length) {
+    window.gsap.set(programCards, { opacity: 0, y: 24 });
+    window.ScrollTrigger.batch(programCards, {
+      start: 'top 90%',
+      once: true,
+      onEnter: (batch) => {
+        window.gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      },
     });
   }
 
@@ -579,8 +479,6 @@
     tile.addEventListener('click', () => {
       const filter = tile.dataset.filter || 'all';
       applyTabFilter(filter, true);
-      const visible = getVisibleItems();
-      if (visible.length) selectProgram(visible[0].dataset.id, false);
       scrollToTarget('#programmes');
     });
   });
@@ -622,18 +520,20 @@
 
     simList.innerHTML = '';
     config.ids.forEach((id) => {
-      const item = programItems.find((el) => el.dataset.id === id);
-      const data = item ? item.querySelector('.pdata') : null;
-      if (!data) return;
+      const card = programCards.find((el) => el.dataset.id === id);
+      if (!card) return;
+
+      const title = card.dataset.title || '';
+      const img = card.dataset.img || '';
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'rec';
       btn.innerHTML = `
-        <img src="${data.dataset.img}" alt="${data.dataset.title}">
+        <img src="${img}" alt="${title}">
         <span>
           <small>PROGRAMME ${id}</small>
-          <strong>${data.dataset.title}</strong>
+          <strong>${title}</strong>
         </span>
         <span class="rec__go" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -641,8 +541,7 @@
       `;
       btn.addEventListener('click', () => {
         applyTabFilter('all', false);
-        selectProgram(id, false);
-        scrollToTarget('#programmes');
+        focusProgramCard(id);
       });
       simList.appendChild(btn);
     });

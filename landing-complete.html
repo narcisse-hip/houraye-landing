@@ -566,78 +566,143 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 .tab.is-active { color: #0a0810; }
 .tab:not(.is-active):hover { color: var(--ink); }
 
-.showcase { display: grid; grid-template-columns: 390px 1fr; gap: 18px; align-items: start; }
-.plist { border-radius: var(--r-lg); padding: 8px; display: flex; flex-direction: column; gap: 2px; }
-.pitem {
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.pcard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid var(--line);
+  transition: transform 0.45s var(--ease), border-color 0.35s, box-shadow 0.45s var(--ease);
+}
+.pcard:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-2);
+  box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.pcard.is-hidden { display: none; }
+.pcard.is-highlighted {
+  border-color: rgba(181, 144, 49, 0.65);
+  box-shadow: 0 0 0 1px rgba(181, 144, 49, 0.3), 0 24px 50px -24px rgba(80, 41, 118, 0.45);
+}
+.pcard__media {
   position: relative;
-  display: grid; grid-template-columns: 34px 1fr 18px; align-items: center; gap: 12px;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pcard__media img {
   width: 100%;
-  padding: 15px 14px;
-  border-radius: 16px;
-  text-align: left;
-  transition: background 0.3s;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
 }
-.pitem:hover { background: rgba(255, 255, 255, 0.035); }
-.pitem.is-active { background: rgba(255, 255, 255, 0.07); }
-.pitem.is-hidden { display: none; }
-.pitem__num { font-family: var(--f-title); font-size: 0.78rem; color: var(--faint); letter-spacing: 0.04em; }
-.pitem.is-active .pitem__num { color: var(--ink); }
-.pitem__title { font-family: var(--f-title); font-weight: 400; font-size: 0.92rem; line-height: 1.3; color: var(--body); letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.pitem.is-active .pitem__title { color: var(--ink); }
-.pitem__arrow { color: var(--faint); opacity: 0; transform: translateX(-6px); transition: 0.3s var(--ease); }
-.pitem.is-active .pitem__arrow, .pitem:hover .pitem__arrow { opacity: 1; transform: none; color: var(--ink); }
-.pitem__bar { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; border-radius: 2px; overflow: hidden; background: transparent; }
-.pitem.is-active .pitem__bar { background: rgba(255, 255, 255, 0.07); }
-.pitem.is-active .pitem__bar::after { content: ''; position: absolute; inset: 0; background: var(--lavender); transform-origin: left; transform: scaleX(0); animation: progress 8s linear forwards; }
-.showcase.is-paused .pitem.is-active .pitem__bar::after { animation-play-state: paused; }
-@keyframes progress { to { transform: scaleX(1); } }
-.pdata { display: none; }
-
-.preview { border-radius: var(--r-xl); overflow: hidden; position: sticky; top: 110px; }
-.preview__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-3); }
-.preview__media img { width: 100%; height: 100%; object-fit: cover; }
-.preview__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 6, 10, 0) 45%, rgba(12, 10, 17, 0.95) 100%); }
-.preview__badges { position: absolute; top: 18px; left: 18px; display: flex; gap: 8px; z-index: 2; flex-wrap: wrap; }
-.badge {
-  padding: 6px 12px; border-radius: 99px;
-  font-family: var(--f-title); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+.pcard:hover .pcard__media img { transform: scale(1.045); }
+.pcard__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 5, 7, 0.25) 0%, transparent 38%, rgba(5, 5, 7, 0.45) 100%);
+  pointer-events: none;
+}
+.pcard__pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-family: var(--f-title);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--ink);
-  background: rgba(10, 8, 15, 0.55); border: 1px solid var(--line-2);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: rgba(10, 10, 14, 0.78);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
-.badge--accent { background: var(--accent); border-color: rgba(255, 255, 255, 0.18); }
-.preview__body { padding: 8px 36px 36px; margin-top: -40px; position: relative; z-index: 2; }
-.preview__title { font-size: clamp(1.6rem, 2.6vw, 2.35rem); line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 18px; }
-.preview__desc { display: grid; gap: 10px; margin-bottom: 28px; font-size: 1rem; }
-.preview__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); }
-.preview__nav { display: flex; gap: 8px; }
-.round-btn {
-  width: 44px; height: 44px; border-radius: 50%;
-  display: grid; place-items: center;
-  border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: var(--ink);
-  transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+.pcard__pill svg { color: var(--gold); flex-shrink: 0; }
+.pcard__num {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--body);
+  background: rgba(10, 10, 14, 0.72);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
-.round-btn:hover { background: #fff; color: #0a0810; transform: scale(1.05); }
-
-/* Programmes 11-13 verrouillés (inspiré SaaS Builders) */
-.locked-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 90px 0 24px; }
-.locked-head h3 { font-size: 1.6rem; }
-.locked-head p { max-width: 520px; font-size: 0.98rem; }
-.locked { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.lcard { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
-.lcard img { width: 100%; height: 100%; object-fit: cover; filter: blur(16px) saturate(0.6) brightness(0.55); transform: scale(1.2); }
-.lcard__inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; }
-.lcard__num { font-family: var(--f-title); font-size: 0.78rem; letter-spacing: 0.14em; color: var(--body); }
-.lcard__lock {
-  align-self: center;
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 16px; border-radius: 99px;
-  font-family: var(--f-title); font-size: 0.82rem; color: var(--ink);
-  background: rgba(7, 6, 10, 0.7); border: 1px solid var(--line-2);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+.pcard__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 8px 8px;
 }
-.lcard__line { height: 10px; width: 60%; border-radius: 6px; background: rgba(255, 255, 255, 0.12); }
-.lcard__line + .lcard__line { width: 40%; margin-top: 8px; }
+.pcard__title {
+  font-family: var(--f-title);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.pcard__desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--body);
+  margin-bottom: 18px;
+}
+.pcard__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--f-title);
+  font-size: 0.78rem;
+  color: var(--body);
+}
+.pcard__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.pcard__meta-item svg { color: var(--gold); flex-shrink: 0; }
+.pcard__meta-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pcard__cta {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  padding: 0.85rem 1.15rem;
+}
 
 /* ==========================================================================
    05 — ORIENTATION (simulateur)
@@ -1211,19 +1276,16 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .nav__right .button { display: none; }
 }
 
+@media (max-width: 1024px) {
+  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+
 @media (max-width: 960px) {
   .section { padding: 96px 0; }
   .univ-grid { grid-template-columns: 1fr; }
   .orient, .about, .faq { grid-template-columns: 1fr; gap: 40px; }
   .faq__aside { position: static; }
   .tile--1, .tile--2, .tile--3, .tile--4 { grid-column: span 6; }
-  .showcase { grid-template-columns: 1fr; }
-  .plist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px; }
-  .plist::-webkit-scrollbar { display: none; }
-  .pitem { flex: 0 0 230px; scroll-snap-align: start; grid-template-columns: 30px 1fr; }
-  .pitem__arrow { display: none; }
-  .preview { position: relative; top: 0; }
-  .locked { grid-template-columns: 1fr 1fr 1fr; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .about-card { padding: 32px; }
   .about__frame { max-width: 440px; margin: 0 auto; width: 100%; }
@@ -1272,7 +1334,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .univ-card { padding: 24px 20px; }
   .tile--1, .tile--2, .tile--3, .tile--4 { grid-column: span 12; }
   .tile { min-height: 240px; padding: 22px; }
-  .tabs__wrap { margin: 0; padding: 0; }
+  .tabs__wrap { margin: 0 0 28px; padding: 0; }
   .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -1282,6 +1344,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
     padding: 12px;
     border-radius: 22px;
     overflow: visible;
+    margin-bottom: 0;
   }
   .tabs__pill { display: none; }
   .tab {
@@ -1296,11 +1359,10 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
     border-color: #fff;
     box-shadow: 0 6px 18px -6px rgba(255, 255, 255, 0.35);
   }
-  .preview__body { padding: 4px 20px 24px; }
-  .preview__foot { flex-direction: column; align-items: center; }
-  .preview__foot .button { flex: none; justify-content: center; }
-  .preview__nav { justify-content: center; }
-  .locked { grid-template-columns: 1fr; }
+  .pgrid { grid-template-columns: 1fr; gap: 16px; }
+  .pcard { padding: 12px; border-radius: 22px; }
+  .pcard__body { padding: 16px 6px 6px; }
+  .pcard__title { font-size: 1.08rem; }
   .sim { padding: 20px; }
   .sim__foot, .stack__foot { justify-content: center; text-align: center; }
   .sim__foot .button, .stack__foot .button { width: auto; justify-content: center; }
@@ -1796,217 +1858,239 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
           </div>
         </div>
 
-        <!-- Showcase split : liste des 10 programmes + aperçu visuel sticky -->
-        <div class="showcase" id="showcase">
-          <div class="plist glass" id="plist" role="listbox" aria-label="Liste des formations">
+        <!-- Grille responsive des 10 formations -->
+        <div class="pgrid" id="pgrid" aria-live="polite">
 
-            <button type="button" class="pitem is-active" role="option" aria-selected="true" data-id="01" data-cat="vente masterclass">
-              <span class="pitem__num">01</span>
-              <span class="pitem__title">MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Vente · Masterclass" data-title="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA" data-cta="DÉCOUVRIR LA MASTERCLASS" data-img="./assets/programmes/prog-01.jpg">
-                <p>Une masterclass consacrée aux fondements de la vente et à la conduite des échanges commerciaux.</p>
-                <p>Idéale pour développer votre approche commerciale et vendre vos offres avec plus d'assurance.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="02" data-cat="communication">
-              <span class="pitem__num">02</span>
-              <span class="pitem__title">L'Art de se Présenter avec Impact</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Communication · Scène" data-title="L'Art de se Présenter avec Impact" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-02.jpg">
-                <p>Un programme axé sur l'art de se présenter, de formuler sa valeur et de captiver dès les premiers mots.</p>
-                <p>Pour valoriser votre expertise et gagner en assurance lors de vos prises de parole.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="03" data-cat="closing vente">
-              <span class="pitem__num">03</span>
-              <span class="pitem__title">CLOSING+™</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Closing · Vente" data-title="CLOSING+™" data-cta="DÉCOUVRIR CLOSING+™" data-img="./assets/programmes/prog-03.jpg">
-                <p>Une formation dédiée au closing, de la compréhension des besoins de l'interlocuteur à la décision d'achat.</p>
-                <p>Conçue pour renforcer votre maîtrise dans la conclusion de vos ventes.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="04" data-cat="webinaires masterclass">
-              <span class="pitem__num">04</span>
-              <span class="pitem__title">WÉBI+™</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Webinaires" data-title="WÉBI+™" data-cta="DÉCOUVRIR WÉBI+™" data-img="./assets/programmes/prog-04.jpg">
-                <p>Découvrez WÉBI+™, un programme de l'univers Houraye Dieye.</p>
-                <p>Une formation pensée pour développer vos compétences et enrichir votre parcours.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="05" data-cat="webinaires masterclass">
-              <span class="pitem__num">05</span>
-              <span class="pitem__title">Fix Webi™</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Webinaires" data-title="Fix Webi™" data-cta="DÉCOUVRIR FIX WEBI™" data-img="./assets/programmes/prog-05.jpg">
-                <p>Découvrez Fix Webi™, un programme dédié à celles et ceux qui souhaitent aller plus loin dans leur parcours d'apprentissage.</p>
-                <p>Explorez son contenu pour l'inscrire dans vos objectifs de développement.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="06" data-cat="masterclass">
-              <span class="pitem__num">06</span>
-              <span class="pitem__title">Masterclass Exclusive 2026</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Masterclass" data-title="Masterclass Exclusive 2026" data-cta="DÉCOUVRIR LA MASTERCLASS 2026" data-img="./assets/programmes/prog-06.jpg">
-                <p>Un rendez-vous dédié aux enseignements et aux thématiques phares de Houraye Dieye.</p>
-                <p>Une occasion d'approfondir vos connaissances et de faire progresser votre approche professionnelle.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="07" data-cat="clientele vente">
-              <span class="pitem__num">07</span>
-              <span class="pitem__title">(Afrique) 7 jours pour trouver tes 5 prochains clients</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Clientèle · Prospection" data-title="(Afrique) 7 jours pour trouver tes 5 prochains clients" data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-07.jpg">
-                <p>Un programme centré sur la prospection pour identifier et attirer de nouveaux clients.</p>
-                <p>Pour passer d'une recherche ponctuelle à une démarche commerciale plus structurée.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="08" data-cat="vente masterclass">
-              <span class="pitem__num">08</span>
-              <span class="pitem__title">FORMATION Le Jeu de la Vente™ : Elite Pro</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Vente · Approfondissement" data-title="FORMATION Le Jeu de la Vente™ : Elite Pro" data-cta="DÉCOUVRIR ELITE PRO" data-img="./assets/programmes/prog-08.jpg">
-                <p>Une formation conçue pour approfondir votre maîtrise de la vente et votre approche commerciale.</p>
-                <p>Destinée aux professionnels souhaitant renforcer leur expertise commerciale.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="09" data-cat="vente communication">
-              <span class="pitem__num">09</span>
-              <span class="pitem__title">L'Art de la Persuasion dans la Vente</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Persuasion · Vente" data-title="L'Art de la Persuasion dans la Vente" data-cta="DÉCOUVRIR LA FORMATION" data-img="./assets/programmes/prog-09.jpg">
-                <p>Une formation centrée sur les mécanismes de la persuasion, l'écoute de l'interlocuteur et la valorisation de votre offre.</p>
-                <p>Pour défendre vos idées avec pertinence et rendre votre communication commerciale plus convaincante.</p>
-              </span>
-            </button>
-
-            <button type="button" class="pitem" role="option" aria-selected="false" data-id="10" data-cat="vente">
-              <span class="pitem__num">10</span>
-              <span class="pitem__title">3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.</span>
-              <span class="pitem__arrow" aria-hidden="true"><i data-lucide="chevron-right" width="16" height="16"></i></span>
-              <span class="pitem__bar" aria-hidden="true"></span>
-              <span class="pdata" data-badge="Vente · Pratique" data-title="3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact." data-cta="DÉCOUVRIR LE PROGRAMME" data-img="./assets/programmes/prog-10.jpg">
-                <p>Un programme consacré à une nouvelle manière d'aborder vos échanges commerciaux autour du plaisir, de la clarté et de l'impact.</p>
-                <p>Pour vendre plus naturellement tout en affirmant votre valeur.</p>
-              </span>
-            </button>
-          </div>
-
-          <!-- Carte d'aperçu active -->
-          <article class="preview glass" id="preview" aria-live="polite">
-            <div class="preview__media">
-              <img id="preview-img" src="./assets/programmes/prog-01.jpg" alt="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA">
-              <div class="preview__badges">
-                <span class="badge badge--accent" id="preview-num">PROGRAMME 01</span>
-                <span class="badge" id="preview-badge">Vente · Masterclass</span>
-              </div>
+          <article class="pcard glass" data-id="01" data-cat="vente masterclass" data-title="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA" data-img="./assets/programmes/prog-01.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-01.jpg" alt="MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="crown" width="13" height="13"></i><span>Masterclass</span></span>
+              <span class="pcard__num">01</span>
             </div>
-
-            <div class="preview__body">
-              <h3 class="preview__title" id="preview-title">MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA</h3>
-
-              <div class="preview__desc" id="preview-desc">
-                <p>Une masterclass consacrée aux fondements de la vente et à la conduite des échanges commerciaux.</p>
-                <p>Idéale pour développer votre approche commerciale et vendre vos offres avec plus d'assurance.</p>
+            <div class="pcard__body">
+              <h3 class="pcard__title">MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA</h3>
+              <p class="pcard__desc">Une masterclass consacrée aux fondements de la vente et à la conduite des échanges commerciaux, idéale pour vendre vos offres avec plus d'assurance.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="sparkles" width="14" height="14"></i><span>Vente · Masterclass</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 01</span></span>
               </div>
-
-              <div class="preview__foot">
-                <!-- From Uiverse.io by Creatlydev -->
-                <a href="#" class="button" id="preview-cta" data-program-id="01">
-                  <span class="button__text" id="preview-cta-text">DÉCOUVRIR LA MASTERCLASS</span>
-                  <span class="button__icon-wrapper" aria-hidden="true">
-                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
-                      <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
-                    </svg>
-                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
-                      <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
-                    </svg>
-                  </span>
-                </a>
-
-                <div class="preview__nav">
-                  <button type="button" class="round-btn" id="prog-prev" aria-label="Programme précédent">
-                    <i data-lucide="arrow-left" width="18" height="18"></i>
-                  </button>
-                  <button type="button" class="round-btn" id="prog-next" aria-label="Programme suivant">
-                    <i data-lucide="arrow-right" width="18" height="18"></i>
-                  </button>
-                </div>
-              </div>
+              <a href="#" class="button pcard__cta" data-program-id="01">
+                <span class="button__text">DÉCOUVRIR LA MASTERCLASS</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
             </div>
           </article>
-        </div>
 
-        <!-- Programmes 11, 12 et 13 — À venir -->
-        <div class="locked-head" data-reveal>
-          <h3>Programmes 11, 12 et 13</h3>
-          <p>Les trois autres formations du catalogue seront intégrées ici dès que leurs intitulés et leurs informations seront disponibles.</p>
-        </div>
-
-        <div class="locked" data-reveal>
-          <div class="lcard glass">
-            <img src="./assets/programmes/prog-03.jpg" alt="">
-            <div class="lcard__inner">
-              <span class="lcard__num">PROGRAMME 11</span>
-              <span class="lcard__lock">
-                <i data-lucide="lock" width="14" height="14"></i>
-                Bientôt disponible
-              </span>
-              <div>
-                <div class="lcard__line"></div>
-                <div class="lcard__line"></div>
-              </div>
+          <article class="pcard glass" data-id="02" data-cat="communication" data-title="L'Art de se Présenter avec Impact" data-img="./assets/programmes/prog-02.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-02.jpg" alt="L'Art de se Présenter avec Impact" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">02</span>
             </div>
-          </div>
-
-          <div class="lcard glass">
-            <img src="./assets/programmes/prog-08.jpg" alt="">
-            <div class="lcard__inner">
-              <span class="lcard__num">PROGRAMME 12</span>
-              <span class="lcard__lock">
-                <i data-lucide="lock" width="14" height="14"></i>
-                Bientôt disponible
-              </span>
-              <div>
-                <div class="lcard__line"></div>
-                <div class="lcard__line"></div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">L'Art de se Présenter avec Impact</h3>
+              <p class="pcard__desc">Un programme axé sur l'art de se présenter, de formuler sa valeur et de captiver dès les premiers mots pour gagner en assurance à l'oral.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="mic" width="14" height="14"></i><span>Communication · Scène</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 02</span></span>
               </div>
+              <a href="#" class="button pcard__cta" data-program-id="02">
+                <span class="button__text">DÉCOUVRIR LA FORMATION</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
             </div>
-          </div>
+          </article>
 
-          <div class="lcard glass">
-            <img src="./assets/programmes/prog-05.jpg" alt="">
-            <div class="lcard__inner">
-              <span class="lcard__num">PROGRAMME 13</span>
-              <span class="lcard__lock">
-                <i data-lucide="lock" width="14" height="14"></i>
-                Bientôt disponible
-              </span>
-              <div>
-                <div class="lcard__line"></div>
-                <div class="lcard__line"></div>
-              </div>
+          <article class="pcard glass" data-id="03" data-cat="closing vente" data-title="CLOSING+™" data-img="./assets/programmes/prog-03.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-03.jpg" alt="CLOSING+™" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">03</span>
             </div>
-          </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">CLOSING+™</h3>
+              <p class="pcard__desc">Une formation dédiée au closing, de la compréhension des besoins de l'interlocuteur à la décision d'achat, pour conclure vos ventes avec maîtrise.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="target" width="14" height="14"></i><span>Closing · Vente</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 03</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="03">
+                <span class="button__text">DÉCOUVRIR CLOSING+™</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="04" data-cat="webinaires masterclass" data-title="WÉBI+™" data-img="./assets/programmes/prog-04.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-04.jpg" alt="WÉBI+™" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="video" width="13" height="13"></i><span>Webinaire</span></span>
+              <span class="pcard__num">04</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">WÉBI+™</h3>
+              <p class="pcard__desc">Découvrez WÉBI+™, un programme de l'univers Houraye Dieye pensé pour développer vos compétences et enrichir votre parcours.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="radio" width="14" height="14"></i><span>Webinaires</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 04</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="04">
+                <span class="button__text">DÉCOUVRIR WÉBI+™</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="05" data-cat="webinaires masterclass" data-title="Fix Webi™" data-img="./assets/programmes/prog-05.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-05.jpg" alt="Fix Webi™" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="video" width="13" height="13"></i><span>Webinaire</span></span>
+              <span class="pcard__num">05</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">Fix Webi™</h3>
+              <p class="pcard__desc">Découvrez Fix Webi™, un programme dédié à celles et ceux qui souhaitent aller plus loin dans leur parcours d'apprentissage et leurs objectifs.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="radio" width="14" height="14"></i><span>Webinaires</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 05</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="05">
+                <span class="button__text">DÉCOUVRIR FIX WEBI™</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="06" data-cat="masterclass" data-title="Masterclass Exclusive 2026" data-img="./assets/programmes/prog-06.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-06.jpg" alt="Masterclass Exclusive 2026" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="crown" width="13" height="13"></i><span>Masterclass</span></span>
+              <span class="pcard__num">06</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">Masterclass Exclusive 2026</h3>
+              <p class="pcard__desc">Un rendez-vous dédié aux enseignements et aux thématiques phares de Houraye Dieye pour approfondir vos connaissances professionnelles.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="award" width="14" height="14"></i><span>Masterclass</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 06</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="06">
+                <span class="button__text">DÉCOUVRIR LA MASTERCLASS</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="07" data-cat="clientele vente" data-title="(Afrique) 7 jours pour trouver tes 5 prochains clients" data-img="./assets/programmes/prog-07.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-07.jpg" alt="(Afrique) 7 jours pour trouver tes 5 prochains clients" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">07</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">(Afrique) 7 jours pour trouver tes 5 prochains clients</h3>
+              <p class="pcard__desc">Un programme centré sur la prospection pour identifier et attirer de nouveaux clients grâce à une démarche commerciale structurée.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="users" width="14" height="14"></i><span>Clientèle · Prospection</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 07</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="07">
+                <span class="button__text">DÉCOUVRIR LE PROGRAMME</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="08" data-cat="vente masterclass" data-title="FORMATION Le Jeu de la Vente™ : Elite Pro" data-img="./assets/programmes/prog-08.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-08.jpg" alt="FORMATION Le Jeu de la Vente™ : Elite Pro" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">08</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">FORMATION Le Jeu de la Vente™ : Elite Pro</h3>
+              <p class="pcard__desc">Une formation conçue pour approfondir votre maîtrise de la vente et renforcer durablement votre expertise commerciale.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="briefcase" width="14" height="14"></i><span>Vente · Approfondissement</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 08</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="08">
+                <span class="button__text">DÉCOUVRIR ELITE PRO</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="09" data-cat="vente communication" data-title="L'Art de la Persuasion dans la Vente" data-img="./assets/programmes/prog-09.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-09.jpg" alt="L'Art de la Persuasion dans la Vente" loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">09</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">L'Art de la Persuasion dans la Vente</h3>
+              <p class="pcard__desc">Une formation centrée sur les mécanismes de la persuasion, l'écoute de l'interlocuteur et la valorisation convaincante de votre offre.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="message-square" width="14" height="14"></i><span>Persuasion · Vente</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 09</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="09">
+                <span class="button__text">DÉCOUVRIR LA FORMATION</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pcard glass" data-id="10" data-cat="vente" data-title="3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact." data-img="./assets/programmes/prog-10.jpg">
+            <div class="pcard__media">
+              <img src="./assets/programmes/prog-10.jpg" alt="3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact." loading="lazy">
+              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
+              <span class="pcard__num">10</span>
+            </div>
+            <div class="pcard__body">
+              <h3 class="pcard__title">3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.</h3>
+              <p class="pcard__desc">Un programme consacré à une nouvelle manière d'aborder vos échanges commerciaux pour vendre plus naturellement tout en affirmant votre valeur.</p>
+              <div class="pcard__meta">
+                <span class="pcard__meta-item"><i data-lucide="zap" width="14" height="14"></i><span>Vente · Pratique</span></span>
+                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 10</span></span>
+              </div>
+              <a href="#" class="button pcard__cta" data-program-id="10">
+                <span class="button__text">DÉCOUVRIR LE PROGRAMME</span>
+                <span class="button__icon-wrapper" aria-hidden="true">
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
@@ -3061,30 +3145,13 @@ window.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // ---------- Catalogue Showcase (Section 04) ----------
-  const showcaseEl = document.getElementById('showcase');
-  const plistEl = document.getElementById('plist');
-  const programItems = Array.from(document.querySelectorAll('#plist .pitem'));
+  // ---------- Catalogue en grille responsive (Section 04) ----------
+  const pgridEl = document.getElementById('pgrid');
+  const programCards = Array.from(document.querySelectorAll('#pgrid .pcard'));
   const tabButtons = Array.from(document.querySelectorAll('#cat-tabs .tab'));
   const tabsPill = document.getElementById('tabs-pill');
 
-  const previewEl = document.getElementById('preview');
-  const previewImg = document.getElementById('preview-img');
-  const previewNum = document.getElementById('preview-num');
-  const previewBadge = document.getElementById('preview-badge');
-  const previewTitle = document.getElementById('preview-title');
-  const previewDesc = document.getElementById('preview-desc');
-  const previewCta = document.getElementById('preview-cta');
-  const previewCtaText = document.getElementById('preview-cta-text');
-  const progPrevBtn = document.getElementById('prog-prev');
-  const progNextBtn = document.getElementById('prog-next');
-
-  let activeProgramId = '01';
   let activeTab = 'all';
-
-  function getVisibleItems() {
-    return programItems.filter((item) => !item.classList.contains('is-hidden'));
-  }
 
   function updateTabsPill(tab) {
     if (!tabsPill || !tab) return;
@@ -3092,78 +3159,7 @@ window.addEventListener("DOMContentLoaded", function () {
     tabsPill.style.transform = `translateX(${tab.offsetLeft}px)`;
   }
 
-  function selectProgram(id, animate = true) {
-    const item = programItems.find((el) => el.dataset.id === id);
-    if (!item) return;
-
-    activeProgramId = id;
-
-    programItems.forEach((el) => {
-      const isActive = el === item;
-      el.classList.remove('is-active');
-      el.setAttribute('aria-selected', String(isActive));
-      if (isActive) {
-        // Force le redémarrage de la barre de progression CSS
-        void el.offsetWidth;
-        el.classList.add('is-active');
-      }
-    });
-
-    const data = item.querySelector('.pdata');
-    if (!data) return;
-
-    const applyContent = () => {
-      if (previewImg) {
-        previewImg.src = data.dataset.img || '';
-        previewImg.alt = data.dataset.title || '';
-      }
-      if (previewNum) previewNum.textContent = `PROGRAMME ${id}`;
-      if (previewBadge) previewBadge.textContent = data.dataset.badge || '';
-      if (previewTitle) previewTitle.textContent = data.dataset.title || '';
-      if (previewDesc) previewDesc.innerHTML = data.innerHTML;
-      if (previewCtaText) previewCtaText.textContent = data.dataset.cta || 'DÉCOUVRIR';
-      if (previewCta) {
-        const url = PROGRAM_LINKS[id] || '';
-        previewCta.setAttribute('href', url || '#');
-        previewCta.dataset.programId = id;
-        if (url) {
-          previewCta.setAttribute('target', '_blank');
-          previewCta.setAttribute('rel', 'noopener noreferrer');
-        } else {
-          previewCta.removeAttribute('target');
-          previewCta.removeAttribute('rel');
-        }
-      }
-    };
-
-    if (animate && hasGSAP && !reducedMotion && previewEl) {
-      window.gsap.to([previewTitle, previewDesc, previewImg], {
-        opacity: 0,
-        duration: 0.16,
-        ease: 'power2.in',
-        onComplete: () => {
-          applyContent();
-          window.gsap.to([previewTitle, previewDesc, previewImg], {
-            opacity: 1,
-            duration: 0.28,
-            ease: 'power2.out',
-          });
-        },
-      });
-    } else {
-      applyContent();
-    }
-  }
-
-  function stepProgram(delta) {
-    const visible = getVisibleItems();
-    if (!visible.length) return;
-    const currentIndex = visible.findIndex((el) => el.dataset.id === activeProgramId);
-    const nextIndex = (currentIndex + delta + visible.length) % visible.length;
-    selectProgram(visible[nextIndex].dataset.id, true);
-  }
-
-  function applyTabFilter(tabKey, shouldSelectFirst = true) {
+  function applyTabFilter(tabKey, animate = true) {
     activeTab = tabKey;
     const targetTab = tabButtons.find((btn) => btn.dataset.tab === tabKey) || tabButtons[0];
 
@@ -3175,19 +3171,34 @@ window.addEventListener("DOMContentLoaded", function () {
 
     updateTabsPill(targetTab);
 
-    programItems.forEach((item) => {
-      const cats = (item.dataset.cat || '').split(/\s+/);
+    const shown = [];
+    programCards.forEach((card) => {
+      const cats = (card.dataset.cat || '').split(/\s+/);
       const visible = tabKey === 'all' || cats.includes(tabKey);
-      item.classList.toggle('is-hidden', !visible);
+      card.classList.toggle('is-hidden', !visible);
+      if (visible) shown.push(card);
     });
 
-    const visible = getVisibleItems();
-    if (visible.length) {
-      const stillVisible = visible.some((el) => el.dataset.id === activeProgramId);
-      if (shouldSelectFirst && !stillVisible) {
-        selectProgram(visible[0].dataset.id, true);
-      }
+    if (animate && hasGSAP && !reducedMotion && shown.length) {
+      window.gsap.fromTo(
+        shown,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.4, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
     }
+
+    if (hasGSAP && window.ScrollTrigger) {
+      window.ScrollTrigger.refresh();
+    }
+  }
+
+  function focusProgramCard(id) {
+    const card = programCards.find((el) => el.dataset.id === id);
+    if (!card) return;
+    programCards.forEach((el) => el.classList.remove('is-highlighted'));
+    card.classList.add('is-highlighted');
+    scrollToTarget(`#pgrid .pcard[data-id="${id}"]`);
+    setTimeout(() => card.classList.remove('is-highlighted'), 2400);
   }
 
   tabButtons.forEach((btn) => {
@@ -3196,66 +3207,39 @@ window.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  programItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      selectProgram(item.dataset.id, true);
-    });
-  });
-
-  if (progPrevBtn) progPrevBtn.addEventListener('click', () => stepProgram(-1));
-  if (progNextBtn) progNextBtn.addEventListener('click', () => stepProgram(1));
-
-  // Auto-avance à la fin de la barre de progression de 8s
-  if (plistEl) {
-    plistEl.addEventListener('animationend', (e) => {
-      if (!e.target.classList.contains('pitem__bar')) return;
-      const parentItem = e.target.closest('.pitem');
-      if (!parentItem || !parentItem.classList.contains('is-active')) return;
-      stepProgram(1);
-    });
-  }
-
-  // Pause au survol et hors écran
-  if (showcaseEl) {
-    let hovered = false;
-    let inView = true;
-
-    const syncPausedState = () => {
-      showcaseEl.classList.toggle('is-paused', hovered || !inView);
-    };
-
-    showcaseEl.addEventListener('mouseenter', () => {
-      hovered = true;
-      syncPausedState();
-    });
-
-    showcaseEl.addEventListener('mouseleave', () => {
-      hovered = false;
-      syncPausedState();
-    });
-
-    if ('IntersectionObserver' in window) {
-      const showcaseObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            inView = entry.isIntersecting;
-            syncPausedState();
-          });
-        },
-        { threshold: 0.15 }
-      );
-      showcaseObs.observe(showcaseEl);
-    }
-  }
-
-  // Clic sur CTA d'aperçu si lien non renseigné
-  if (previewCta) {
-    previewCta.addEventListener('click', (e) => {
-      const id = previewCta.dataset.programId;
-      if (!PROGRAM_LINKS[id]) {
+  // Configuration des liens CTA de chaque carte
+  document.querySelectorAll('#pgrid .pcard__cta').forEach((cta) => {
+    const id = cta.dataset.programId;
+    const url = PROGRAM_LINKS[id] || '';
+    if (url) {
+      cta.setAttribute('href', url);
+      cta.setAttribute('target', '_blank');
+      cta.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      cta.setAttribute('href', '#');
+      cta.addEventListener('click', (e) => {
         e.preventDefault();
         showToast('Le lien vers la page dédiée de ce programme sera bientôt disponible.');
-      }
+      });
+    }
+  });
+
+  // Animation d'apparition au scroll sur les cartes
+  if (hasGSAP && !reducedMotion && programCards.length) {
+    window.gsap.set(programCards, { opacity: 0, y: 24 });
+    window.ScrollTrigger.batch(programCards, {
+      start: 'top 90%',
+      once: true,
+      onEnter: (batch) => {
+        window.gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      },
     });
   }
 
@@ -3277,8 +3261,6 @@ window.addEventListener("DOMContentLoaded", function () {
     tile.addEventListener('click', () => {
       const filter = tile.dataset.filter || 'all';
       applyTabFilter(filter, true);
-      const visible = getVisibleItems();
-      if (visible.length) selectProgram(visible[0].dataset.id, false);
       scrollToTarget('#programmes');
     });
   });
@@ -3320,18 +3302,20 @@ window.addEventListener("DOMContentLoaded", function () {
 
     simList.innerHTML = '';
     config.ids.forEach((id) => {
-      const item = programItems.find((el) => el.dataset.id === id);
-      const data = item ? item.querySelector('.pdata') : null;
-      if (!data) return;
+      const card = programCards.find((el) => el.dataset.id === id);
+      if (!card) return;
+
+      const title = card.dataset.title || '';
+      const img = card.dataset.img || '';
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'rec';
       btn.innerHTML = `
-        <img src="${data.dataset.img}" alt="${data.dataset.title}">
+        <img src="${img}" alt="${title}">
         <span>
           <small>PROGRAMME ${id}</small>
-          <strong>${data.dataset.title}</strong>
+          <strong>${title}</strong>
         </span>
         <span class="rec__go" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -3339,8 +3323,7 @@ window.addEventListener("DOMContentLoaded", function () {
       `;
       btn.addEventListener('click', () => {
         applyTabFilter('all', false);
-        selectProgram(id, false);
-        scrollToTarget('#programmes');
+        focusProgramCard(id);
       });
       simList.appendChild(btn);
     });
