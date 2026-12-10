@@ -69,36 +69,47 @@
   }
 
   if (!reducedMotion && typeof window.Lenis !== 'undefined') {
-    lenis = new window.Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    if (hasGSAP) {
-      lenis.on('scroll', window.ScrollTrigger.update);
-      window.gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
+    try {
+      lenis = new window.Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
       });
-      window.gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (time) => {
-        lenis.raf(time);
+
+      if (hasGSAP) {
+        lenis.on('scroll', window.ScrollTrigger.update);
+        window.gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        window.gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (time) => {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
         requestAnimationFrame(raf);
-      };
-      requestAnimationFrame(raf);
+      }
+    } catch (err) {
+      lenis = null;
     }
   }
 
   function scrollToTarget(selector) {
-    const target = document.querySelector(selector);
+    let target = null;
+    try {
+      target = typeof selector === 'string' ? document.querySelector(selector) : selector;
+    } catch (_) {
+      return;
+    }
     if (!target) return;
     if (lenis) {
-      lenis.scrollTo(target, { offset: -90 });
-    } else {
-      const top = target.getBoundingClientRect().top + window.scrollY - 90;
-      window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+      try {
+        lenis.scrollTo(target, { offset: -90 });
+        return;
+      } catch (_) {}
     }
+    const top = target.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
   }
 
   // ---------- Navigation flottante & menu mobile ----------
@@ -130,9 +141,17 @@
   window.addEventListener('scroll', updateScrolledNav, { passive: true });
   updateScrolledNav();
 
-  // Scrollspy léger sur les liens du menu
+  // Scrollspy léger sur les liens du menu (uniquement ancres #id valides)
   const observedSections = navLinks
-    .map((a) => document.querySelector(a.getAttribute('href')))
+    .map((a) => {
+      const href = a.getAttribute('href') || '';
+      if (!href.startsWith('#') || href.length < 2) return null;
+      try {
+        return document.querySelector(href);
+      } catch (_) {
+        return null;
+      }
+    })
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && observedSections.length) {
@@ -157,11 +176,16 @@
     if (!link) return;
     const href = link.getAttribute('href');
     if (!href || href === '#') return;
-    const target = document.querySelector(href);
+    let target = null;
+    try {
+      target = document.querySelector(href);
+    } catch (_) {
+      return;
+    }
     if (!target) return;
     e.preventDefault();
     toggleMobileMenu(false);
-    scrollToTarget(href);
+    scrollToTarget(target);
   });
 
   // ---------- Découpe de texte & animations au scroll ----------
@@ -206,127 +230,146 @@
   }
 
   if (hasGSAP && !reducedMotion) {
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
+    try {
+      const gsap = window.gsap;
+      const ScrollTrigger = window.ScrollTrigger;
 
-    // Titres découpés mot par mot
-    document.querySelectorAll('[data-split]').forEach((heading) => {
-      heading.classList.add('split');
-      splitTextIntoWords(heading, 'word');
-      const words = heading.querySelectorAll('.word');
-      const isHero = Boolean(heading.closest('.hero'));
+      // Titres découpés mot par mot
+      document.querySelectorAll('[data-split]').forEach((heading) => {
+        heading.classList.add('split');
+        splitTextIntoWords(heading, 'word');
+        const words = heading.querySelectorAll('.word');
+        const isHero = Boolean(heading.closest('.hero'));
 
-      if (isHero) {
+        if (isHero) {
+          gsap.fromTo(
+            words,
+            { opacity: 0, y: 20, filter: 'blur(8px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75, stagger: 0.035, ease: 'power3.out', clearProps: 'filter' }
+          );
+        } else {
+          gsap.fromTo(
+            words,
+            { opacity: 0, y: 18, filter: 'blur(6px)' },
+            {
+              opacity: 1,
+              y: 0,
+              filter: 'blur(0px)',
+              duration: 0.7,
+              stagger: 0.03,
+              ease: 'power3.out',
+              clearProps: 'filter',
+              scrollTrigger: { trigger: heading, start: 'top 92%', once: true },
+            }
+          );
+        }
+      });
+
+      // Apparitions génériques [data-reveal]
+      const heroReveals = Array.from(document.querySelectorAll('.hero [data-reveal]'));
+      if (heroReveals.length) {
         gsap.fromTo(
-          words,
-          { opacity: 0, y: 20, filter: 'blur(8px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75, stagger: 0.035, ease: 'power3.out', clearProps: 'filter' }
+          heroReveals,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.75, stagger: 0.08, delay: 0.15, ease: 'power3.out', clearProps: 'transform,opacity' }
         );
-      } else {
+      }
+
+      const otherReveals = Array.from(document.querySelectorAll('[data-reveal]')).filter(
+        (el) => !el.closest('.hero')
+      );
+      if (otherReveals.length) {
+        gsap.set(otherReveals, { opacity: 0, y: 24 });
+        ScrollTrigger.batch(otherReveals, {
+          start: 'top 94%',
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, { opacity: 1, y: 0, duration: 0.75, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' });
+          },
+        });
+      }
+
+      // Mockup Hero en perspective scrub
+      const mockup = document.getElementById('hero-mockup');
+      if (mockup) {
         gsap.fromTo(
-          words,
-          { opacity: 0, y: 18, filter: 'blur(6px)' },
+          mockup,
+          { rotateX: 16, scale: 0.93, y: 24 },
           {
-            opacity: 1,
+            rotateX: 0,
+            scale: 1,
             y: 0,
-            filter: 'blur(0px)',
-            duration: 0.7,
-            stagger: 0.03,
-            ease: 'power3.out',
-            clearProps: 'filter',
-            scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.mockup-stage',
+              start: 'top 94%',
+              end: 'top 28%',
+              scrub: 0.6,
+            },
           }
         );
       }
-    });
 
-    // Apparitions génériques [data-reveal]
-    const heroReveals = Array.from(document.querySelectorAll('.hero [data-reveal]'));
-    if (heroReveals.length) {
-      gsap.fromTo(
-        heroReveals,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.75, stagger: 0.08, delay: 0.15, ease: 'power3.out' }
-      );
-    }
-
-    const otherReveals = Array.from(document.querySelectorAll('[data-reveal]')).filter(
-      (el) => !el.closest('.hero')
-    );
-    if (otherReveals.length) {
-      gsap.set(otherReveals, { opacity: 0, y: 24 });
-      ScrollTrigger.batch(otherReveals, {
-        start: 'top 90%',
-        once: true,
-        onEnter: (batch) => {
-          gsap.to(batch, { opacity: 1, y: 0, duration: 0.75, stagger: 0.08, ease: 'power3.out' });
-        },
-      });
-    }
-
-    // Mockup Hero en perspective scrub
-    const mockup = document.getElementById('hero-mockup');
-    if (mockup) {
-      gsap.fromTo(
-        mockup,
-        { rotateX: 16, scale: 0.93, y: 24 },
-        {
-          rotateX: 0,
-          scale: 1,
-          y: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.mockup-stage',
-            start: 'top 94%',
-            end: 'top 28%',
-            scrub: 0.6,
+      // Univers (Section 02) : cascade sur les 3 cartes
+      const univCards = document.querySelectorAll('#univ-grid .univ-card');
+      if (univCards.length) {
+        gsap.set(univCards, { opacity: 0, y: 26 });
+        ScrollTrigger.batch(univCards, {
+          start: 'top 94%',
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' });
           },
-        }
-      );
-    }
+        });
+      }
 
-    // Univers (Section 02) : cascade sur les 3 cartes
-    const univCards = document.querySelectorAll('#univ-grid .univ-card');
-    if (univCards.length) {
-      gsap.set(univCards, { opacity: 0, y: 26 });
-      ScrollTrigger.batch(univCards, {
-        start: 'top 90%',
-        once: true,
-        onEnter: (batch) => {
-          gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' });
-        },
+      // Bento : cascade sur les tuiles
+      const bentoTiles = document.querySelectorAll('#bento-grid .tile');
+      if (bentoTiles.length) {
+        gsap.set(bentoTiles, { opacity: 0, y: 26 });
+        ScrollTrigger.batch(bentoTiles, {
+          start: 'top 94%',
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity' });
+          },
+        });
+      }
+
+      // Dot chart : apparition progressive des colonnes
+      if (dotsContainer) {
+        const cols = dotsContainer.querySelectorAll('.dots__col');
+        gsap.fromTo(
+          cols,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.035,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: dotsContainer, start: 'top 92%', once: true },
+          }
+        );
+      }
+
+      // Filet de sécurité : garantit qu'aucun élément déjà passé ou visible ne reste bloqué à opacity: 0
+      const ensureVisibleOnScroll = () => {
+        const vh = window.innerHeight || 900;
+        document.querySelectorAll('[data-reveal], #univ-grid .univ-card, #bento-grid .tile, #pgrid .pcard').forEach((el) => {
+          if (el.classList.contains('is-hidden')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 1.05 && parseFloat(getComputedStyle(el).opacity) < 0.1) {
+            gsap.to(el, { opacity: 1, y: 0, duration: 0.45, overwrite: 'auto', clearProps: 'transform,opacity' });
+          }
+        });
+      };
+      window.addEventListener('scroll', ensureVisibleOnScroll, { passive: true });
+      window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
+        ensureVisibleOnScroll();
       });
-    }
-
-    // Bento : cascade sur les tuiles
-    const bentoTiles = document.querySelectorAll('#bento-grid .tile');
-    if (bentoTiles.length) {
-      gsap.set(bentoTiles, { opacity: 0, y: 26 });
-      ScrollTrigger.batch(bentoTiles, {
-        start: 'top 90%',
-        once: true,
-        onEnter: (batch) => {
-          gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out' });
-        },
-      });
-    }
-
-    // Dot chart : apparition progressive des colonnes
-    if (dotsContainer) {
-      const cols = dotsContainer.querySelectorAll('.dots__col');
-      gsap.fromTo(
-        cols,
-        { opacity: 0, y: 12 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.035,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: dotsContainer, start: 'top 88%', once: true },
-        }
-      );
-    }
+    } catch (_) {}
   }
 
   // ---------- Emplacement vidéo du Hero ----------
@@ -389,24 +432,40 @@
 
     updateTabsPill(targetTab);
 
+    if (hasGSAP) {
+      window.gsap.killTweensOf(programCards);
+    }
+
     const shown = [];
     programCards.forEach((card) => {
       const cats = (card.dataset.cat || '').split(/\s+/);
       const visible = tabKey === 'all' || cats.includes(tabKey);
       card.classList.toggle('is-hidden', !visible);
-      if (visible) shown.push(card);
+      if (visible) {
+        shown.push(card);
+      } else {
+        card.style.opacity = '';
+        card.style.transform = '';
+      }
     });
 
     if (animate && hasGSAP && !reducedMotion && shown.length) {
       window.gsap.fromTo(
         shown,
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.4, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.38, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' }
       );
+    } else {
+      shown.forEach((card) => {
+        card.style.opacity = '';
+        card.style.transform = '';
+      });
     }
 
     if (hasGSAP && window.ScrollTrigger) {
-      window.ScrollTrigger.refresh();
+      try {
+        window.ScrollTrigger.refresh();
+      } catch (_) {}
     }
   }
 
@@ -441,25 +500,6 @@
       });
     }
   });
-
-  // Animation d'apparition au scroll sur les cartes
-  if (hasGSAP && !reducedMotion && programCards.length) {
-    window.gsap.set(programCards, { opacity: 0, y: 24 });
-    window.ScrollTrigger.batch(programCards, {
-      start: 'top 90%',
-      once: true,
-      onEnter: (batch) => {
-        window.gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          stagger: 0.06,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      },
-    });
-  }
 
   // Init : le sélecteur par défaut reste strictement sur « Tous » (sauf ?cat= dans l'URL)
   const urlParams = new URLSearchParams(window.location.search);
@@ -592,6 +632,17 @@
   const reelNext = document.getElementById('reel-next');
   const reelBar = document.getElementById('reel-bar');
   const rcards = Array.from(document.querySelectorAll('#reel .rcard'));
+  const loadedWistiaEmbeds = new Set();
+
+  function ensureWistiaMediaScript(mediaId) {
+    if (!mediaId || loadedWistiaEmbeds.has(mediaId)) return;
+    loadedWistiaEmbeds.add(mediaId);
+    const script = document.createElement('script');
+    script.src = `https://fast.wistia.com/embed/${mediaId}.js`;
+    script.async = true;
+    script.type = 'module';
+    document.head.appendChild(script);
+  }
 
   function updateReelProgress() {
     if (!reel || !reelBar) return;
@@ -635,7 +686,7 @@
     window.addEventListener('mousemove', (e) => {
       if (!isDown) return;
       const dx = e.pageX - startX;
-      if (Math.abs(dx) > 6) moved = true;
+      if (Math.abs(dx) > 10) moved = true;
       reel.scrollLeft = startScroll - dx;
     });
 
@@ -643,20 +694,26 @@
       if (!isDown) return;
       isDown = false;
       reel.classList.remove('is-drag');
+      setTimeout(() => {
+        moved = false;
+      }, 60);
     });
 
-    // Chargement lazy Wistia au clic
+    // Chargement Wistia au clic n'importe où sur la carte vidéo
     rcards.forEach((card) => {
-      const playTrigger = card.querySelector('.rcard__play') || card;
-      playTrigger.addEventListener('click', (e) => {
+      const screen = card.querySelector('.rcard__screen');
+      if (!screen) return;
+
+      screen.addEventListener('click', (e) => {
         if (moved) {
           e.preventDefault();
           return;
         }
         const mediaId = card.dataset.media;
         const aspect = card.dataset.aspect || '0.5625';
-        const screen = card.querySelector('.rcard__screen');
-        if (!mediaId || !screen) return;
+        if (!mediaId) return;
+
+        ensureWistiaMediaScript(mediaId);
 
         // Mettre en pause les autres lecteurs Wistia déjà montés
         document.querySelectorAll('wistia-player').forEach((other) => {
@@ -667,15 +724,31 @@
           }
         });
 
-        if (!screen.querySelector('wistia-player')) {
-          const player = document.createElement('wistia-player');
+        let player = screen.querySelector('wistia-player');
+        if (!player) {
+          player = document.createElement('wistia-player');
           player.setAttribute('media-id', mediaId);
           player.setAttribute('aspect', aspect);
           player.setAttribute('autoplay', '');
+          player.setAttribute('playsinline', '');
           screen.appendChild(player);
         }
 
         card.classList.add('is-playing');
+
+        if (window.customElements && typeof window.customElements.whenDefined === 'function') {
+          window.customElements.whenDefined('wistia-player').then(() => {
+            if (typeof player.play === 'function') {
+              try {
+                player.play();
+              } catch (_) {}
+            }
+          });
+        } else if (typeof player.play === 'function') {
+          try {
+            player.play();
+          } catch (_) {}
+        }
       });
     });
   }
