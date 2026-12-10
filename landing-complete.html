@@ -240,7 +240,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 .nav__links { display: flex; align-items: center; gap: 4px; }
 .nav__links a {
   font-size: 0.88rem; font-weight: 400; color: var(--body);
-  padding: 8px 13px; border-radius: 99px;
+  padding: 8px 11px; border-radius: 99px;
   white-space: nowrap;
   transition: color 0.25s, background 0.25s;
 }
@@ -703,6 +703,33 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   letter-spacing: 0.03em;
   padding: 0.85rem 1.15rem;
 }
+.pgrid__more {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+}
+.catalogue-page {
+  padding: 155px 0 110px;
+}
+.catalogue-page__top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-family: var(--f-title);
+  font-size: 0.82rem;
+  color: var(--body);
+  transition: color 0.25s, border-color 0.25s, transform 0.3s var(--ease);
+}
+.back-pill svg { color: var(--gold); transition: transform 0.3s var(--ease); }
+.back-pill:hover { color: var(--ink); border-color: var(--line-2); }
+.back-pill:hover svg { transform: translateX(-3px); }
 
 /* ==========================================================================
    05 — ORIENTATION (simulateur)
@@ -1270,7 +1297,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .nav__links { display: none; }
   .nav__burger { display: grid; }
   .nav__right .button { display: none; }
@@ -1363,6 +1390,8 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .pcard { padding: 12px; border-radius: 22px; }
   .pcard__body { padding: 16px 6px 6px; }
   .pcard__title { font-size: 1.08rem; }
+  .pgrid__more { margin-top: 32px; }
+  .catalogue-page { padding: 120px 0 76px; }
   .sim { padding: 20px; }
   .sim__foot, .stack__foot { justify-content: center; text-align: center; }
   .sim__foot .button, .stack__foot .button { width: auto; justify-content: center; }
@@ -1504,6 +1533,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
         <a href="#univers">Univers</a>
         <a href="#expertise">Expertise</a>
         <a href="#programmes">Formations</a>
+        <a href="catalogue.html">Catalogue</a>
         <a href="#a-propos">Qui suis-je ?</a>
         <a href="#temoignages">Témoignages</a>
         <a href="#faq">FAQ</a>
@@ -1533,6 +1563,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
       <a href="#univers">Univers</a>
       <a href="#expertise">Expertise</a>
       <a href="#programmes">Formations</a>
+      <a href="catalogue.html">Catalogue complet</a>
       <a href="#orientation">Orientation</a>
       <a href="#a-propos">Qui suis-je ?</a>
       <a href="#temoignages">Témoignages</a>
@@ -1953,29 +1984,6 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
             </div>
           </article>
 
-          <article class="pcard glass" data-id="05" data-cat="webinaires masterclass" data-title="Fix Webi™" data-img="./assets/programmes/prog-05.jpg">
-            <div class="pcard__media">
-              <img src="./assets/programmes/prog-05.jpg" alt="Fix Webi™" loading="lazy">
-              <span class="pcard__pill"><i data-lucide="video" width="13" height="13"></i><span>Webinaire</span></span>
-              <span class="pcard__num">05</span>
-            </div>
-            <div class="pcard__body">
-              <h3 class="pcard__title">Fix Webi™</h3>
-              <p class="pcard__desc">Découvrez Fix Webi™, un programme dédié à celles et ceux qui souhaitent aller plus loin dans leur parcours d'apprentissage et leurs objectifs.</p>
-              <div class="pcard__meta">
-                <span class="pcard__meta-item"><i data-lucide="radio" width="14" height="14"></i><span>Webinaires</span></span>
-                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 05</span></span>
-              </div>
-              <a href="#" class="button pcard__cta" data-program-id="05">
-                <span class="button__text">DÉCOUVRIR FIX WEBI™</span>
-                <span class="button__icon-wrapper" aria-hidden="true">
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
-                </span>
-              </a>
-            </div>
-          </article>
-
           <article class="pcard glass" data-id="06" data-cat="masterclass" data-title="Masterclass Exclusive 2026" data-img="./assets/programmes/prog-06.jpg">
             <div class="pcard__media">
               <img src="./assets/programmes/prog-06.jpg" alt="Masterclass Exclusive 2026" loading="lazy">
@@ -2022,75 +2030,21 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
             </div>
           </article>
 
-          <article class="pcard glass" data-id="08" data-cat="vente masterclass" data-title="FORMATION Le Jeu de la Vente™ : Elite Pro" data-img="./assets/programmes/prog-08.jpg">
-            <div class="pcard__media">
-              <img src="./assets/programmes/prog-08.jpg" alt="FORMATION Le Jeu de la Vente™ : Elite Pro" loading="lazy">
-              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
-              <span class="pcard__num">08</span>
-            </div>
-            <div class="pcard__body">
-              <h3 class="pcard__title">FORMATION Le Jeu de la Vente™ : Elite Pro</h3>
-              <p class="pcard__desc">Une formation conçue pour approfondir votre maîtrise de la vente et renforcer durablement votre expertise commerciale.</p>
-              <div class="pcard__meta">
-                <span class="pcard__meta-item"><i data-lucide="briefcase" width="14" height="14"></i><span>Vente · Approfondissement</span></span>
-                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 08</span></span>
-              </div>
-              <a href="#" class="button pcard__cta" data-program-id="08">
-                <span class="button__text">DÉCOUVRIR ELITE PRO</span>
-                <span class="button__icon-wrapper" aria-hidden="true">
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
-                </span>
-              </a>
-            </div>
-          </article>
+        </div>
 
-          <article class="pcard glass" data-id="09" data-cat="vente communication" data-title="L'Art de la Persuasion dans la Vente" data-img="./assets/programmes/prog-09.jpg">
-            <div class="pcard__media">
-              <img src="./assets/programmes/prog-09.jpg" alt="L'Art de la Persuasion dans la Vente" loading="lazy">
-              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
-              <span class="pcard__num">09</span>
-            </div>
-            <div class="pcard__body">
-              <h3 class="pcard__title">L'Art de la Persuasion dans la Vente</h3>
-              <p class="pcard__desc">Une formation centrée sur les mécanismes de la persuasion, l'écoute de l'interlocuteur et la valorisation convaincante de votre offre.</p>
-              <div class="pcard__meta">
-                <span class="pcard__meta-item"><i data-lucide="message-square" width="14" height="14"></i><span>Persuasion · Vente</span></span>
-                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 09</span></span>
-              </div>
-              <a href="#" class="button pcard__cta" data-program-id="09">
-                <span class="button__text">DÉCOUVRIR LA FORMATION</span>
-                <span class="button__icon-wrapper" aria-hidden="true">
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
-                </span>
-              </a>
-            </div>
-          </article>
-
-          <article class="pcard glass" data-id="10" data-cat="vente" data-title="3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact." data-img="./assets/programmes/prog-10.jpg">
-            <div class="pcard__media">
-              <img src="./assets/programmes/prog-10.jpg" alt="3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact." loading="lazy">
-              <span class="pcard__pill"><i data-lucide="graduation-cap" width="13" height="13"></i><span>Formation</span></span>
-              <span class="pcard__num">10</span>
-            </div>
-            <div class="pcard__body">
-              <h3 class="pcard__title">3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.</h3>
-              <p class="pcard__desc">Un programme consacré à une nouvelle manière d'aborder vos échanges commerciaux pour vendre plus naturellement tout en affirmant votre valeur.</p>
-              <div class="pcard__meta">
-                <span class="pcard__meta-item"><i data-lucide="zap" width="14" height="14"></i><span>Vente · Pratique</span></span>
-                <span class="pcard__meta-item"><i data-lucide="play-circle" width="14" height="14"></i><span>Programme 10</span></span>
-              </div>
-              <a href="#" class="button pcard__cta" data-program-id="10">
-                <span class="button__text">DÉCOUVRIR LE PROGRAMME</span>
-                <span class="button__icon-wrapper" aria-hidden="true">
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10"><path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path></svg>
-                </span>
-              </a>
-            </div>
-          </article>
-
+        <div class="pgrid__more" data-reveal>
+          <!-- From Uiverse.io by Creatlydev -->
+          <a href="catalogue.html" class="button button--lg" id="more-programs-btn">
+            <span class="button__text">Voir plus de formations</span>
+            <span class="button__icon-wrapper" aria-hidden="true">
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+              <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
+                <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -2645,7 +2599,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               <ul>
                 <li><a href="#accueil">Accueil</a></li>
                 <li><a href="#a-propos">À propos</a></li>
-                <li><a href="#programmes">Toutes les formations</a></li>
+                <li><a href="catalogue.html">Toutes les formations</a></li>
                 <li><a href="#orientation">Programmes d'accompagnement</a></li>
                 <li><a href="#temoignages">Témoignages</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -3243,8 +3197,17 @@ window.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Init : le sélecteur par défaut reste strictement sur « Tous »
-  applyTabFilter('all', false);
+  // Init : le sélecteur par défaut reste strictement sur « Tous » (sauf ?cat= dans l'URL)
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialCat = urlParams.get('cat');
+  const validCat = initialCat && tabButtons.some((b) => b.dataset.tab === initialCat) ? initialCat : 'all';
+  applyTabFilter(validCat, false);
+
+  const initialProg = urlParams.get('prog');
+  if (initialProg) {
+    setTimeout(() => focusProgramCard(initialProg), 180);
+  }
+
   window.addEventListener('resize', () => {
     const cur = tabButtons.find((b) => b.classList.contains('is-active'));
     updateTabsPill(cur);
@@ -3266,6 +3229,19 @@ window.addEventListener("DOMContentLoaded", function () {
   });
 
   // ---------- Simulateur d'orientation (Section 05) ----------
+  const CATALOG_PROGRAMS = {
+    '01': { title: 'MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA', img: './assets/programmes/prog-01.jpg' },
+    '02': { title: "L'Art de se Présenter avec Impact", img: './assets/programmes/prog-02.jpg' },
+    '03': { title: 'CLOSING+™', img: './assets/programmes/prog-03.jpg' },
+    '04': { title: 'WÉBI+™', img: './assets/programmes/prog-04.jpg' },
+    '05': { title: 'Fix Webi™', img: './assets/programmes/prog-05.jpg' },
+    '06': { title: 'Masterclass Exclusive 2026', img: './assets/programmes/prog-06.jpg' },
+    '07': { title: '(Afrique) 7 jours pour trouver tes 5 prochains clients', img: './assets/programmes/prog-07.jpg' },
+    '08': { title: 'FORMATION Le Jeu de la Vente™ : Elite Pro', img: './assets/programmes/prog-08.jpg' },
+    '09': { title: "L'Art de la Persuasion dans la Vente", img: './assets/programmes/prog-09.jpg' },
+    '10': { title: '3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.', img: './assets/programmes/prog-10.jpg' },
+  };
+
   const ORIENT_MAP = {
     commercial: {
       title: 'Vente, closing et persuasion',
@@ -3303,10 +3279,10 @@ window.addEventListener("DOMContentLoaded", function () {
     simList.innerHTML = '';
     config.ids.forEach((id) => {
       const card = programCards.find((el) => el.dataset.id === id);
-      if (!card) return;
-
-      const title = card.dataset.title || '';
-      const img = card.dataset.img || '';
+      const meta = CATALOG_PROGRAMS[id];
+      const title = card ? (card.dataset.title || '') : (meta ? meta.title : '');
+      const img = card ? (card.dataset.img || '') : (meta ? meta.img : '');
+      if (!title) return;
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -3322,8 +3298,12 @@ window.addEventListener("DOMContentLoaded", function () {
         </span>
       `;
       btn.addEventListener('click', () => {
-        applyTabFilter('all', false);
-        focusProgramCard(id);
+        if (card) {
+          applyTabFilter('all', false);
+          focusProgramCard(id);
+        } else {
+          window.location.href = `catalogue.html?prog=${id}`;
+        }
       });
       simList.appendChild(btn);
     });

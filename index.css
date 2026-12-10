@@ -229,7 +229,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 .nav__links { display: flex; align-items: center; gap: 4px; }
 .nav__links a {
   font-size: 0.88rem; font-weight: 400; color: var(--body);
-  padding: 8px 13px; border-radius: 99px;
+  padding: 8px 11px; border-radius: 99px;
   white-space: nowrap;
   transition: color 0.25s, background 0.25s;
 }
@@ -692,6 +692,33 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   letter-spacing: 0.03em;
   padding: 0.85rem 1.15rem;
 }
+.pgrid__more {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+}
+.catalogue-page {
+  padding: 155px 0 110px;
+}
+.catalogue-page__top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-family: var(--f-title);
+  font-size: 0.82rem;
+  color: var(--body);
+  transition: color 0.25s, border-color 0.25s, transform 0.3s var(--ease);
+}
+.back-pill svg { color: var(--gold); transition: transform 0.3s var(--ease); }
+.back-pill:hover { color: var(--ink); border-color: var(--line-2); }
+.back-pill:hover svg { transform: translateX(-3px); }
 
 /* ==========================================================================
    05 — ORIENTATION (simulateur)
@@ -1259,7 +1286,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .nav__links { display: none; }
   .nav__burger { display: grid; }
   .nav__right .button { display: none; }
@@ -1352,6 +1379,8 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .pcard { padding: 12px; border-radius: 22px; }
   .pcard__body { padding: 16px 6px 6px; }
   .pcard__title { font-size: 1.08rem; }
+  .pgrid__more { margin-top: 32px; }
+  .catalogue-page { padding: 120px 0 76px; }
   .sim { padding: 20px; }
   .sim__foot, .stack__foot { justify-content: center; text-align: center; }
   .sim__foot .button, .stack__foot .button { width: auto; justify-content: center; }

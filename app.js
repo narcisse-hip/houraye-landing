@@ -461,8 +461,17 @@
     });
   }
 
-  // Init : le sélecteur par défaut reste strictement sur « Tous »
-  applyTabFilter('all', false);
+  // Init : le sélecteur par défaut reste strictement sur « Tous » (sauf ?cat= dans l'URL)
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialCat = urlParams.get('cat');
+  const validCat = initialCat && tabButtons.some((b) => b.dataset.tab === initialCat) ? initialCat : 'all';
+  applyTabFilter(validCat, false);
+
+  const initialProg = urlParams.get('prog');
+  if (initialProg) {
+    setTimeout(() => focusProgramCard(initialProg), 180);
+  }
+
   window.addEventListener('resize', () => {
     const cur = tabButtons.find((b) => b.classList.contains('is-active'));
     updateTabsPill(cur);
@@ -484,6 +493,19 @@
   });
 
   // ---------- Simulateur d'orientation (Section 05) ----------
+  const CATALOG_PROGRAMS = {
+    '01': { title: 'MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA', img: './assets/programmes/prog-01.jpg' },
+    '02': { title: "L'Art de se Présenter avec Impact", img: './assets/programmes/prog-02.jpg' },
+    '03': { title: 'CLOSING+™', img: './assets/programmes/prog-03.jpg' },
+    '04': { title: 'WÉBI+™', img: './assets/programmes/prog-04.jpg' },
+    '05': { title: 'Fix Webi™', img: './assets/programmes/prog-05.jpg' },
+    '06': { title: 'Masterclass Exclusive 2026', img: './assets/programmes/prog-06.jpg' },
+    '07': { title: '(Afrique) 7 jours pour trouver tes 5 prochains clients', img: './assets/programmes/prog-07.jpg' },
+    '08': { title: 'FORMATION Le Jeu de la Vente™ : Elite Pro', img: './assets/programmes/prog-08.jpg' },
+    '09': { title: "L'Art de la Persuasion dans la Vente", img: './assets/programmes/prog-09.jpg' },
+    '10': { title: '3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.', img: './assets/programmes/prog-10.jpg' },
+  };
+
   const ORIENT_MAP = {
     commercial: {
       title: 'Vente, closing et persuasion',
@@ -521,10 +543,10 @@
     simList.innerHTML = '';
     config.ids.forEach((id) => {
       const card = programCards.find((el) => el.dataset.id === id);
-      if (!card) return;
-
-      const title = card.dataset.title || '';
-      const img = card.dataset.img || '';
+      const meta = CATALOG_PROGRAMS[id];
+      const title = card ? (card.dataset.title || '') : (meta ? meta.title : '');
+      const img = card ? (card.dataset.img || '') : (meta ? meta.img : '');
+      if (!title) return;
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -540,8 +562,12 @@
         </span>
       `;
       btn.addEventListener('click', () => {
-        applyTabFilter('all', false);
-        focusProgramCard(id);
+        if (card) {
+          applyTabFilter('all', false);
+          focusProgramCard(id);
+        } else {
+          window.location.href = `catalogue.html?prog=${id}`;
+        }
       });
       simList.appendChild(btn);
     });
