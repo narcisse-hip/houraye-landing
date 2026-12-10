@@ -532,99 +532,31 @@
     });
   });
 
-  // ---------- Simulateur d'orientation (Section 05) ----------
-  const CATALOG_PROGRAMS = {
-    '01': { title: 'MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA', img: './assets/programmes/prog-01.jpg' },
-    '02': { title: "L'Art de se Présenter avec Impact", img: './assets/programmes/prog-02.jpg' },
-    '03': { title: 'CLOSING+™', img: './assets/programmes/prog-03.jpg' },
-    '04': { title: 'WÉBI+™', img: './assets/programmes/prog-04.jpg' },
-    '05': { title: 'Fix Webi™', img: './assets/programmes/prog-05.jpg' },
-    '06': { title: 'Masterclass Exclusive 2026', img: './assets/programmes/prog-06.jpg' },
-    '07': { title: '(Afrique) 7 jours pour trouver tes 5 prochains clients', img: './assets/programmes/prog-07.jpg' },
-    '08': { title: 'FORMATION Le Jeu de la Vente™ : Elite Pro', img: './assets/programmes/prog-08.jpg' },
-    '09': { title: "L'Art de la Persuasion dans la Vente", img: './assets/programmes/prog-09.jpg' },
-    '10': { title: '3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.', img: './assets/programmes/prog-10.jpg' },
-  };
+  // ---------- Expérience d'apprentissage (Section 05) ----------
+  const expTabs = Array.from(document.querySelectorAll('#exp-tabs .exp-tab'));
+  const expScenes = Array.from(document.querySelectorAll('#exp-showcase .exp-scene'));
+  const expPanels = Array.from(document.querySelectorAll('#exp-showcase .exp-text'));
 
-  const ORIENT_MAP = {
-    commercial: {
-      title: 'Vente, closing et persuasion',
-      ids: ['01', '03', '08', '09', '10'],
-    },
-    clientele: {
-      title: 'Prospection et développement commercial',
-      ids: ['07', '01', '03'],
-    },
-    masterclass: {
-      title: 'Webinaires et masterclass',
-      ids: ['04', '05', '06', '01'],
-    },
-    scene: {
-      title: 'Présentation, communication et scène',
-      ids: ['02', '09', '06'],
-    },
-  };
-
-  const needButtons = Array.from(document.querySelectorAll('#needs-list .need'));
-  const simCount = document.getElementById('sim-count');
-  const simTitle = document.getElementById('sim-title');
-  const simList = document.getElementById('sim-list');
-
-  function renderRecommendations(needKey) {
-    const config = ORIENT_MAP[needKey];
-    if (!config || !simList) return;
-
-    if (simTitle) simTitle.textContent = config.title;
-    if (simCount) {
-      const count = config.ids.length;
-      simCount.textContent = `${count} programme${count > 1 ? 's' : ''}`;
-    }
-
-    simList.innerHTML = '';
-    config.ids.forEach((id) => {
-      const card = programCards.find((el) => el.dataset.id === id);
-      const meta = CATALOG_PROGRAMS[id];
-      const title = card ? (card.dataset.title || '') : (meta ? meta.title : '');
-      const img = card ? (card.dataset.img || '') : (meta ? meta.img : '');
-      if (!title) return;
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'rec';
-      btn.innerHTML = `
-        <img src="${img}" alt="${title}">
-        <span>
-          <small>PROGRAMME ${id}</small>
-          <strong>${title}</strong>
-        </span>
-        <span class="rec__go" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-        </span>
-      `;
-      btn.addEventListener('click', () => {
-        if (card) {
-          applyTabFilter('all', false);
-          focusProgramCard(id);
-        } else {
-          window.location.href = `catalogue.html?prog=${id}`;
-        }
-      });
-      simList.appendChild(btn);
+  function selectExperienceTab(key) {
+    if (!key) return;
+    expTabs.forEach((btn) => {
+      const isOn = btn.dataset.exp === key;
+      btn.classList.toggle('is-active', isOn);
+      btn.setAttribute('aria-selected', String(isOn));
+    });
+    expScenes.forEach((scene) => {
+      scene.classList.toggle('is-active', scene.dataset.scene === key);
+    });
+    expPanels.forEach((panel) => {
+      panel.classList.toggle('is-active', panel.dataset.panel === key);
     });
   }
 
-  needButtons.forEach((btn) => {
+  expTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
-      needButtons.forEach((b) => {
-        const isOn = b === btn;
-        b.classList.toggle('is-on', isOn);
-        b.setAttribute('aria-checked', String(isOn));
-      });
-      renderRecommendations(btn.dataset.need);
+      selectExperienceTab(btn.dataset.exp);
     });
   });
-
-  renderRecommendations('commercial');
 
   // ---------- Témoignages vidéo Wistia (Section 08) ----------
   const reel = document.getElementById('reel');

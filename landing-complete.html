@@ -733,53 +733,400 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 .back-pill:hover svg { transform: translateX(-3px); }
 
 /* ==========================================================================
-   05 — ORIENTATION (simulateur)
+   05 — EXPÉRIENCE D'APPRENTISSAGE (4 onglets + visuel 16:9)
    ========================================================================== */
-.orient { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-.needs { display: grid; gap: 12px; margin-top: 36px; }
-.need {
-  display: grid; grid-template-columns: 44px 1fr 24px; gap: 16px; align-items: center;
-  padding: 18px 20px;
-  border-radius: var(--r-md);
-  text-align: left;
-  background: var(--glass-flat);
-  border: 1px solid var(--line);
-  transition: background 0.35s, border-color 0.35s, transform 0.4s var(--ease);
+.exp-wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.exp-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: 999px;
 }
-.need:hover { border-color: var(--line-2); transform: translateX(4px); }
-.need.is-on { background: var(--accent-tint); border-color: rgba(196, 176, 222, 0.28); }
-.need__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); color: var(--ink); transition: background 0.3s; }
-.need.is-on .need__icon { background: var(--accent); }
-.need h3 { font-family: var(--f-title); font-weight: 400; font-size: 1.02rem; letter-spacing: -0.015em; margin-bottom: 2px; }
-.need p { font-size: 0.88rem; color: var(--faint); line-height: 1.45; }
-.need__check { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; color: transparent; transition: 0.3s; }
-.need.is-on .need__check { background: #fff; border-color: #fff; color: #0a0810; }
+.exp-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-family: var(--f-title);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--body);
+  border: 1px solid transparent;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+  white-space: nowrap;
+}
+.exp-tab:hover { color: var(--ink); }
+.exp-tab.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px -10px rgba(80, 41, 118, 0.8);
+}
 
-.sim { border-radius: var(--r-xl); padding: 28px; }
-.sim__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-.sim__label { font-family: var(--f-title); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
-.sim__count { font-family: var(--f-title); font-size: 0.8rem; color: var(--body); }
-.sim__title { font-size: 1.7rem; margin-bottom: 20px; letter-spacing: -0.035em; }
-.sim__list { display: grid; gap: 8px; min-height: 290px; align-content: start; }
-.rec {
-  display: grid; grid-template-columns: 64px 1fr 32px; gap: 14px; align-items: center;
-  padding: 8px; border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--line);
-  text-align: left; width: 100%;
-  transition: background 0.3s, border-color 0.3s;
+.exp-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 44px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 32px;
+  background: #0a0a0d;
+  border: 1px solid var(--line-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 36px 80px -36px rgba(0, 0, 0, 0.9);
 }
-.rec:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--line-2); }
-.rec img { width: 64px; height: 48px; border-radius: 10px; object-fit: cover; }
-.rec small { display: block; font-family: var(--f-title); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--faint); }
-.rec strong { font-family: var(--f-title); font-weight: 400; font-size: 0.9rem; color: var(--ink); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.rec__go { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: rgba(255, 255, 255, 0.06); }
-.sim__foot {
-  margin-top: 20px; padding: 18px 20px; border-radius: var(--r-md);
-  background: #0a0810; border: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+.exp-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  container-type: inline-size;
+  background: radial-gradient(120% 90% at 85% 0%, rgba(80, 41, 118, 0.34) 0%, rgba(16, 13, 24, 0.92) 55%, #07070a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.sim__foot p { font-size: 0.9rem; color: var(--body); }
+.exp-dots {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image: radial-gradient(rgba(181, 144, 49, 0.24) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+.exp-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.985);
+  transition: opacity 0.35s var(--ease), transform 0.4s var(--ease);
+}
+.exp-scene.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* Scène 1 : Classroom */
+.exp-ui-player {
+  position: absolute;
+  left: 5.5%;
+  top: 11%;
+  width: 55%;
+  height: 78%;
+  padding: 2cqw;
+  border-radius: 3cqw;
+  background: rgba(15, 14, 21, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+}
+.exp-ui-video {
+  position: relative;
+  flex: 1;
+  border-radius: 2.2cqw;
+  overflow: hidden;
+  background: linear-gradient(140deg, #0b0a10 0%, #241338 58%, #502976 130%);
+  display: grid;
+  place-items: center;
+}
+.exp-ui-video__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+.exp-ui-badge {
+  position: absolute;
+  left: 2cqw;
+  top: 2cqw;
+  padding: 0.6cqw 1.6cqw;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  font-family: var(--f-title);
+  font-size: 1.55cqw;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.exp-ui-time {
+  position: absolute;
+  right: 2cqw;
+  bottom: 2cqw;
+  padding: 0.4cqw 1.1cqw;
+  border-radius: 1cqw;
+  background: rgba(0, 0, 0, 0.55);
+  font-family: var(--f-title);
+  font-size: 1.55cqw;
+  color: #fff;
+}
+.exp-ui-play {
+  position: relative;
+  z-index: 1;
+  width: 7.4cqw;
+  height: 7.4cqw;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--gold);
+  backdrop-filter: blur(8px);
+}
+.exp-ui-play svg { width: 3.1cqw; height: 3.1cqw; }
+.exp-ui-title {
+  margin-top: 1.8cqw;
+  font-family: var(--f-title);
+  font-size: 2.35cqw;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.exp-ui-progress {
+  margin-top: 1.2cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+}
+.exp-ui-bar {
+  flex: 1;
+  height: 1.2cqw;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.exp-ui-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 100%);
+}
+.exp-ui-pct {
+  font-family: var(--f-title);
+  font-size: 1.9cqw;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.exp-ui-sidebar {
+  position: absolute;
+  right: 5.5%;
+  top: 17%;
+  width: 31%;
+  padding: 2cqw;
+  border-radius: 2.8cqw;
+  background: rgba(15, 14, 21, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+}
+.exp-ui-sidebar__head {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+  margin-bottom: 1.5cqw;
+  font-family: var(--f-title);
+  font-size: 1.9cqw;
+  font-weight: 500;
+  color: var(--ink);
+}
+.exp-ui-ico {
+  width: 3.6cqw;
+  height: 3.6cqw;
+  border-radius: 1.1cqw;
+  display: grid;
+  place-items: center;
+  background: rgba(80, 41, 118, 0.35);
+  border: 1px solid rgba(196, 176, 222, 0.22);
+  color: #fff;
+  flex-shrink: 0;
+}
+.exp-ui-ico svg { width: 1.9cqw; height: 1.9cqw; }
+.exp-ui-ico--gold {
+  background: rgba(181, 144, 49, 0.18);
+  border-color: rgba(181, 144, 49, 0.4);
+  color: var(--gold);
+}
+.exp-ui-list { display: grid; gap: 0.9cqw; }
+.exp-ui-list li {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+  padding: 0.95cqw 1.2cqw;
+  border-radius: 1.4cqw;
+  font-size: 1.7cqw;
+  color: var(--body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.exp-ui-list li svg { width: 1.7cqw; height: 1.7cqw; flex-shrink: 0; color: var(--faint); }
+.exp-ui-list li.is-current {
+  background: rgba(80, 41, 118, 0.28);
+  border: 1px solid rgba(196, 176, 222, 0.2);
+  color: var(--ink);
+}
+.exp-ui-list li.is-current svg { color: var(--gold); }
+
+.exp-ui-toast {
+  position: absolute;
+  right: 5.5%;
+  bottom: 11%;
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+  padding: 1.2cqw 1.8cqw;
+  border-radius: 2.2cqw;
+  background: rgba(15, 14, 21, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.9);
+  font-family: var(--f-title);
+  font-size: 1.75cqw;
+  font-weight: 500;
+  color: var(--ink);
+}
+.exp-ui-toast--top { bottom: auto; top: 10%; }
+
+/* Scène 2 : Communauté */
+.exp-ui-feed {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 50%;
+  transform: translateY(-48%);
+  display: grid;
+  gap: 2cqw;
+}
+.exp-ui-post {
+  padding: 2.4cqw;
+  border-radius: 2.6cqw;
+  background: rgba(15, 14, 21, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.85);
+}
+.exp-ui-post--dim { opacity: 0.72; }
+.exp-ui-post__head { display: flex; align-items: center; gap: 1.6cqw; }
+.exp-ui-post__head strong { display: block; font-family: var(--f-title); font-size: 2cqw; font-weight: 500; color: var(--ink); line-height: 1.2; }
+.exp-ui-post__head span { font-size: 1.65cqw; color: var(--faint); }
+.exp-ui-avatar {
+  width: 5cqw; height: 5cqw; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: #fff;
+  font-family: var(--f-title); font-size: 1.7cqw; font-weight: 500; flex-shrink: 0;
+}
+.exp-ui-avatar--gold { background: var(--gold); color: #0a0810; }
+.exp-ui-chip {
+  margin-left: auto;
+  padding: 0.5cqw 1.4cqw;
+  border-radius: 99px;
+  background: rgba(181, 144, 49, 0.18);
+  border: 1px solid rgba(181, 144, 49, 0.35);
+  color: var(--gold) !important;
+  font-family: var(--f-title);
+  font-size: 1.5cqw !important;
+}
+.exp-ui-post p { margin-top: 1.6cqw; font-size: 1.9cqw; line-height: 1.45; color: var(--body); }
+.exp-ui-post__foot { display: flex; gap: 3cqw; margin-top: 1.6cqw; font-size: 1.65cqw; color: var(--faint); }
+.exp-ui-post__foot span { display: inline-flex; align-items: center; gap: 0.8cqw; }
+.exp-ui-post__foot svg { width: 1.8cqw; height: 1.8cqw; color: var(--gold); }
+
+/* Scène 3 : Certification */
+.exp-ui-cert {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 50%;
+  transform: translateY(-52%);
+  padding: 3.4cqw 4cqw;
+  border-radius: 3cqw;
+  background: rgba(15, 14, 21, 0.94);
+  border: 1px solid rgba(181, 144, 49, 0.34);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.exp-ui-cert__seal {
+  width: 7.4cqw; height: 7.4cqw; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(181, 144, 49, 0.16);
+  border: 1px solid rgba(181, 144, 49, 0.45);
+  color: var(--gold);
+  margin-bottom: 1.8cqw;
+}
+.exp-ui-cert__seal svg { width: 3.6cqw; height: 3.6cqw; }
+.exp-ui-cert__eyebrow { font-family: var(--f-title); font-size: 1.55cqw; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8cqw; }
+.exp-ui-cert__name { font-family: var(--f-title); font-size: 3.2cqw; font-weight: 400; color: var(--ink); letter-spacing: -0.02em; }
+.exp-ui-cert__sub { font-size: 1.8cqw; color: var(--body); margin-top: 0.4cqw; }
+
+/* Scène 4 : Ressources */
+.exp-ui-res {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 1.8cqw;
+}
+.exp-ui-res__row {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 2cqw 2.4cqw;
+  border-radius: 2.2cqw;
+  background: rgba(15, 14, 21, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.exp-ui-res__row.is-current { border-color: rgba(181, 144, 49, 0.4); }
+.exp-ui-res__row strong { display: block; font-family: var(--f-title); font-size: 2cqw; font-weight: 500; color: var(--ink); line-height: 1.25; }
+.exp-ui-res__row span { font-size: 1.65cqw; color: var(--faint); }
+.exp-ui-res__row > svg { margin-left: auto; width: 2.2cqw; height: 2.2cqw; color: var(--gold); flex-shrink: 0; }
+
+/* Colonne texte droite */
+.exp-copy { padding: 12px 24px 12px 0; }
+.exp-text { display: none; }
+.exp-text.is-active { display: block; animation: drop 0.35s var(--ease); }
+.exp-text h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.exp-text p {
+  margin-top: 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--body);
+}
+.exp-checks {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+.exp-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--body);
+}
+.exp-checks svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--gold);
+}
 
 /* ==========================================================================
    06 — POURQUOI (value stack + dot chart)
@@ -1336,7 +1683,9 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
 @media (max-width: 960px) {
   .section { padding: 96px 0; }
   .univ-grid { grid-template-columns: 1fr; }
-  .orient, .about, .faq { grid-template-columns: 1fr; gap: 40px; }
+  .about, .faq { grid-template-columns: 1fr; gap: 40px; }
+  .exp-card { grid-template-columns: 1fr; gap: 26px; padding: 14px; }
+  .exp-copy { padding: 6px 10px 14px; }
   .faq__aside { position: static; }
   .tile--1, .tile--2, .tile--3, .tile--4 { grid-column: span 6; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
@@ -1418,9 +1767,13 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .pcard__title { font-size: 1.08rem; }
   .pgrid__more { margin-top: 32px; }
   .catalogue-page { padding: 120px 0 76px; }
-  .sim { padding: 20px; }
-  .sim__foot, .stack__foot { justify-content: center; text-align: center; }
-  .sim__foot .button, .stack__foot .button { width: auto; justify-content: center; }
+  .exp-tabs { border-radius: 22px; padding: 8px; gap: 6px; }
+  .exp-tab { height: 38px; padding: 0 14px; font-size: 0.8rem; }
+  .exp-card { border-radius: 24px; padding: 12px; gap: 20px; }
+  .exp-stage { border-radius: 16px; }
+  .exp-copy { padding: 4px 6px 10px; }
+  .stack__foot { justify-content: center; text-align: center; }
+  .stack__foot .button { width: auto; justify-content: center; }
   .stack__chart, .stack__rows, .stack__foot { padding-left: 20px; padding-right: 20px; }
   .srow { grid-template-columns: 40px 1fr; }
   .srow__tag { display: none; }
@@ -1489,7 +1842,6 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
   .footer__col.is-open .footer__panel { grid-template-rows: 1fr; }
   .footer__panel > div { overflow: hidden; }
   .footer__col ul { padding: 0 18px 18px; }
-  .need { grid-template-columns: 40px 1fr 22px; padding: 16px; gap: 12px; }
   .gift-fab { right: 8px; top: 50%; bottom: auto; width: 48px; height: 48px; transform: translateY(-50%); }
   .gift-fab__core { width: 38px; height: 38px; }
   .gift-fab__core svg { width: 18px; height: 18px; }
@@ -1591,7 +1943,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
       <a href="#expertise">Expertise</a>
       <a href="#programmes">Formations</a>
       <a href="catalogue.html">Catalogue complet</a>
-      <a href="#orientation">Orientation</a>
+      <a href="#experience">Espace formation</a>
       <a href="#a-propos">Qui suis-je ?</a>
       <a href="#temoignages">Témoignages</a>
       <a href="#faq">FAQ</a>
@@ -2077,79 +2429,226 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
     </section>
 
     <!-- ====================================================================
-         SECTION 05 — ORIENTATION DES VISITEURS
+         SECTION 05 — EXPÉRIENCE D'APPRENTISSAGE (4 onglets interactifs)
          ==================================================================== -->
-    <section class="section" id="orientation">
+    <section class="section" id="experience">
       <div class="container">
-        <div class="orient">
-          <div>
-            <span class="eyebrow">Orientation</span>
-            <h2 class="title" data-split>Quel est votre prochain objectif ?</h2>
-            <p class="lead" style="margin-top: 20px;" data-reveal>Identifiez votre priorité actuelle pour afficher les programmes correspondants :</p>
+        <div class="head center">
+          <span class="eyebrow">Espace de formation</span>
+          <h2 class="title" data-split>Un environnement pensé pour progresser</h2>
+          <p class="lead" data-reveal>Retrouvez vos formations, échangez avec la communauté et suivez votre progression pas à pas.</p>
+        </div>
 
-            <div class="needs" id="needs-list" role="radiogroup" aria-label="Sélectionner votre objectif">
-              <button type="button" class="need is-on" role="radio" aria-checked="true" data-need="commercial">
-                <span class="need__icon" aria-hidden="true"><i data-lucide="trending-up" width="18" height="18"></i></span>
-                <span>
-                  <h3>Vous souhaitez mieux vendre ?</h3>
-                  <p>Découvrez les formations dédiées aux techniques de vente, au closing et à la persuasion.</p>
-                </span>
-                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
-              </button>
+        <div class="exp-wrap" id="exp-showcase" data-reveal>
+          <div class="exp-tabs glass" id="exp-tabs" role="tablist" aria-label="Aperçu de l'espace">
+            <button type="button" class="exp-tab is-active" role="tab" aria-selected="true" data-exp="classroom">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M20.5 16.5V8.5C20.5 6.143 20.5 4.964 19.768 4.232C19.035 3.5 17.857 3.5 15.5 3.5H8.5C6.143 3.5 4.964 3.5 4.232 4.232C3.5 4.964 3.5 6.143 3.5 8.5V16.5"/><path d="M21.984 20.5H2.016C1.633 20.5 1.384 20.109 1.555 19.776L3.5 16.5H20.5L22.445 19.776C22.616 20.109 22.367 20.5 21.984 20.5Z"/></svg>
+              <span>Classroom</span>
+            </button>
 
-              <button type="button" class="need" role="radio" aria-checked="false" data-need="clientele">
-                <span class="need__icon" aria-hidden="true"><i data-lucide="users" width="18" height="18"></i></span>
-                <span>
-                  <h3>Vous souhaitez trouver davantage de clients ?</h3>
-                  <p>Explorez les programmes consacrés à la prospection et au développement commercial.</p>
-                </span>
-                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
-              </button>
+            <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp="communaute">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M13 7C13 9.209 11.209 11 9 11C6.791 11 5 9.209 5 7C5 4.791 6.791 3 9 3C11.209 3 13 4.791 13 7Z"/><path d="M15 11C17.209 11 19 9.209 19 7C19 4.791 17.209 3 15 3"/><path d="M11 14H7C4.239 14 2 16.239 2 19C2 20.105 2.895 21 4 21H14C15.105 21 16 20.105 16 19C16 16.239 13.761 14 11 14Z"/><path d="M17 14C19.761 14 22 16.239 22 19C22 20.105 21.105 21 20 21H18.5"/></svg>
+              <span>Communauté</span>
+            </button>
 
-              <button type="button" class="need" role="radio" aria-checked="false" data-need="masterclass">
-                <span class="need__icon" aria-hidden="true"><i data-lucide="video" width="18" height="18"></i></span>
-                <span>
-                  <h3>Vous souhaitez animer des masterclass ?</h3>
-                  <p>Découvrez les ressources et programmes liés aux webinaires et à la transmission de votre expertise.</p>
-                </span>
-                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
-              </button>
+            <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp="certification">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M12 12V18"/><path d="M12 18C10.326 18 8.87 19.012 8.118 20.505C7.758 21.218 8.274 22 8.959 22H15.041C15.726 22 16.242 21.218 15.882 20.505C15.13 19.012 13.674 18 12 18Z"/><path d="M5 5H3.985C2.998 5 2.505 5 2.2 5.371C1.895 5.741 1.985 6.156 2.164 6.986C2.505 8.571 3.245 9.963 4.249 11"/><path d="M19 5H20.015C21.002 5 21.495 5 21.8 5.371C22.105 5.741 22.015 6.156 21.837 6.986C21.495 8.571 20.755 9.963 19.751 11"/><path d="M12 12C15.866 12 19 8.883 19 5.038V4.737C18.951 3.738 18.93 3.238 18.252 2.619C17.575 2 16.825 2 15.324 2H8.676C7.175 2 6.425 2 5.748 2.619C5.071 3.238 5.049 3.738 5.006 4.737L5 5.038C5 8.883 8.134 12 12 12Z"/></svg>
+              <span>Certification</span>
+            </button>
 
-              <button type="button" class="need" role="radio" aria-checked="false" data-need="scene">
-                <span class="need__icon" aria-hidden="true"><i data-lucide="mic" width="18" height="18"></i></span>
-                <span>
-                  <h3>Vous souhaitez prendre la parole sur scène ?</h3>
-                  <p>Explorez les programmes qui vous permettent de travailler votre présentation, votre communication et votre impact.</p>
-                </span>
-                <span class="need__check" aria-hidden="true"><i data-lucide="check" width="13" height="13"></i></span>
-              </button>
-            </div>
+            <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp="ressources">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M3 17C3 17.93 3 18.395 3.102 18.777C3.379 19.812 4.188 20.621 5.223 20.898C5.605 21 6.07 21 7 21H17C17.93 21 18.395 21 18.776 20.898C19.811 20.621 20.62 19.812 20.898 18.777C21 18.395 21 17.93 21 17"/><path d="M16.5 11.5C16.5 11.5 13.186 16 12 16C10.814 16 7.5 11.5 7.5 11.5M12 15V3"/></svg>
+              <span>Ressources</span>
+            </button>
           </div>
 
-          <div class="sim glass" data-reveal>
-            <div class="sim__head">
-              <span class="sim__label">Programmes recommandés</span>
-              <span class="sim__count" id="sim-count">5 programmes</span>
+          <div class="exp-card glass">
+            <!-- Visuel interactif 16:9 à gauche -->
+            <div class="exp-stage" aria-hidden="true">
+              <div class="exp-dots"></div>
+
+              <!-- Scène 1 : Classroom -->
+              <div class="exp-scene is-active" data-scene="classroom">
+                <div class="exp-ui-player">
+                  <div class="exp-ui-video">
+                    <div class="exp-ui-video__grid"></div>
+                    <span class="exp-ui-badge">Module 2 · Leçon 3</span>
+                    <span class="exp-ui-time">12:48</span>
+                    <span class="exp-ui-play">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18.891 12.846C18.537 14.189 16.867 15.138 13.526 17.036C10.296 18.871 8.681 19.788 7.38 19.42C6.842 19.267 6.352 18.978 5.956 18.579C5 17.614 5 15.743 5 12C5 8.257 5 6.386 5.956 5.421C6.352 5.022 6.842 4.733 7.38 4.58C8.681 4.212 10.296 5.129 13.526 6.964C16.867 8.862 18.537 9.811 18.891 11.154C19.037 11.708 19.037 12.292 18.891 12.846Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></svg>
+                    </span>
+                  </div>
+                  <div class="exp-ui-title">Techniques avancées</div>
+                  <div class="exp-ui-progress">
+                    <span class="exp-ui-bar"><i style="width: 75%;"></i></span>
+                    <span class="exp-ui-pct">75%</span>
+                  </div>
+                </div>
+
+                <div class="exp-ui-sidebar">
+                  <div class="exp-ui-sidebar__head">
+                    <span class="exp-ui-ico"><i data-lucide="book-open" width="12" height="12"></i></span>
+                    <span>Programme</span>
+                  </div>
+                  <ul class="exp-ui-list">
+                    <li><i data-lucide="check" width="11" height="11"></i><span>Les bases du jeu</span></li>
+                    <li><i data-lucide="check" width="11" height="11"></i><span>Structurer son offre</span></li>
+                    <li class="is-current"><i data-lucide="play" width="11" height="11"></i><span>Techniques avancées</span></li>
+                    <li><i data-lucide="circle" width="10" height="10"></i><span>Passage à l'action</span></li>
+                  </ul>
+                </div>
+
+                <div class="exp-ui-toast">
+                  <span class="exp-ui-ico exp-ui-ico--gold"><i data-lucide="award" width="12" height="12"></i></span>
+                  <span>3 / 4 leçons terminées</span>
+                </div>
+              </div>
+
+              <!-- Scène 2 : Communauté -->
+              <div class="exp-scene" data-scene="communaute">
+                <div class="exp-ui-feed">
+                  <div class="exp-ui-post">
+                    <div class="exp-ui-post__head">
+                      <span class="exp-ui-avatar">HD</span>
+                      <div>
+                        <strong>Salon Entrepreneurs</strong>
+                        <span>Retours de terrain</span>
+                      </div>
+                      <span class="exp-ui-chip">Actif</span>
+                    </div>
+                    <p>Comment structurez-vous votre présentation d'offre dès les 2 premières minutes&nbsp;?</p>
+                    <div class="exp-ui-post__foot">
+                      <span><i data-lucide="message-circle" width="12" height="12"></i> 18 échanges</span>
+                      <span><i data-lucide="thumbs-up" width="12" height="12"></i> 42</span>
+                    </div>
+                  </div>
+                  <div class="exp-ui-post exp-ui-post--dim">
+                    <div class="exp-ui-post__head">
+                      <span class="exp-ui-avatar exp-ui-avatar--gold">MC</span>
+                      <div>
+                        <strong>Atelier Closing</strong>
+                        <span>Partage d'expérience</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="exp-ui-toast exp-ui-toast--top">
+                  <span class="exp-ui-ico exp-ui-ico--gold"><i data-lucide="users" width="12" height="12"></i></span>
+                  <span>Réseau d'entraide</span>
+                </div>
+              </div>
+
+              <!-- Scène 3 : Certification -->
+              <div class="exp-scene" data-scene="certification">
+                <div class="exp-ui-cert">
+                  <div class="exp-ui-cert__seal"><i data-lucide="award" width="22" height="22"></i></div>
+                  <span class="exp-ui-cert__eyebrow">Attestation de réussite</span>
+                  <strong class="exp-ui-cert__name">Le Jeu de la Vente™</strong>
+                  <span class="exp-ui-cert__sub">Délivrée par Houraye Dieye</span>
+                  <div class="exp-ui-progress" style="width: 100%; margin-top: 12px;">
+                    <span class="exp-ui-bar"><i style="width: 100%;"></i></span>
+                    <span class="exp-ui-pct">100%</span>
+                  </div>
+                </div>
+                <div class="exp-ui-toast">
+                  <span class="exp-ui-ico exp-ui-ico--gold"><i data-lucide="check-circle-2" width="12" height="12"></i></span>
+                  <span>Parcours validé</span>
+                </div>
+              </div>
+
+              <!-- Scène 4 : Ressources -->
+              <div class="exp-scene" data-scene="ressources">
+                <div class="exp-ui-res">
+                  <div class="exp-ui-res__row is-current">
+                    <span class="exp-ui-ico exp-ui-ico--gold"><i data-lucide="file-text" width="13" height="13"></i></span>
+                    <div>
+                      <strong>Scripts d'appels &amp; closing</strong>
+                      <span>Guide pratique · PDF</span>
+                    </div>
+                    <i data-lucide="download" width="13" height="13"></i>
+                  </div>
+                  <div class="exp-ui-res__row">
+                    <span class="exp-ui-ico"><i data-lucide="presentation" width="13" height="13"></i></span>
+                    <div>
+                      <strong>Trame de présentation à fort impact</strong>
+                      <span>Modèle structuré</span>
+                    </div>
+                    <i data-lucide="download" width="13" height="13"></i>
+                  </div>
+                  <div class="exp-ui-res__row">
+                    <span class="exp-ui-ico"><i data-lucide="check-square" width="13" height="13"></i></span>
+                    <div>
+                      <strong>Checklist prospection 7 jours</strong>
+                      <span>Feuille de route terrain</span>
+                    </div>
+                    <i data-lucide="download" width="13" height="13"></i>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <h3 class="sim__title" id="sim-title">Vente, closing et persuasion</h3>
+            <!-- Colonne texte à droite -->
+            <div class="exp-copy">
+              <div class="exp-text is-active" data-panel="classroom">
+                <h3>Retrouvez vos formations et avancez module après module.</h3>
+                <p>Une interface d'apprentissage fluide et épurée, conçue pour vous concentrer sur l'essentiel : la pratique et les étapes de chaque programme.</p>
+                <ul class="exp-checks">
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+                    <span>Lecteur vidéo haute définition avec navigation rapide</span>
+                  </li>
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+                    <span>Découpage en chapitres clairs et exercices d'application</span>
+                  </li>
+                </ul>
+              </div>
 
-            <div class="sim__list" id="sim-list" aria-live="polite"></div>
+              <div class="exp-text" data-panel="communaute">
+                <h3>Progressez au contact d'entrepreneurs ambitieux.</h3>
+                <p>Échangez autour de vos défis commerciaux, partagez vos retours de terrain et gardez votre dynamisme tout au long de votre parcours.</p>
+                <ul class="exp-checks">
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+                    <span>Espaces d'entraide et discussions thématiques</span>
+                  </li>
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+                    <span>Partages d'expériences concrètes entre participants</span>
+                  </li>
+                </ul>
+              </div>
 
-            <div class="sim__foot">
-              <p>Cliquez sur une formation pour consulter sa présentation complète.</p>
-              <!-- From Uiverse.io by Creatlydev -->
-              <a href="#programmes" class="button">
-                <span class="button__text">Voir toutes les formations</span>
-                <span class="button__icon-wrapper" aria-hidden="true">
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
-                    <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
-                  </svg>
-                  <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg button__icon-svg--copy" width="10">
-                    <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
-                  </svg>
-                </span>
-              </a>
+              <div class="exp-text" data-panel="certification">
+                <h3>Valorisez vos acquis à l'issue de votre parcours.</h3>
+                <p>Validez chaque module de formation et obtenez une attestation pour témoigner de votre maîtrise commerciale auprès de votre réseau.</p>
+                <ul class="exp-checks">
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+                    <span>Suivi détaillé de votre avancement module par module</span>
+                  </li>
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+                    <span>Attestation de réussite prête à partager sur votre profil</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="exp-text" data-panel="ressources">
+                <h3>Des outils pratiques prêts à l'emploi sur le terrain.</h3>
+                <p>Accédez à vos supports complémentaires, trames structurées et fiches de mise en pratique pour appliquer sans attendre.</p>
+                <ul class="exp-checks">
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+                    <span>Fiches récapitulatives et scripts téléchargeables</span>
+                  </li>
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+                    <span>Modèles concrets pour vos appels et présentations</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -2469,8 +2968,8 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               <h3>Besoin d'aide pour choisir ?</h3>
               <p>Identifiez votre objectif actuel et repérez en un instant les programmes les plus adaptés.</p>
               <!-- From Uiverse.io by Creatlydev -->
-              <a href="#orientation" class="button">
-                <span class="button__text">Trouver mon programme</span>
+              <a href="#programmes" class="button">
+                <span class="button__text">Voir les formations</span>
                 <span class="button__icon-wrapper" aria-hidden="true">
                   <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" class="button__icon-svg" width="10">
                     <path d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z" fill="currentColor"></path>
@@ -2539,7 +3038,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
               </button>
               <div class="qa__panel">
                 <div>
-                  <p>Utilisez la section d'orientation ci-dessus ou parcourez le catalogue afin d'identifier le programme correspondant à votre priorité du moment.</p>
+                  <p>Parcourez les filtres par thématique ou consultez le catalogue complet afin d'identifier le programme correspondant à votre priorité du moment.</p>
                 </div>
               </div>
             </article>
@@ -2627,7 +3126,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--lavende
                 <li><a href="#accueil">Accueil</a></li>
                 <li><a href="#a-propos">À propos</a></li>
                 <li><a href="catalogue.html">Toutes les formations</a></li>
-                <li><a href="#orientation">Programmes d'accompagnement</a></li>
+                <li><a href="#experience">Espace de formation</a></li>
                 <li><a href="#temoignages">Témoignages</a></li>
                 <li><a href="#contact">Contact</a></li>
               </ul>
@@ -3295,99 +3794,31 @@ window.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // ---------- Simulateur d'orientation (Section 05) ----------
-  const CATALOG_PROGRAMS = {
-    '01': { title: 'MASTERCLASS PRIVÉE LE JEU DE LA VENTE AFRICA', img: './assets/programmes/prog-01.jpg' },
-    '02': { title: "L'Art de se Présenter avec Impact", img: './assets/programmes/prog-02.jpg' },
-    '03': { title: 'CLOSING+™', img: './assets/programmes/prog-03.jpg' },
-    '04': { title: 'WÉBI+™', img: './assets/programmes/prog-04.jpg' },
-    '05': { title: 'Fix Webi™', img: './assets/programmes/prog-05.jpg' },
-    '06': { title: 'Masterclass Exclusive 2026', img: './assets/programmes/prog-06.jpg' },
-    '07': { title: '(Afrique) 7 jours pour trouver tes 5 prochains clients', img: './assets/programmes/prog-07.jpg' },
-    '08': { title: 'FORMATION Le Jeu de la Vente™ : Elite Pro', img: './assets/programmes/prog-08.jpg' },
-    '09': { title: "L'Art de la Persuasion dans la Vente", img: './assets/programmes/prog-09.jpg' },
-    '10': { title: '3 jours pour Transformer ta Façon de Vendre — avec Plaisir, Clarté et Impact.', img: './assets/programmes/prog-10.jpg' },
-  };
+  // ---------- Expérience d'apprentissage (Section 05) ----------
+  const expTabs = Array.from(document.querySelectorAll('#exp-tabs .exp-tab'));
+  const expScenes = Array.from(document.querySelectorAll('#exp-showcase .exp-scene'));
+  const expPanels = Array.from(document.querySelectorAll('#exp-showcase .exp-text'));
 
-  const ORIENT_MAP = {
-    commercial: {
-      title: 'Vente, closing et persuasion',
-      ids: ['01', '03', '08', '09', '10'],
-    },
-    clientele: {
-      title: 'Prospection et développement commercial',
-      ids: ['07', '01', '03'],
-    },
-    masterclass: {
-      title: 'Webinaires et masterclass',
-      ids: ['04', '05', '06', '01'],
-    },
-    scene: {
-      title: 'Présentation, communication et scène',
-      ids: ['02', '09', '06'],
-    },
-  };
-
-  const needButtons = Array.from(document.querySelectorAll('#needs-list .need'));
-  const simCount = document.getElementById('sim-count');
-  const simTitle = document.getElementById('sim-title');
-  const simList = document.getElementById('sim-list');
-
-  function renderRecommendations(needKey) {
-    const config = ORIENT_MAP[needKey];
-    if (!config || !simList) return;
-
-    if (simTitle) simTitle.textContent = config.title;
-    if (simCount) {
-      const count = config.ids.length;
-      simCount.textContent = `${count} programme${count > 1 ? 's' : ''}`;
-    }
-
-    simList.innerHTML = '';
-    config.ids.forEach((id) => {
-      const card = programCards.find((el) => el.dataset.id === id);
-      const meta = CATALOG_PROGRAMS[id];
-      const title = card ? (card.dataset.title || '') : (meta ? meta.title : '');
-      const img = card ? (card.dataset.img || '') : (meta ? meta.img : '');
-      if (!title) return;
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'rec';
-      btn.innerHTML = `
-        <img src="${img}" alt="${title}">
-        <span>
-          <small>PROGRAMME ${id}</small>
-          <strong>${title}</strong>
-        </span>
-        <span class="rec__go" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-        </span>
-      `;
-      btn.addEventListener('click', () => {
-        if (card) {
-          applyTabFilter('all', false);
-          focusProgramCard(id);
-        } else {
-          window.location.href = `catalogue.html?prog=${id}`;
-        }
-      });
-      simList.appendChild(btn);
+  function selectExperienceTab(key) {
+    if (!key) return;
+    expTabs.forEach((btn) => {
+      const isOn = btn.dataset.exp === key;
+      btn.classList.toggle('is-active', isOn);
+      btn.setAttribute('aria-selected', String(isOn));
+    });
+    expScenes.forEach((scene) => {
+      scene.classList.toggle('is-active', scene.dataset.scene === key);
+    });
+    expPanels.forEach((panel) => {
+      panel.classList.toggle('is-active', panel.dataset.panel === key);
     });
   }
 
-  needButtons.forEach((btn) => {
+  expTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
-      needButtons.forEach((b) => {
-        const isOn = b === btn;
-        b.classList.toggle('is-on', isOn);
-        b.setAttribute('aria-checked', String(isOn));
-      });
-      renderRecommendations(btn.dataset.need);
+      selectExperienceTab(btn.dataset.exp);
     });
   });
-
-  renderRecommendations('commercial');
 
   // ---------- Témoignages vidéo Wistia (Section 08) ----------
   const reel = document.getElementById('reel');
